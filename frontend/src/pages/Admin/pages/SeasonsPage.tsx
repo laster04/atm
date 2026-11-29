@@ -122,8 +122,10 @@ export default function SeasonsPage() {
 			const res = await seasonApi.archive(id);
 			setSeasons((prev) => prev.map((s) => (s.id === id ? res.data.season : s)));
 		} catch (err) {
-			const axiosError = err as AxiosError<{ error: string }>;
-			setError(axiosError.response?.data?.error || t('admin.errors.archiveSeason'));
+			const axiosError = err as AxiosError<{ error: string; code?: string }>;
+			setError(axiosError.response?.data?.code === 'PLAYOFF_UNFINISHED'
+				? t('admin.errors.archivePlayoffUnfinished')
+				: axiosError.response?.data?.error || t('admin.errors.archiveSeason'));
 		}
 	};
 

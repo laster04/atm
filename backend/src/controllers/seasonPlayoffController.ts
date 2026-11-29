@@ -11,6 +11,7 @@ import {
   seriesWinner,
 } from '../services/playoff/bracket.js';
 import { syncPlayoff } from '../services/playoff/sync.js';
+import { readArchive } from '../services/playoff/archive.js';
 
 const BEST_OF = [1, 3, 5, 7];
 const ROUND_ORDER: BracketPhase[] = ['ROUND_OF_16', 'QUARTER_FINAL', 'SEMI_FINAL', 'FINAL', 'BRONZE'];
@@ -47,9 +48,26 @@ async function loadPlayoff(seasonId: string) {
     qualifiers,
     bracketSize: bracketSize(qualifiers),
     rounds: roundsFor(qualifiers),
-    seedsResolved: series.every(s =>
-      (s.homeSeed === null || s.homeTeamId !== null) && (s.awaySeed === null || s.awayTeamId !== null)),
-    series: series.map(s => {
+    seedsResolved: series.every(s => s.archive !== null
+      || ((s.homeSeed === null || s.homeTeamId !== null) && (s.awaySeed === null || s.awayTeamId !== null))),
+    series: series.map(({ archive: stored, ...s }) => {
+      // An archived season has no games left: the series is drawn from the
+      // copy taken when it was archived (services/playoff/archive).
+      const archive = readArchive(stored);
+      if (archive) {
+        return {
+          ...s,
+          // The ids too: deleting a team later nulls the live columns.
+          homeTeamId: archive.homeTeam?.id ?? null,
+          awayTeamId: archive.awayTeam?.id ?? null,
+          winnerTeamId: archive.winnerTeam?.id ?? null,
+          homeTeam: archive.homeTeam,
+          awayTeam: archive.awayTeam,
+          winnerTeam: archive.winnerTeam,
+          homeWins: archive.homeWins,
+          awayWins: archive.awayWins,
+        };
+      }
       const decided = s.games
         .filter(g => g.status === 'COMPLETED' && g.confirmedAt && g.homeScore !== null && g.awayScore !== null)
         .map(g => ({ homeTeamId: g.homeTeamId, awayTeamId: g.awayTeamId, homeScore: g.homeScore!, awayScore: g.awayScore! }));
@@ -145,6 +163,13 @@ export const createSeasonPlayoff = async (req: AuthRequest, res: Response): Prom
 export const deleteSeasonPlayoff = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const seasonId = req.params.id;
+
+    // Its games are gone, so the check below would pass: the frozen bracket stays.
+    const season = await prisma.season.findUnique({ where: { id: seasonId }, select: { archivedAt: true } });
+    if (season?.archivedAt) {
+      res.status(400).json({ error: 'Cannot modify an archived season' });
+      return;
+    }
 
     const played = await prisma.game.count({
       where: {

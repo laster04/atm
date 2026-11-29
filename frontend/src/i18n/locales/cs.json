@@ -1398,6 +1398,7 @@
       "deleteTeam": "Smazání týmu selhalo",
       "movePlayer": "Přesun hráče selhal",
       "archiveSeason": "Archivace sezóny selhala",
+      "archivePlayoffUnfinished": "Play-off ještě neskončilo. Dohrajte ho, nebo ho smažte, pokud nemá žádný výsledek, a pak sezónu archivujte.",
       "copyTeams": "Sezóna byla vytvořena, ale kopírování týmů selhalo"
     },
     "funnel": {

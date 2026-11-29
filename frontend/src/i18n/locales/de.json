@@ -1296,6 +1296,7 @@
       "deleteTeam": "Failed to delete team",
       "movePlayer": "Failed to move player",
       "archiveSeason": "Failed to archive season",
+      "archivePlayoffUnfinished": "The play-off is not finished. Play it out, or delete it if it has no results, then archive the season.",
       "copyTeams": "Season was created, but copying teams failed"
     }
   },
