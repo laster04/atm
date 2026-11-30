@@ -27,6 +27,7 @@ import { COUNTS_TOWARD_TABLE, PENDING_RESULTS, countsTowardTable } from '../serv
 import { ScoringPolicy, checkScoringOverride } from '../services/scoring/policy.js';
 import { policyFromRows, resolveSeasonPolicy } from '../services/scoring/resolve.js';
 import { STAT_KEYS, type StatKey } from '../services/sports/profile.js';
+import { freezePlayoff, unfinishedSeries } from '../services/playoff/archive.js';
 
 type StandingGame = {
   homeTeamId: string;
@@ -511,7 +512,21 @@ export const archiveSeason = async (req: AuthRequest, res: Response): Promise<vo
       return;
     }
 
+    // The play-off is part of the season: archiving mid-way would freeze an
+    // unfinished bracket for good.
+    const unfinished = await unfinishedSeries(seasonId);
+    if (unfinished > 0) {
+      res.status(400).json({
+        error: 'The play-off is not finished. Play it out, or delete it if it has no results, before archiving.',
+        code: 'PLAYOFF_UNFINISHED',
+      });
+      return;
+    }
+
     const updated = await prisma.$transaction(async (tx) => {
+      // Before the games go: the bracket keeps its series scores (services/playoff/archive).
+      await freezePlayoff(tx, seasonId);
+
       const seasonTeams = await tx.seasonTeam.findMany({
         where: { seasonId },
         include: { team: { select: { id: true, name: true, logo: true, primaryColor: true } } }

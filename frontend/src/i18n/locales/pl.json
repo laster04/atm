@@ -1412,6 +1412,7 @@
       "deleteTeam": "Nie udało się usunąć drużyny",
       "movePlayer": "Nie udało się przenieść zawodnika",
       "archiveSeason": "Nie udało się zarchiwizować sezonu",
+      "archivePlayoffUnfinished": "Play-off jeszcze się nie zakończył. Rozegraj go do końca albo usuń, jeśli nie ma żadnego wyniku, a potem zarchiwizuj sezon.",
       "copyTeams": "Sezon został utworzony, ale nie udało się skopiować drużyn"
     },
     "funnel": {

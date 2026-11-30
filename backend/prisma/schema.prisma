@@ -463,6 +463,11 @@ model PlayoffSeries {
 
   games Game[]
 
+  // Archiving a season deletes its games, so the series is frozen here first:
+  // its teams as they were named then and the series score. Null until then.
+  // Shape: services/playoff/archive.ts (SeriesArchive).
+  archive Json?
+
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 

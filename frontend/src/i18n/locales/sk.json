@@ -1398,6 +1398,7 @@
       "deleteTeam": "Tím sa nepodarilo vymazať",
       "movePlayer": "Hráča sa nepodarilo presunúť",
       "archiveSeason": "Sezónu sa nepodarilo archivovať",
+      "archivePlayoffUnfinished": "Play-off ešte neskončilo. Dohrajte ho alebo ho zmažte, ak nemá žiadny výsledok, a potom sezónu archivujte.",
       "copyTeams": "Sezóna bola vytvorená, ale tímy sa nepodarilo skopírovať"
     },
     "funnel": {

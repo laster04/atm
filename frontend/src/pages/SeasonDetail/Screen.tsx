@@ -74,9 +74,11 @@ export default function SeasonDetailScreen() {
         setSeason(seasonRes.data);
 
         if (seasonRes.data.archivedAt) {
-          const [standingsRes, playerStatsRes] = await Promise.all([
+          // The play-off was frozen with the season, so its bracket still shows.
+          const [standingsRes, playerStatsRes, playoffRes] = await Promise.all([
             seasonApi.getArchivedStandings(id),
-            gameStatisticApi.getArchivedPlayerStats(id)
+            gameStatisticApi.getArchivedPlayerStats(id),
+            seasonApi.getPlayoff(id)
           ]);
           setGames([]);
           // An archived season is one settled table: it was never divided at
@@ -86,6 +88,7 @@ export default function SeasonDetailScreen() {
             standings: standingsRes.data.map((row) => ({ ...row, inPlay: false, live: null })),
           }]);
           setTopScorers(playerStatsRes.data.slice(0, 20).map(mapArchivedPlayerStat));
+          setPlayoff(playoffRes.data);
         } else {
           const [gamesRes, standingsRes, topScorersRes, playoffRes] = await Promise.all([
             gameApi.getBySeason(id),

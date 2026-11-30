@@ -256,3 +256,68 @@ describe('creating and removing a play-off', () => {
     expect((await createPlayoff(built.seasonId, { qualifiers: 2 }, strangerToken)).status).toBe(403);
   });
 });
+
+describe('archiving a season with a play-off', () => {
+  let built: Built;
+
+  const archive = async (seasonId: string) => {
+    const done = await request(app).put(`/api/seasons/${seasonId}`).set(auth()).send({ status: 'COMPLETED' });
+    expect(done.status).toBe(200);
+    return request(app).post(`/api/seasons/${seasonId}/archive`).set(auth());
+  };
+
+  beforeAll(async () => {
+    built = await buildSeason('archive', 4);
+    const res = await createPlayoff(built.seasonId, { qualifiers: 4, bestOf: { FINAL: 3 }, bronze: false });
+    expect(res.status).toBe(201);
+  });
+
+  it('is refused while the play-off is unfinished', async () => {
+    const res = await archive(built.seasonId);
+    expect(res.status).toBe(400);
+    expect(res.body.code).toBe('PLAYOFF_UNFINISHED');
+    expect(await prisma.game.count({ where: { seasonId: built.seasonId } })).toBeGreaterThan(0);
+  });
+
+  it('keeps the bracket with its series scores once the games are gone', async () => {
+    const [t1, t2, t3, t4] = built.teams;
+    // Semi-finals 1v4 and 2v3, best of one; then the final, which t2 takes 2-1.
+    for (const s of (await seriesOf(built.seasonId)).filter(row => row.round === 'SEMI_FINAL')) {
+      await win(s.games[0], s.homeTeamId!);
+    }
+    let final = await find(built.seasonId, 'FINAL', 0);
+    expect([final.homeTeamId, final.awayTeamId]).toEqual([t1, t2]);
+    await win(final.games[0], t1);
+    await win(final.games[1], t2);
+    final = await find(built.seasonId, 'FINAL', 0);
+    await win(final.games[2], t2);
+
+    const res = await archive(built.seasonId);
+    expect(res.status).toBe(200);
+    expect(await prisma.game.count({ where: { seasonId: built.seasonId } })).toBe(0);
+
+    // A team deleted after the archive still shows by name in the bracket.
+    const renamed = await prisma.team.update({ where: { id: t4 }, data: { name: `Renamed ${stamp}` } });
+    expect(renamed.name).not.toMatch(/^T4 /);
+
+    const bracket = await request(app).get(`/api/seasons/${built.seasonId}/playoff`);
+    expect(bracket.status).toBe(200);
+    expect(bracket.body.seedsResolved).toBe(true);
+    const finalRow = bracket.body.series.find((s: { round: string }) => s.round === 'FINAL');
+    expect([finalRow.homeWins, finalRow.awayWins]).toEqual([1, 2]);
+    expect(finalRow.winnerTeamId).toBe(t2);
+    expect(finalRow.winnerTeam.name).toMatch(/^T2 /);
+    const semi = bracket.body.series.find((s: { round: string; awayTeamId: string }) =>
+      s.round === 'SEMI_FINAL' && s.awayTeamId === t4);
+    expect([semi.homeWins, semi.awayWins]).toEqual([1, 0]);
+    expect(semi.awayTeam.name).toMatch(/^T4 /);
+    expect(semi.homeTeamId).toBe(t1);
+    expect(t3).toBeDefined();
+  });
+
+  it('cannot be deleted from an archived season', async () => {
+    const del = await request(app).delete(`/api/seasons/${built.seasonId}/playoff`).set(auth());
+    expect(del.status).toBe(400);
+    expect(await prisma.playoffSeries.count({ where: { seasonId: built.seasonId } })).toBe(3);
+  });
+});
