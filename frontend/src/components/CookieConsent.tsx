@@ -27,6 +27,9 @@ const stored = (): Choice | null => {
 	}
 };
 
+/** True only after the visitor accepted the banner: ad events may be sent. */
+export const hasAdConsent = () => stored() === 'granted';
+
 export function openCookieSettings() {
 	window.dispatchEvent(new Event(COOKIE_SETTINGS_EVENT));
 }

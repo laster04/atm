@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { AxiosError } from 'axios';
 import { authApi } from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
+import { trackSignUp } from '@/utils/adsConversion';
 
 // The parts of Google Identity Services this button uses.
 interface GoogleAccountsId {
@@ -67,6 +68,8 @@ export default function GoogleSignInButton({ next, text = 'continue_with' }: Goo
     setError('');
     try {
       const res = await authApi.googleSignIn(credential);
+      // A new account, not a returning one signing in.
+      if (res.data.created) trackSignUp();
       startSession(res.data);
       navigate(next ?? '/dashboard');
     } catch (err) {
