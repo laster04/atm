@@ -2,6 +2,7 @@ import { createContext, useContext, useState, useEffect, ReactNode } from 'react
 import { authApi } from '../services/api';
 import i18n from 'i18next';
 import { serverLocale } from '@/i18n/languages';
+import { trackSignUp } from '@/utils/adsConversion';
 import { Role } from '@types';
 import type { User, AuthContextType } from '@types';
 
@@ -73,6 +74,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   const register = async (email: string, password: string, name: string) => {
     const res = await authApi.register({ email, password, name });
+    trackSignUp();
     setUser(res.data.user);
     return res.data;
   };
