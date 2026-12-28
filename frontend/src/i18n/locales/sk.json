@@ -682,6 +682,97 @@
       "saved": "Logo uložené",
       "removed": "Logo odobraté",
       "saveError": "Logo sa nepodarilo uložiť"
+    },
+    "attendance": {
+      "title": "Dochádzka",
+      "viewLabel": "Zobrazenie kalendára",
+      "viewEvents": "Akcie",
+      "viewAttendancePayments": "Dochádzka a platby",
+      "loadError": "Dochádzku sa nepodarilo načítať",
+      "eventError": "Akciu sa nepodarilo načítať",
+      "payError": "Platbu sa nepodarilo uložiť",
+      "player": "Hráč",
+      "total": "Účasť",
+      "came": "Prišlo",
+      "owesMark": "€",
+      "cell": {
+        "CAME": "prišiel",
+        "PAID": "prišiel a zaplatil",
+        "OWES": "prišiel, nezaplatil",
+        "MISSED": "neprišiel"
+      },
+      "owed_one": "Chýba {{count}} platba",
+      "owed_few": "Chýbajú {{count}} platby",
+      "owed_other": "Chýba {{count}} platieb",
+      "allPaid": "Všetko je zaplatené",
+      "tapHint": "Ťuknutím na {{mark}} označíte zápas ako zaplatený, ďalším ťuknutím to vrátite. Ťuknutím na dátum otvoríte zápas.",
+      "noMatches": "Zatiaľ sa nehral žiadny zápas. Po prvom tu uvidíte, kto prišiel.",
+      "setupPayments": "Platí niekto za každý zápas zvlášť? Nastavte to pri hráčoch a ATM postráži, kto ešte nezaplatil.",
+      "paymentType": {
+        "PER_MATCH": "Za zápas",
+        "LONG_TERM": "Dlhodobo"
+      },
+      "paidOf_one": "Zaplatené {{paid}}/{{count}}",
+      "paidOf_few": "Zaplatené {{paid}}/{{count}}",
+      "paidOf_other": "Zaplatené {{paid}}/{{count}}",
+      "nobodyPays": "Za tento zápas nikto neplatí",
+      "longTermCount_one": "{{count}} ďalší hráč platí dlhodobo.",
+      "longTermCount_few": "{{count}} ďalší hráči platia dlhodobo.",
+      "longTermCount_other": "Ďalších {{count}} hráčov platí dlhodobo.",
+      "unsetCount_one": "Pri {{count}} hráčovi nie je nastavené, ako platí.",
+      "unsetCount_few": "Pri {{count}} hráčoch nie je nastavené, ako platia.",
+      "unsetCount_other": "Pri {{count}} hráčoch nie je nastavené, ako platia.",
+      "setTypes": "Nastaviť",
+      "paid": "zaplatené",
+      "unpaid": "nezaplatené",
+      "owes": "dlhuje",
+      "paidNotComing": "zaplatené, nepríde",
+      "whoComes": "Kto príde",
+      "whoCame": "Kto prišiel",
+      "editAnswers": "Upraviť odpovede",
+      "doneEditing": "Hotovo",
+      "group": {
+        "future": {
+          "coming": "Prídu",
+          "maybe": "Možno",
+          "silent": "Neodpovedali",
+          "notComing": "Neprídu"
+        },
+        "past": {
+          "coming": "Prišli",
+          "maybe": "Možno",
+          "silent": "Neodpovedali",
+          "notComing": "Neprišli"
+        }
+      },
+      "remind_one": "Pripomenúť {{count}} hráčovi",
+      "remind_few": "Pripomenúť {{count}} hráčom",
+      "remind_other": "Pripomenúť {{count}} hráčom",
+      "deleteHint": "Vymažú sa aj všetky odpovede a platby k tejto akcii. Vrátiť sa to nedá.",
+      "links": {
+        "open": "Odkazy pre hráčov",
+        "openWithPayments": "Odkazy a platby hráčov",
+        "remindTitle": "Komu pripomenúť",
+        "hint": "Každý hráč má vlastný odkaz, cez ktorý odpovedá bez účtu. Pošlite ho raz, platí stále.",
+        "paymentHint": "Zmena platby sa týka dnešných a ďalších zápasov. Staršie dlhy zostávajú.",
+        "message": "{{team}}: tu odpovieš, či prídeš na zápasy a tréningy: {{link}} Odkaz je len tvoj, neposielaj ho ďalej.",
+        "send": "Poslať odkaz",
+        "copy": "Kopírovať",
+        "copied": "Skopírované",
+        "copyError": "Odkaz sa nepodarilo skopírovať",
+        "opened": "Odkaz otvorený {{date}}",
+        "notOpened": "Odkaz zatiaľ neotvoril",
+        "loadError": "Odkazy sa nepodarilo načítať",
+        "payFor": "Ako platí {{name}}",
+        "typeError": "Spôsob platby sa nepodarilo uložiť",
+        "replace": "Vytvoriť nový odkaz",
+        "replaceFor": "Vytvoriť nový odkaz pre hráča {{name}}",
+        "replaceHint": "Doterajší odkaz prestane hneď fungovať. Nový budete musieť hráčovi poslať.",
+        "replaced": "Nový odkaz je pripravený, pošlite ho hráčovi",
+        "replaceError": "Nový odkaz sa nepodarilo vytvoriť",
+        "remindHint": "Pošlite každému správu s jeho odkazom. ATM sám nič neposiela.",
+        "remindMessage": "{{team}}: ešte nevieme, či prídeš na {{event}}. Odpovedz prosím tu: {{link}}"
+      }
     }
   },
   "seasonManagement": {
@@ -3834,6 +3925,27 @@
       "TEAMS_UNKNOWN": "Tímy tohto zápasu ešte nie sú známe."
     }
   },
+  "attendancePage": {
+    "documentTitle": "Dochádzka",
+    "missingTitle": "Tento odkaz neplatí",
+    "missingText": "Skontrolujte, že sa skopírovala celá adresa, alebo požiadajte vedúceho tímu o nový odkaz.",
+    "offlineTitle": "Stránku sa nepodarilo načítať",
+    "offlineText": "Skontrolujte pripojenie a skúste to znova.",
+    "waiting_one": "{{count}} akcia čaká na odpoveď",
+    "waiting_few": "{{count}} akcie čakajú na odpoveď",
+    "waiting_other": "{{count}} akcií čaká na odpoveď",
+    "allAnswered": "Hotovo, nič ďalšie nečaká",
+    "nothingPlanned": "Zatiaľ nič v pláne",
+    "notSure": "Ešte neviem",
+    "answered": "Zodpovedané",
+    "change": "Zmeniť",
+    "showMore_one": "Zobraziť {{count}} ďalšiu",
+    "showMore_few": "Zobraziť {{count}} ďalšie",
+    "showMore_other": "Zobraziť ďalších {{count}}",
+    "answerError": "Odpoveď sa nepodarilo uložiť",
+    "changedError": "Táto akcia sa medzitým zmenila alebo už začala. Zoznam je teraz aktuálny.",
+    "keepPrivate": "Odkaz je len váš, neposielajte ho ďalej."
+  },
   "cookieConsent": {
     "title": "Cookies na meranie reklamy",
     "text": "Reklamné meranie Google Ads spustíme len s vaším súhlasom. Bez neho sa skript Googlu vôbec nenačíta.",
@@ -3877,7 +3989,7 @@
         "items": [
           "súpisky: meno hráča, číslo dresu, pozícia, rok narodenia a poznámka,",
           "zápasy: výsledky, góly, asistencie, karty, tresty a ďalšie štatistiky,",
-          "tréningy a dochádzka: kto sa na tréning alebo zápas prihlásil,",
+          "tréningy a dochádzka: kto sa na tréning alebo zápas prihlásil a či hráč za zápas zaplatil (bez súm; platby vidí správca tímu, nie ostatní hráči ani organizátor),",
           "prihlášky tímov: meno kontaktnej osoby, e-mail, telefón a poznámka,",
           "dokumenty a logá, ktoré organizátor nahrá (propozície, pravidlá, logá tímov a partnerov)."
         ],
@@ -4011,7 +4123,7 @@
         "items": [
           "Predmet a doba: ukladanie a zobrazovanie údajov, ktoré organizátor a správcovia tímov zadajú do ATM, počas doby, keď organizátor ATM používa.",
           "Povaha a účel: evidencia súťaže, výpočet tabuliek a štatistík, zverejnenie podľa nastavenia viditeľnosti, zasielanie pozvánok a súhrnov, vybavovanie prihlášok.",
-          "Údaje a dotknuté osoby: hráči, správcovia tímov, tréneri a kontaktné osoby tímov; meno, číslo dresu, pozícia, rok narodenia, poznámky, štatistiky, dochádzka, kontakty z prihlášok a nahrané dokumenty.",
+          "Údaje a dotknuté osoby: hráči, správcovia tímov, tréneri a kontaktné osoby tímov; meno, číslo dresu, pozícia, rok narodenia, poznámky, štatistiky, dochádzka, úhrada zápasov (áno/nie), kontakty z prihlášok a nahrané dokumenty.",
           "Pokyny: údaje spracúvame len podľa týchto podmienok a nastavení, ktoré organizátor v ATM zvolí. Ak by sme pokyn považovali za protiprávny, upozorníme na to.",
           "Mlčanlivosť a zabezpečenie: k údajom majú prístup len oprávnené osoby viazané mlčanlivosťou. Používame šifrované spojenie, heslá ukladáme len ako odtlačky, prístup riadime rolami a databázu zálohujeme.",
           "Ďalší sprostredkovatelia: organizátor nám dáva všeobecné povolenie zapojiť ďalších sprostredkovateľov. Dnes sú to Railway Corporation (servery a databáza), Cloudflare, Inc. (doručovanie webu a úložisko súborov) a Resend (e-maily). O zmene informujeme najmenej 30 dní vopred na stránke Ochrana osobných údajov alebo e-mailom; organizátor môže namietať a zmluvu ukončiť.",

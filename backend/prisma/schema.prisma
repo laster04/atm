@@ -367,11 +367,41 @@ model Player {
   matchEventAssists2nd MatchEvent[]    @relation("MatchEventSecondaryAssist")
   attendances          Attendance[]
   invites              ManagerInvite[]
+  private              PlayerPrivate?
 
   // One person may hold a roster spot in several teams, but only one per team.
   @@unique([teamId, userId])
   @@index([userId])
   @@map("players")
+}
+
+/// How a player covers the cost of a match: pays for each one they come to, or
+/// long-term (for the season, half a year) outside ATM.
+enum PlayerPaymentType {
+  PER_MATCH
+  LONG_TERM
+}
+
+/// What a team keeps about a roster row for itself. Rosters are public and are
+/// read whole, so none of this may sit on Player, where any roster read would
+/// send it out. Dropped when the player moves to another team.
+model PlayerPrivate {
+  playerId String @id @map("player_id")
+  player   Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  // The player's own link for answering without an account. Unlike a scorer
+  // link it is permanent and the manager sends it again and again, so it has to
+  // be readable; all it opens is this player's answers to upcoming events.
+  linkToken      String?   @unique @map("link_token")
+  linkLastUsedAt DateTime? @map("link_last_used_at")
+
+  // Null until the team's manager says so. Seen by the team's manager only.
+  paymentType PlayerPaymentType? @map("payment_type")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("player_private")
 }
 
 model Game {
@@ -607,7 +637,14 @@ model Attendance {
   playerId String @map("player_id")
   player   Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
 
+  // Whether this player pays for this one match. Copied from their payment type
+  // when the row is written and kept in step until the day of the match, so
+  // that changing the type later neither forgives nor invents an old debt.
+  perMatch Boolean   @default(false) @map("per_match")
+  paidAt   DateTime? @map("paid_at")
+
   // Who actually answered: the player, or the manager answering on their behalf.
+  // Null with respondedAt set means the player answered through their link.
   respondedById String?   @map("responded_by_id")
   respondedBy   User?     @relation("AttendanceResponder", fields: [respondedById], references: [id], onDelete: SetNull)
   respondedAt   DateTime? @map("responded_at")

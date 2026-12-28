@@ -1,20 +1,24 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CalendarPlus, Check, HelpCircle, MapPin, Trash2, X } from 'lucide-react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { CalendarPlus, ChevronRight } from 'lucide-react';
 import { AxiosError } from 'axios';
 import { teamEventApi } from '@/services/api';
 import {
 	AttendanceStatus,
 	TeamEventType,
-	type Attendance,
 	type TeamEvent,
 	type TeamEventInput,
 } from '@types';
 import { APP_TIME_ZONE, zonedDayKey, fromZonedInput } from '@/utils/date';
+import AttendanceOverview from './AttendanceOverview';
 
 interface EventsTabProps {
 	teamId: string;
+	teamName: string;
 	teamColor?: string | null;
+	/** The team's own manager; the league side sees attendance without payments. */
+	seesPayments: boolean;
 }
 
 const TYPES: TeamEventType[] = [
@@ -24,23 +28,25 @@ const TYPES: TeamEventType[] = [
 	TeamEventType.OTHER,
 ];
 
-/** The three answers a player can give. "No response" is a state, not a choice. */
-const ANSWERS: { status: AttendanceStatus; icon: typeof Check; tone: string }[] = [
-	{ status: AttendanceStatus.ATTENDING, icon: Check, tone: '#166534' },
-	{ status: AttendanceStatus.MAYBE, icon: HelpCircle, tone: '#92400e' },
-	{ status: AttendanceStatus.NOT_ATTENDING, icon: X, tone: '#991b1b' },
-];
-
-
-export default function EventsTab({ teamId, teamColor }: EventsTabProps) {
+/** The team's calendar: what is planned and past, or attendance across matches. */
+export default function EventsTab({ teamId, teamName, teamColor, seesPayments }: EventsTabProps) {
 	const { t, i18n } = useTranslation();
+	const navigate = useNavigate();
 	const accent = teamColor || '#003E7E';
 
 	const [events, setEvents] = useState<TeamEvent[]>([]);
 	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState('');
 	const [creating, setCreating] = useState(false);
-	const [expanded, setExpanded] = useState<string | null>(null);
+	// In the URL, so that coming back from a match returns to the same view.
+	const [searchParams, setSearchParams] = useSearchParams();
+	const view = searchParams.get('view') === 'attendance' ? 'attendance' : 'events';
+	const setView = (next: typeof view) =>
+		setSearchParams((params) => {
+			if (next === 'events') params.delete('view');
+			else params.set('view', next);
+			return params;
+		}, { replace: true });
 	const [draft, setDraft] = useState<TeamEventInput>({
 		type: TeamEventType.TRAINING,
 		title: '',
@@ -102,39 +108,6 @@ export default function EventsTab({ teamId, teamColor }: EventsTabProps) {
 		}
 	};
 
-	const remove = async (event: TeamEvent) => {
-		setError('');
-		try {
-			await teamEventApi.delete(event.id);
-			setEvents((prev) => prev.filter((e) => e.id !== event.id));
-		} catch (err) {
-			const axiosError = err as AxiosError<{ error: string }>;
-			setError(axiosError.response?.data?.error || t('teamManagement.events.deleteError'));
-		}
-	};
-
-	const answer = async (event: TeamEvent, attendance: Attendance, status: AttendanceStatus) => {
-		setError('');
-		try {
-			const res = await teamEventApi.setAttendance(event.id, attendance.playerId, status);
-			setEvents((prev) =>
-				prev.map((candidate) =>
-					candidate.id !== event.id
-						? candidate
-						: {
-								...candidate,
-								attendances: candidate.attendances?.map((row) =>
-									row.playerId === attendance.playerId ? { ...row, status: res.data.status } : row
-								),
-							}
-				)
-			);
-		} catch (err) {
-			const axiosError = err as AxiosError<{ error: string }>;
-			setError(axiosError.response?.data?.error || t('teamManagement.events.answerError'));
-		}
-	};
-
 	const counts = (event: TeamEvent) => {
 		const rows = event.attendances ?? [];
 		return {
@@ -154,84 +127,61 @@ export default function EventsTab({ teamId, teamColor }: EventsTabProps) {
 			minute: '2-digit',
 		});
 
-	const renderEvent = (event: TeamEvent, past: boolean) => {
+	const renderEvent = (event: TeamEvent) => {
 		const tally = counts(event);
-		const open = expanded === event.id;
 		return (
-			<div key={event.id} className="flex flex-col rounded-xl border border-border bg-card">
-				<button
-					onClick={() => setExpanded(open ? null : event.id)}
-					className="flex items-center gap-3 p-3.5 text-left"
-				>
-					<span className="flex min-w-0 flex-1 flex-col gap-0.5">
-						<span className="truncate text-[15px] font-semibold">{event.title}</span>
-						<span className="truncate text-[12px] text-muted-foreground">
-							{[when(event), event.location].filter(Boolean).join(' · ')}
-						</span>
+			<button
+				key={event.id}
+				type="button"
+				onClick={() => navigate(`/team-management/${teamId}/event/${event.id}`)}
+				className="flex items-center gap-3 rounded-xl border border-border bg-card p-3.5 text-left"
+			>
+				<span className="flex min-w-0 flex-1 flex-col gap-0.5">
+					<span className="truncate text-[15px] font-semibold">{event.title}</span>
+					<span className="truncate text-[12px] text-muted-foreground">
+						{[when(event), event.location].filter(Boolean).join(' · ')}
 					</span>
-					<span className="flex shrink-0 items-center gap-1.5 text-[12.5px] font-semibold tabular-nums">
-						<span style={{ color: '#166534' }}>{tally.in}</span>
-						<span className="text-muted-foreground">/</span>
-						<span className="text-muted-foreground">
-							{tally.in + tally.maybe + tally.out + tally.waiting}
-						</span>
+				</span>
+				<span className="flex shrink-0 items-center gap-1.5 text-[12.5px] font-semibold tabular-nums">
+					<span style={{ color: '#166534' }}>{tally.in}</span>
+					<span className="text-muted-foreground">/</span>
+					<span className="text-muted-foreground">
+						{tally.in + tally.maybe + tally.out + tally.waiting}
 					</span>
-				</button>
-
-				{open && (
-					<div className="flex flex-col gap-2 border-t border-border p-3.5">
-						{event.location && (
-							<span className="flex items-center gap-1.5 text-[12.5px] text-muted-foreground">
-								<MapPin className="size-3.5" aria-hidden />
-								{event.location}
-							</span>
-						)}
-						{(event.attendances ?? []).length === 0 ? (
-							<p className="text-[13px] text-muted-foreground">
-								{t('teamManagement.events.emptyRoster')}
-							</p>
-						) : (
-							(event.attendances ?? []).map((attendance) => (
-								<div key={attendance.playerId} className="flex items-center gap-2">
-									<span className="min-w-0 flex-1 truncate text-[14px]">
-										{attendance.player?.number != null ? `#${attendance.player.number} ` : ''}
-										{attendance.player?.name}
-									</span>
-									<span className="flex shrink-0 gap-1">
-										{ANSWERS.map(({ status, icon: Icon, tone }) => {
-											const selected = attendance.status === status;
-											return (
-												<button
-													key={status}
-													onClick={() => void answer(event, attendance, status)}
-													disabled={past}
-													className="flex size-9 items-center justify-center rounded-lg border border-border disabled:opacity-40"
-													style={selected ? { backgroundColor: tone, borderColor: tone, color: '#ffffff' } : undefined}
-													aria-label={t(`teamManagement.events.status.${status}`)}
-													aria-pressed={selected}
-												>
-													<Icon className="size-4" aria-hidden />
-												</button>
-											);
-										})}
-									</span>
-								</div>
-							))
-						)}
-						{!past && (
-							<button
-								onClick={() => void remove(event)}
-								className="mt-1 flex h-10 items-center justify-center gap-2 rounded-[10px] border border-border text-[14px] font-semibold text-red-600"
-							>
-								<Trash2 className="size-4" aria-hidden />
-								{t('teamManagement.events.delete')}
-							</button>
-						)}
-					</div>
-				)}
-			</div>
+				</span>
+				<ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+			</button>
 		);
 	};
+
+	const switcher = (
+		<div role="group" aria-label={t('teamManagement.attendance.viewLabel')} className="grid grid-cols-2 gap-1 rounded-xl bg-border p-1">
+			{(['events', 'attendance'] as const).map((option) => (
+				<button
+					key={option}
+					type="button"
+					aria-pressed={view === option}
+					onClick={() => setView(option)}
+					className={`h-11 rounded-[9px] text-sm font-semibold ${view === option ? 'bg-card shadow-sm' : 'text-subtle-foreground'}`}
+				>
+					{option === 'events'
+						? t('teamManagement.attendance.viewEvents')
+						: seesPayments
+							? t('teamManagement.attendance.viewAttendancePayments')
+							: t('teamManagement.attendance.title')}
+				</button>
+			))}
+		</div>
+	);
+
+	if (view === 'attendance') {
+		return (
+			<div className="flex flex-col gap-4">
+				{switcher}
+				<AttendanceOverview teamId={teamId} teamName={teamName} accent={accent} />
+			</div>
+		);
+	}
 
 	if (loading) {
 		return <p className="text-sm text-muted-foreground">{t('common.loading')}</p>;
@@ -239,6 +189,7 @@ export default function EventsTab({ teamId, teamColor }: EventsTabProps) {
 
 	return (
 		<div className="flex flex-col gap-3">
+			{switcher}
 			{error && <p className="text-sm text-red-600">{error}</p>}
 
 			{creating ? (
@@ -314,14 +265,14 @@ export default function EventsTab({ teamId, teamColor }: EventsTabProps) {
 			{upcoming.future.length > 0 && (
 				<div className="flex flex-col gap-2">
 					<span className="tm-section-label">{t('teamManagement.events.upcoming')}</span>
-					{upcoming.future.map((event) => renderEvent(event, false))}
+					{upcoming.future.map(renderEvent)}
 				</div>
 			)}
 
 			{upcoming.past.length > 0 && (
 				<div className="flex flex-col gap-2">
 					<span className="tm-section-label">{t('teamManagement.events.past')}</span>
-					{upcoming.past.map((event) => renderEvent(event, true))}
+					{upcoming.past.map(renderEvent)}
 				</div>
 			)}
 		</div>

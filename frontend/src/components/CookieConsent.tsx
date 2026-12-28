@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 declare global {
@@ -41,6 +41,7 @@ export function openCookieSettings() {
  */
 export default function CookieConsent() {
 	const { t } = useTranslation();
+	const { pathname } = useLocation();
 	const [open, setOpen] = useState(() => stored() === null);
 
 	useEffect(() => {
@@ -69,7 +70,9 @@ export default function CookieConsent() {
 		setOpen(false);
 	};
 
-	if (!open) return null;
+	// A player's personal page never loads the tag (see index.html), so there is
+	// nothing to agree to; the question waits for the next page.
+	if (!open || pathname.startsWith('/dochazka/')) return null;
 
 	return (
 		<section

@@ -17,6 +17,9 @@
       });
       window.atmLoadGoogleTag = function () {
         if (window.atmGoogleTagLoaded) return;
+        // The tag reports the page's address, and here the address is a
+        // player's personal key. Never loaded on their page, consent or not.
+        if (location.pathname.indexOf('/dochazka/') === 0) return;
         window.atmGoogleTagLoaded = true;
         gtag('consent', 'update', {
           ad_storage: 'granted',

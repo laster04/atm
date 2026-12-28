@@ -54,6 +54,16 @@ export const canManageTeam = async (user: AuthUser, teamId: string): Promise<boo
 };
 
 /**
+ * Who pays per match and who still owes is between the team and its manager.
+ * The league side manages the team in every other way but does not see this.
+ */
+export const canSeeTeamPayments = async (user: AuthUser, teamId: string): Promise<boolean> => {
+  if (isAdmin(user)) return true;
+  const team = await prisma.team.findUnique({ where: { id: teamId }, select: { managerId: true } });
+  return team?.managerId === user.id;
+};
+
+/**
  * Administering a team - deleting it, or handing it to a manager - stays with the
  * league side. A team's own manager runs the team but must not be able to remove
  * it from the competition or reassign it to someone else.

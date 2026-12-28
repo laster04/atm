@@ -7,5 +7,6 @@ Disallow: /dashboard
 Disallow: /activate/
 Disallow: /reset-password/
 Disallow: /invite/
+Disallow: /dochazka/
 
 Sitemap: https://www.atm-online.cz/sitemap.xml
