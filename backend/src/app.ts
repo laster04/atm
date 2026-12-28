@@ -19,6 +19,7 @@ import billingRoutes from './routes/billing.js';
 import fileRoutes from './routes/files.js';
 import embedRoutes from './routes/embed.js';
 import scorerRoutes from './routes/scorer.js';
+import attendanceRoutes from './routes/attendance.js';
 import { serveLocalUploads } from './controllers/fileController.js';
 import { getSitemap } from './controllers/sitemapController.js';
 
@@ -85,6 +86,7 @@ app.use('/api/billing', billingRoutes);
 app.use('/api/files', fileRoutes);
 app.use('/api/embed', embedRoutes);
 app.use('/api/scorer', scorerRoutes);
+app.use('/api/attendance', attendanceRoutes);
 // The local storage driver's public files; R2 serves its own in production.
 app.use('/api/uploads', serveLocalUploads);
 

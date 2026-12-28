@@ -3,6 +3,7 @@ import { AttendanceStatus, Prisma, TeamEventType } from '@prisma/client';
 import prisma from '../config/database.js';
 import { AuthRequest } from '../types/index.js';
 import { canManageTeam } from '../services/access.js';
+import { attendanceSelect, saveAnswer } from '../services/teamEvents/attendance.js';
 
 const EVENT_TYPES = Object.values(TeamEventType);
 const STATUSES = Object.values(AttendanceStatus);
@@ -17,10 +18,9 @@ interface EventBody {
   gameId?: string | null;
 }
 
+// Picks the columns: whether someone has paid must not travel with an answer.
 const eventInclude = {
-  attendances: {
-    include: { player: { select: { id: true, name: true, number: true, userId: true } } },
-  },
+  attendances: { select: attendanceSelect },
 } satisfies Prisma.TeamEventInclude;
 
 /**
@@ -294,7 +294,7 @@ export const setAttendance = async (req: AuthRequest, res: Response): Promise<vo
       return;
     }
 
-    const event = await prisma.teamEvent.findUnique({ where: { id }, select: { teamId: true } });
+    const event = await prisma.teamEvent.findUnique({ where: { id }, select: { teamId: true, startsAt: true } });
     if (!event) {
       res.status(404).json({ error: 'Event not found' });
       return;
@@ -309,32 +309,29 @@ export const setAttendance = async (req: AuthRequest, res: Response): Promise<vo
       return;
     }
 
-    const isSelf = player.userId != null && player.userId === req.user!.id;
-    if (!isSelf && !(await canManageTeam(req.user!, event.teamId))) {
-      res.status(403).json({ error: 'Not authorized to answer for this player' });
-      return;
+    if (!(await canManageTeam(req.user!, event.teamId))) {
+      const isSelf = player.userId != null && player.userId === req.user!.id;
+      if (!isSelf) {
+        res.status(403).json({ error: 'Not authorized to answer for this player' });
+        return;
+      }
+      // Who came decides who owes for the match, so once it has started only
+      // the manager corrects the answers.
+      if (event.startsAt <= new Date()) {
+        res.status(409).json({ error: 'This event has already started' });
+        return;
+      }
     }
 
-    const attendance = await prisma.attendance.upsert({
-      where: { eventId_playerId: { eventId: id, playerId } },
-      create: {
+    res.json(
+      await saveAnswer({
         eventId: id,
         playerId,
         status: status as AttendanceStatus,
-        note: note?.trim() || null,
-        respondedById: req.user?.id ?? null,
-        respondedAt: new Date(),
-      },
-      update: {
-        status: status as AttendanceStatus,
-        note: note?.trim() || null,
-        respondedById: req.user?.id ?? null,
-        respondedAt: new Date(),
-      },
-      include: { player: { select: { id: true, name: true, number: true, userId: true } } },
-    });
-
-    res.json(attendance);
+        note: note ?? null,
+        respondedById: req.user!.id,
+      })
+    );
   } catch (error) {
     console.error('Set attendance error:', error);
     res.status(500).json({ error: 'Failed to save the response' });
@@ -372,11 +369,19 @@ export const getMyEvents = async (req: AuthRequest, res: Response): Promise<void
       orderBy: { startsAt: 'asc' },
     });
 
+    const spotByTeam = new Map(players.map(player => [player.teamId, player.id]));
     res.json(
       events.map(event => ({
         ...event,
-        // One row per event from this player's point of view.
-        myAttendance: event.attendances[0] ?? null,
+        // One row per event from this player's point of view. A row is written
+        // on the first answer, so before it the spot is filled in unanswered:
+        // without it the page would not know who is answering.
+        myAttendance: event.attendances[0] ?? {
+          id: null,
+          playerId: spotByTeam.get(event.teamId)!,
+          status: 'NO_RESPONSE' as AttendanceStatus,
+          note: null,
+        },
         attendances: undefined,
       }))
     );

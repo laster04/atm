@@ -39,6 +39,114 @@ export const updatesLocale = (language: string | undefined): UpdatesLocale =>
 
 export const RELEASES: ReleaseNote[] = [
 	{
+		slug: 'dochazka-pres-odkaz-a-platby',
+		releasedAt: '2026-12-28',
+		areas: ['team'],
+		docs: ['kalendar-a-udalosti'],
+		content: {
+			cs: {
+				title: 'Docházka přes odkaz a kdo zaplatil za zápas',
+				summary: 'Hráči odpovídají, jestli přijdou, přes vlastní odkaz bez účtu. Vy na jednom místě vidíte, kdo chodí a kdo ještě nezaplatil.',
+				items: [
+					'Každému hráči pošlete jeho odkaz, třeba přes WhatsApp. Platí pořád a hráč na něm odpoví na všechny nadcházející zápasy a tréninky.',
+					'U zápasu i tréninku vidíte, kdo přijde, kdo ne a kdo se ještě neozval. Těm připravíte připomínku s jejich odkazem.',
+					'V Kalendáři v zobrazení „Docházka a platby“ je přehled hráčů a odehraných zápasů.',
+					'U hráče nastavíte, jestli platí za zápas, nebo dlouhodobě, a zaplacené zápasy odškrtnete. Částky ATM neeviduje a platby vidí jen manažer týmu.',
+				],
+			},
+			en: {
+				title: 'Attendance by link and who has paid for a game',
+				summary: 'Players say whether they are coming through their own link, with no account. You see in one place who turns up and who has not paid yet.',
+				items: [
+					'Send each player their link, for example on WhatsApp. It keeps working, and the player uses it to answer all upcoming games and trainings.',
+					'For every game and training you see who is coming, who is not and who has not answered. For those you get a reminder ready to send with their link.',
+					'The “Attendance & payments” view in the Calendar shows players against the games already played.',
+					'Set whether a player pays per match or long-term, and tick off the games they have paid for. ATM does not record amounts, and only the team manager sees payments.',
+				],
+			},
+		},
+	},
+	{
+		slug: 'play-off-v-archivu',
+		releasedAt: '2026-11-30',
+		areas: ['league', 'public'],
+		docs: [],
+		content: {
+			cs: {
+				title: 'Play-off zůstane i v archivu',
+				summary: 'Archivovaná sezóna si nechává celý pavouk play-off včetně výsledků sérií.',
+				items: [
+					'Veřejná stránka archivní sezóny má znovu záložku Play-off.',
+					'U každé série je vidět, kdo hrál, jak skončila a kdo postoupil.',
+					'Sezónu s nedohraným play-off nejde archivovat, takže se pavouk neuloží neúplný.',
+				],
+			},
+			en: {
+				title: 'The play-off stays in the archive',
+				summary: 'An archived season keeps its whole play-off bracket, series scores included.',
+				items: [
+					'The public page of an archived season has its Play-off tab back.',
+					'Every series shows who played, how it ended and who went through.',
+					'A season with an unfinished play-off cannot be archived, so the bracket is never saved incomplete.',
+				],
+			},
+		},
+	},
+	{
+		slug: 'import-rozpisu-a-vysledku',
+		releasedAt: '2026-11-18',
+		areas: ['league'],
+		docs: [],
+		content: {
+			cs: {
+				title: 'Import rozpisu a výsledků ze souboru',
+				summary: 'Týmy, zápasy a výsledky sezóny nahrajete ze souboru XLSX nebo CSV, třeba z exportu Českého volejbalového svazu.',
+				items: [
+					'Ve správě sezóny na záložce Více zvolte „Importovat rozpis“. Než import potvrdíte, uvidíte, co se změní.',
+					'Týmy se přiřadí podle názvu a chybějící se založí.',
+					'Novější rozpis můžete nahrát znovu: změní se termíny a místa, zápasy se nezdvojí a odehrané zůstanou, jak jsou.',
+					'Ze souboru s výsledky se uloží i skóre, ve volejbale včetně setů.',
+				],
+			},
+			en: {
+				title: 'Import fixtures and results from a file',
+				summary: 'Load a season’s teams, games and results from an XLSX or CSV file, such as an export from the Czech Volleyball Federation.',
+				items: [
+					'In season management, open the More tab and choose “Import fixture list”. You see what will change before you confirm.',
+					'Teams are matched by name, and missing ones are created.',
+					'You can load a newer fixture list again: dates and venues are updated, games are not duplicated, and played games stay as they are.',
+					'A file with results saves the scores too, with the sets in volleyball.',
+				],
+			},
+		},
+	},
+	{
+		slug: 'vlastni-vzhled-widgetu',
+		releasedAt: '2026-11-18',
+		areas: ['league', 'team', 'tournaments', 'public'],
+		docs: ['vlozeni-na-web'],
+		content: {
+			cs: {
+				title: 'Widget ve vzhledu vašeho webu',
+				summary: 'Tabulku a zápasy vložené na web si přizpůsobíte vlastním CSS.',
+				items: [
+					'V panelu „Vložit na web“ otevřete „Vlastní CSS (pro pokročilé)“ a náhled změny hned ukáže.',
+					'Změníte písmo, velikost a barvy nebo necháte prosvítat pozadí svého webu.',
+					'Písma můžete načíst z Google Fonts. Obrázky a styly z jiných serverů widget nepovolí.',
+				],
+			},
+			en: {
+				title: 'A widget that matches your website',
+				summary: 'Style the table and games embedded on your website with your own CSS.',
+				items: [
+					'In the “Embed on a website” panel, open “Custom CSS (advanced)”. The preview shows your changes straight away.',
+					'Change the font, size and colours, or let your website’s background show through.',
+					'Fonts can load from Google Fonts. The widget does not allow images or styles from other servers.',
+				],
+			},
+		},
+	},
+	{
 		slug: 'stranka-zapasu-turnaje',
 		releasedAt: '2026-11-16',
 		areas: ['tournaments', 'public'],

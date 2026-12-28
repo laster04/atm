@@ -20,7 +20,7 @@ import Seasons from './pages/Seasons';
 import SeasonDetail from './pages/SeasonDetail';
 import TeamDetail from './pages/TeamDetail';
 import PlayerDetail from './pages/PlayerDetail';
-import { TeamManagerLayout, TeamManagerIndex, MyTeamsPage, TeamDetailPage, GameStatsPage, TeamManagerPlayerDetailPage } from './pages/TeamManager';
+import { TeamManagerLayout, TeamManagerIndex, MyTeamsPage, TeamDetailPage, GameStatsPage, TeamManagerEventPage, TeamManagerPlayerDetailPage } from './pages/TeamManager';
 import { SeasonManagerLayout, SeasonManagerIndex, MySeasonsPage, SeasonManagePage } from './pages/SeasonManager';
 import Teams from './pages/Teams';
 import Players from './pages/Players';
@@ -37,6 +37,7 @@ import Registration from './pages/Registration';
 import RegistrationStatus from './pages/Registration/StatusScreen';
 import RegistrationPoster from './pages/Registration/PosterScreen';
 import Scorer, { TournamentScorer } from './pages/Scorer';
+import Attendance from './pages/Attendance';
 import Tournaments from './pages/Tournaments';
 import TournamentSeriesDetail from './pages/Tournaments/SeriesDetail';
 import TournamentDetail from './pages/TournamentDetail';
@@ -91,6 +92,9 @@ function AppContent() {
         <Route path="/zapis/:token" element={<Scorer />} />
         <Route path="/zapis/t/:token" element={<TournamentScorer />} />
 
+        {/* A player's own link: answers without an account, no site chrome. */}
+        <Route path="/dochazka/:token" element={<Attendance />} />
+
         {/* Public part: readable signed out, one header and footer for all. */}
         <Route element={<PublicLayout />}>
           <Route path="/leagues" element={<Leagues />} />
@@ -136,6 +140,7 @@ function AppContent() {
           <Route path="my-teams" element={<MyTeamsPage />} />
           <Route path=":id" element={<TeamDetailPage />} />
           <Route path=":id/game/:gameId" element={<GameStatsPage />} />
+          <Route path=":id/event/:eventId" element={<TeamManagerEventPage />} />
           <Route path=":id/player/:playerId" element={<TeamManagerPlayerDetailPage />} />
           <Route path="game-statistic/:id" element={<GameStatistic />} />
         </Route>

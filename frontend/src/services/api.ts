@@ -12,7 +12,7 @@ import type {
   RegistrationForm, RegistrationSettings, RegistrationInbox, Registration, MyRegistration, RegistrationInput, RegistrationKind,
   RegistrationSettingsInput, RegistrationStatusView, RegistrationFunnel,
   ManagedCompetition,
-  Attendance, AttendanceStatus, MyTeamEvent, TeamEvent, TeamEventInput,
+  Attendance, AttendanceLink, AttendanceOverview, AttendancePage, AttendanceStatus, MyTeamEvent, PlayerPaymentType, TeamEvent, TeamEventDetail, TeamEventInput,
   TournamentSeries, Tournament, TournamentTeam, TournamentPlayer, TournamentPlus, TournamentGameDetail, TournamentSponsor, TournamentDocumentRef,
   TournamentGroup, TournamentGame, TournamentGameStatistic,
   TournamentStanding, TournamentTopScorer,
@@ -70,9 +70,9 @@ api.interceptors.response.use(
     if (error.response?.status === 401 && !isAuthEndpoint) {
       localStorage.removeItem('token');
       localStorage.removeItem('user');
-      // A scorer link needs no account: an old session on the phone is dropped,
-      // not allowed to send the scorer away from the game.
-      if (!window.location.pathname.startsWith('/zapis/')) window.location.href = '/login';
+      // Scorer and attendance links need no account: an old session on the phone
+      // is dropped, not allowed to send its owner away from the page.
+      if (!/^\/(zapis|dochazka)\//.test(window.location.pathname)) window.location.href = '/login';
     }
     return Promise.reject(error);
   }
@@ -365,7 +365,24 @@ export const teamEventApi = {
     note?: string | null
   ) => api.put<Attendance>(`/events/${eventId}/attendance/${playerId}`, { status, note }),
   // Upcoming events across every roster spot the signed-in user holds.
-  getMine: () => api.get<MyTeamEvent[]>('/events/mine')
+  getMine: () => api.get<MyTeamEvent[]>('/events/mine'),
+  getById: (id: string) => api.get<TeamEventDetail>(`/events/${id}`),
+  getOverview: (teamId: string) => api.get<AttendanceOverview>(`/events/team/${teamId}/overview`),
+  // Every player's personal link; the first call makes them.
+  getLinks: (teamId: string) => api.post<AttendanceLink[]>(`/events/team/${teamId}/links`),
+  resetLink: (playerId: string) => api.post<AttendanceLink>(`/events/players/${playerId}/link`),
+  // Payments are for the team's own manager only.
+  setPaymentType: (playerId: string, paymentType: PlayerPaymentType | null) =>
+    api.put(`/events/players/${playerId}/payment-type`, { paymentType }),
+  setPaid: (eventId: string, playerId: string, paid: boolean) =>
+    api.put(`/events/${eventId}/payments/${playerId}`, { paid })
+};
+
+// The player's side of a personal attendance link: the token is the credential.
+export const attendanceApi = {
+  get: (token: string) => api.get<AttendancePage>(`/attendance/${token}`),
+  answer: (token: string, eventId: string, status: AttendanceStatus) =>
+    api.put<AttendancePage>(`/attendance/${token}/events/${eventId}`, { status })
 };
 
 // ── Tournament Series ───────────────────────────────────────

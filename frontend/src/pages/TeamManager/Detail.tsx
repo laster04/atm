@@ -27,7 +27,7 @@ const TAB_IDS: TabType[] = ['overview', 'roster', 'schedule', 'events', 'setting
 export default function Detail() {
 	const { id } = useParams<{ id: string }>();
 	const { t } = useTranslation();
-	const { canManageTeam, user } = useAuth();
+	const { canManageTeam, isAdmin, user } = useAuth();
 
 	// The tab lives in the URL, so returning from a player or game screen lands
 	// on the tab that opened it. Switching replaces the entry: back still leaves
@@ -237,7 +237,12 @@ export default function Detail() {
 						/>
 					)}
 					{activeTab === 'events' && (
-						<EventsTab teamId={team.id} teamColor={localColor} />
+						<EventsTab
+							teamId={team.id}
+							teamName={team.name}
+							teamColor={localColor}
+							seesPayments={isAdmin() || user?.id === team.managerId}
+						/>
 					)}
 					{activeTab === 'settings' && (
 						<SettingsTab

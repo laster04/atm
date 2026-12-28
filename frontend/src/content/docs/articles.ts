@@ -880,7 +880,7 @@ export const ARTICLES: DocsArticle[] = [
 		category: 'team',
 		audiences: ['TEAM'],
 		order: 3,
-		updatedAt: '2026-10-13',
+		updatedAt: '2026-12-28',
 		published: true,
 		related: ['profil-tymu-a-soupiska', 'kalendar-a-udalosti', 'zacinate-jako-manazer-tymu'],
 		content: {
@@ -890,7 +890,7 @@ export const ARTICLES: DocsArticle[] = [
 				keywords: ['pozvánka', 'pozvat hráče', 'účet hráče', 'propojení', 'docházka', 'poslat znovu', 'whatsapp'],
 				blocks: [
 					{ type: 'h', id: 'proc', text: 'Proč hráče zvát' },
-					{ type: 'p', text: 'Hráč s účtem vidí na své úvodní stránce kalendář týmu a u každé akce sám odpoví, zda přijde. Hráče bez účtu můžete v soupisce dál vést – docházku za ně zapisujete vy.' },
+					{ type: 'p', text: 'Hráč s účtem vidí na své úvodní stránce kalendář týmu a u každé akce sám odpoví, zda přijde. Hráči bez účtu odpovídají přes osobní odkaz (viz Kalendář a události), nebo docházku zapíšete za ně.' },
 					{ type: 'h', id: 'poslat', text: 'Odeslání pozvánky' },
 					{ type: 'steps', items: [
 						'Na záložce {ui:teamManagement.pwa.tabs.roster} otevřete hráče.',
@@ -917,7 +917,7 @@ export const ARTICLES: DocsArticle[] = [
 				keywords: ['invitation', 'invite player', 'player account', 'link', 'attendance', 'resend', 'whatsapp'],
 				blocks: [
 					{ type: 'h', id: 'proc', text: 'Why invite players' },
-					{ type: 'p', text: 'A player with an account sees the team calendar on their home page and answers each event themselves. Players without an account stay on the roster – you record their attendance for them.' },
+					{ type: 'p', text: 'A player with an account sees the team calendar on their home page and answers each event themselves. Players without an account answer through a personal link (see Calendar and events), or you record their attendance for them.' },
 					{ type: 'h', id: 'poslat', text: 'Sending the invitation' },
 					{ type: 'steps', items: [
 						'On the {ui:teamManagement.pwa.tabs.roster} tab, open the player.',
@@ -945,14 +945,14 @@ export const ARTICLES: DocsArticle[] = [
 		category: 'team',
 		audiences: ['TEAM'],
 		order: 4,
-		updatedAt: '2026-09-14',
+		updatedAt: '2026-12-28',
 		published: true,
 		related: ['sprava-tymu', 'rozpis-zapasu'],
 		content: {
 			cs: {
 				title: 'Kalendář a události',
 				summary: 'Tréninky, schůzky a docházka hráčů.',
-				keywords: ['kalendář', 'událost', 'trénink', 'schůzka', 'docházka', 'přijdu'],
+				keywords: ['kalendář', 'událost', 'trénink', 'schůzka', 'docházka', 'přijdu', 'odkaz', 'platba', 'zaplaceno', 'dluh'],
 				blocks: [
 					{ type: 'h', id: 'zapasy', text: 'Zápasy v kalendáři' },
 					{ type: 'p', text: 'Zápas s termínem se v {ui:teamManagement.pwa.tabs.events} objeví sám. Zápasy ze soutěže se ručně nezakládají.' },
@@ -963,13 +963,22 @@ export const ARTICLES: DocsArticle[] = [
 						'Vyplňte název, začátek a případně místo.',
 					] },
 					{ type: 'h', id: 'dochazka', text: 'Docházka' },
-					{ type: 'p', text: 'U každé události hráči odpovídají {ui:teamManagement.events.status.ATTENDING}, {ui:teamManagement.events.status.NOT_ATTENDING} nebo {ui:teamManagement.events.status.MAYBE}. Hráč s propojeným účtem odpovídá sám, za ostatní odpovídá manažer.' },
+					{ type: 'p', text: 'U každé události hráči odpovídají {ui:teamManagement.events.status.ATTENDING}, {ui:teamManagement.events.status.NOT_ATTENDING} nebo {ui:teamManagement.events.status.MAYBE}. Hráč s propojeným účtem odpovídá na své úvodní stránce, hráč bez účtu přes osobní odkaz. Po začátku události už odpovědi mění jen manažer: otevřete ji a zvolte {ui:teamManagement.attendance.editAnswers}.' },
+					{ type: 'h', id: 'odkaz', text: 'Osobní odkaz pro hráče bez účtu' },
+					{ type: 'steps', items: [
+						'Na záložce {ui:teamManagement.pwa.tabs.events} přepněte na {ui:teamManagement.attendance.viewAttendancePayments} a otevřete {ui:teamManagement.attendance.links.openWithPayments}.',
+						'U hráče zvolte {ui:teamManagement.attendance.links.send} nebo {ui:teamManagement.attendance.links.copy} a pošlete mu ho, třeba přes WhatsApp.',
+						'Hráč na odkazu vidí nadcházející zápasy a tréninky a u každého odpoví. Odkaz platí pořád, stačí ho poslat jednou.',
+					] },
+					{ type: 'note', tone: 'important', text: 'Kdo má odkaz, odpovídá za toho hráče. Dostal-li se k někomu jinému, zvolte {ui:teamManagement.attendance.links.replace}; starý přestane hned fungovat.' },
+					{ type: 'h', id: 'platby', text: 'Kdo zaplatil za zápas' },
+					{ type: 'p', text: 'Tamtéž u hráče nastavíte, zda platí {ui:teamManagement.attendance.paymentType.PER_MATCH}, nebo {ui:teamManagement.attendance.paymentType.LONG_TERM}. Kdo platí za zápas a přijde, dluží, dokud zápas neoznačíte jako zaplacený: v detailu zápasu, nebo v přehledu. Částky ATM neeviduje. Platby vidí jen manažer týmu.' },
 				],
 			},
 			en: {
 				title: 'Calendar and events',
 				summary: 'Training, meetings and player attendance.',
-				keywords: ['calendar', 'event', 'training', 'meeting', 'attendance', 'attending'],
+				keywords: ['calendar', 'event', 'training', 'meeting', 'attendance', 'attending', 'link', 'payment', 'paid', 'debt'],
 				blocks: [
 					{ type: 'h', id: 'zapasy', text: 'Games in the calendar' },
 					{ type: 'p', text: 'A game with a date appears in the {ui:teamManagement.pwa.tabs.events} on its own. Competition games are never added by hand.' },
@@ -980,7 +989,16 @@ export const ARTICLES: DocsArticle[] = [
 						'Fill in the title, start and, if you like, the place.',
 					] },
 					{ type: 'h', id: 'dochazka', text: 'Attendance' },
-					{ type: 'p', text: 'For each event players answer {ui:teamManagement.events.status.ATTENDING}, {ui:teamManagement.events.status.NOT_ATTENDING} or {ui:teamManagement.events.status.MAYBE}. A player linked to an account answers for themselves; the manager answers for everyone else.' },
+					{ type: 'p', text: 'For each event players answer {ui:teamManagement.events.status.ATTENDING}, {ui:teamManagement.events.status.NOT_ATTENDING} or {ui:teamManagement.events.status.MAYBE}. A player linked to an account answers on their home page, a player without one through a personal link. Once an event has started only the manager changes answers: open it and choose {ui:teamManagement.attendance.editAnswers}.' },
+					{ type: 'h', id: 'odkaz', text: 'A personal link for players without an account' },
+					{ type: 'steps', items: [
+						'In the {ui:teamManagement.pwa.tabs.events} switch to {ui:teamManagement.attendance.viewAttendancePayments} and open {ui:teamManagement.attendance.links.openWithPayments}.',
+						'Choose {ui:teamManagement.attendance.links.send} or {ui:teamManagement.attendance.links.copy} next to a player and send it to them, for example on WhatsApp.',
+						'Behind the link the player sees upcoming games and trainings and answers each one. The link keeps working, so it is enough to send it once.',
+					] },
+					{ type: 'note', tone: 'important', text: 'Whoever has the link answers for that player. If it got to someone else, choose {ui:teamManagement.attendance.links.replace}; the old one stops working at once.' },
+					{ type: 'h', id: 'platby', text: 'Who has paid for a game' },
+					{ type: 'p', text: 'In the same place you set whether a player pays {ui:teamManagement.attendance.paymentType.PER_MATCH} or {ui:teamManagement.attendance.paymentType.LONG_TERM}. A player who pays per match and comes owes for it until you mark it paid, on the match or in the overview. ATM does not record amounts. Only the team manager sees payments.' },
 				],
 			},
 		},

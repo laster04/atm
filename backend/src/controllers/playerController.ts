@@ -267,6 +267,8 @@ export const movePlayer = async (req: AuthRequest, res: Response): Promise<void>
       await tx.attendance.deleteMany({
         where: { playerId: id, event: { teamId: player.teamId } },
       });
+      // So does the link the old manager handed out, and how the player paid.
+      await tx.playerPrivate.deleteMany({ where: { playerId: id } });
 
       // A goalie moved to a basketball team has no position there any more.
       const targetPositions = positionsForSports([

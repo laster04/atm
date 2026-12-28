@@ -451,6 +451,60 @@ export interface MyTeamEvent extends Omit<TeamEvent, 'attendances'> {
   myAttendance: Pick<Attendance, 'id' | 'playerId' | 'status' | 'note'> | null;
 }
 
+export type PlayerPaymentType = 'PER_MATCH' | 'LONG_TERM';
+
+/** A roster member on one event, from `GET /events/:id`. */
+export interface TeamEventPlayer {
+  id: string;
+  name: string;
+  number: number | null;
+  status: AttendanceStatus;
+  note: string | null;
+  /** The payment side is there only when the event's `payments` is true. */
+  paymentType?: PlayerPaymentType | null;
+  /** Pays for this one match; settled on the day, whatever the type says later. */
+  perMatch?: boolean;
+  paid?: boolean;
+}
+
+export interface TeamEventDetail extends Omit<TeamEvent, 'attendances'> {
+  team: Pick<Team, 'id' | 'name' | 'primaryColor'>;
+  /** Whether the viewer sees payments: the team's own manager, on a match. */
+  payments: boolean;
+  players: TeamEventPlayer[];
+}
+
+export type MatchAttendance = 'CAME' | 'PAID' | 'OWES';
+
+/** Players against played matches; a match a player missed is left out of theirs. */
+export interface AttendanceOverview {
+  payments: boolean;
+  matches: { id: string; title: string; startsAt: string }[];
+  players: {
+    id: string;
+    name: string;
+    number: number | null;
+    paymentType?: PlayerPaymentType | null;
+    matches: Record<string, MatchAttendance>;
+  }[];
+}
+
+/** A player's own link for answering without an account. */
+export interface AttendanceLink {
+  playerId: string;
+  url: string;
+  lastUsedAt: string | null;
+}
+
+/** What a player sees behind their link. */
+export interface AttendancePage {
+  player: { name: string; number: number | null };
+  team: Pick<Team, 'id' | 'name' | 'logo' | 'primaryColor'>;
+  events: (Pick<TeamEvent, 'id' | 'type' | 'title' | 'description' | 'startsAt' | 'endsAt' | 'location'> & {
+    status: AttendanceStatus;
+  })[];
+}
+
 export interface TeamEventInput {
   type?: TeamEventType;
   title: string;

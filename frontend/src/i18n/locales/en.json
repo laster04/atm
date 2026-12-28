@@ -677,6 +677,92 @@
       "saved": "Logo saved",
       "removed": "Logo removed",
       "saveError": "The logo could not be saved"
+    },
+    "attendance": {
+      "title": "Attendance",
+      "viewLabel": "Calendar view",
+      "viewEvents": "Events",
+      "viewAttendancePayments": "Attendance & payments",
+      "loadError": "Failed to load attendance",
+      "eventError": "Failed to load the event",
+      "payError": "Failed to save the payment",
+      "player": "Player",
+      "total": "Total",
+      "came": "Came",
+      "owesMark": "due",
+      "cell": {
+        "CAME": "came",
+        "PAID": "came and paid",
+        "OWES": "came, not paid",
+        "MISSED": "did not come"
+      },
+      "owed_one": "{{count}} payment missing",
+      "owed_other": "{{count}} payments missing",
+      "allPaid": "Everything is paid",
+      "tapHint": "Tap \"{{mark}}\" to mark the match as paid; tap again to undo. Tap a date to open the match.",
+      "noMatches": "No match has been played yet. After the first one you will see here who came.",
+      "setupPayments": "Does anyone pay for each match separately? Set it for your players and ATM will keep track of who has not paid.",
+      "paymentType": {
+        "PER_MATCH": "Per match",
+        "LONG_TERM": "Long-term"
+      },
+      "paidOf_one": "{{paid}} of {{count}} paid",
+      "paidOf_other": "{{paid}} of {{count}} paid",
+      "nobodyPays": "Nobody pays for this match",
+      "longTermCount_one": "{{count}} more player pays long-term.",
+      "longTermCount_other": "{{count}} more players pay long-term.",
+      "unsetCount_one": "It is not set how {{count}} player pays.",
+      "unsetCount_other": "It is not set how {{count}} players pay.",
+      "setTypes": "Set it",
+      "paid": "paid",
+      "unpaid": "not paid",
+      "owes": "owes",
+      "paidNotComing": "paid, not coming",
+      "whoComes": "Who is coming",
+      "whoCame": "Who came",
+      "editAnswers": "Edit answers",
+      "doneEditing": "Done",
+      "group": {
+        "future": {
+          "coming": "Coming",
+          "maybe": "Maybe",
+          "silent": "No answer",
+          "notComing": "Not coming"
+        },
+        "past": {
+          "coming": "Came",
+          "maybe": "Maybe",
+          "silent": "No answer",
+          "notComing": "Did not come"
+        }
+      },
+      "remind_one": "Remind {{count}} player",
+      "remind_other": "Remind {{count}} players",
+      "deleteHint": "All answers and payments for this event are deleted too. This cannot be undone.",
+      "links": {
+        "open": "Player links",
+        "openWithPayments": "Player links and payments",
+        "remindTitle": "Who to remind",
+        "hint": "Every player has their own link for answering without an account. Send it once, it keeps working.",
+        "paymentHint": "A change applies to today's and later matches. Older debts stay.",
+        "message": "{{team}}: tell us here whether you are coming to matches and trainings: {{link}} The link is yours only, please do not pass it on.",
+        "send": "Send link",
+        "copy": "Copy",
+        "copied": "Copied",
+        "copyError": "Failed to copy the link",
+        "opened": "Link opened {{date}}",
+        "notOpened": "Link not opened yet",
+        "loadError": "Failed to load the links",
+        "payFor": "How {{name}} pays",
+        "typeError": "Failed to save how the player pays",
+        "replace": "Create a new link",
+        "replaceFor": "Create a new link for {{name}}",
+        "replaceHint": "The current link stops working at once. You will have to send the player the new one.",
+        "replaced": "The new link is ready, send it to the player",
+        "replaceError": "Failed to create a new link",
+        "remindHint": "Send everyone a message with their link. ATM does not send anything by itself.",
+        "remindMessage": "{{team}}: we do not know yet whether you are coming to {{event}}. Please answer here: {{link}}"
+      }
     }
   },
   "seasonManagement": {
@@ -3753,6 +3839,25 @@
       "TEAMS_UNKNOWN": "The teams of this game are not known yet."
     }
   },
+  "attendancePage": {
+    "documentTitle": "Attendance",
+    "missingTitle": "This link does not work",
+    "missingText": "Check that the whole address was copied, or ask your team manager for a new link.",
+    "offlineTitle": "The page could not be loaded",
+    "offlineText": "Check your connection and try again.",
+    "waiting_one": "{{count}} event is waiting for your answer",
+    "waiting_other": "{{count}} events are waiting for your answer",
+    "allAnswered": "All done, nothing else is waiting",
+    "nothingPlanned": "Nothing planned yet",
+    "notSure": "Not sure yet",
+    "answered": "Answered",
+    "change": "Change",
+    "showMore_one": "Show {{count}} more",
+    "showMore_other": "Show {{count}} more",
+    "answerError": "Failed to save your answer",
+    "changedError": "This event has changed or already started. The list is now up to date.",
+    "keepPrivate": "This link is yours only, please do not pass it on."
+  },
   "cookieConsent": {
     "title": "Cookies for measuring ads",
     "text": "We start Google Ads measurement only with your consent. Without it, Google's script is not loaded at all.",
@@ -3796,7 +3901,7 @@
         "items": [
           "rosters: player name, shirt number, position, year of birth and a note,",
           "games: results, goals, assists, cards, penalties and other statistics,",
-          "trainings and attendance: who signed up for a training or game,",
+          "trainings and attendance: who signed up for a training or game and whether a player has paid for a game (no amounts; payments are seen by the team manager, not by other players or the organiser),",
           "team registrations: the contact person's name, e-mail, phone and a note,",
           "documents and logos the organiser uploads (rules, regulations, team and partner logos)."
         ],
@@ -3930,7 +4035,7 @@
         "items": [
           "Subject and duration: storing and displaying the data the organiser and team managers enter into ATM, for as long as the organiser uses ATM.",
           "Nature and purpose: keeping competition records, computing tables and statistics, publishing according to the visibility settings, sending invitations and summaries, handling registrations.",
-          "Data and data subjects: players, team managers, coaches and team contact persons; name, shirt number, position, year of birth, notes, statistics, attendance, registration contacts and uploaded documents.",
+          "Data and data subjects: players, team managers, coaches and team contact persons; name, shirt number, position, year of birth, notes, statistics, attendance, match payments (yes/no), registration contacts and uploaded documents.",
           "Instructions: we process the data only according to these terms and the settings the organiser chooses in ATM. If we consider an instruction unlawful, we will say so.",
           "Confidentiality and security: only authorised people bound by confidentiality have access to the data. We use encrypted connections, store passwords only as hashes, control access by roles and back up the database.",
           "Sub-processors: the organiser gives us general authorisation to engage sub-processors. Currently these are Railway Corporation (servers and database), Cloudflare, Inc. (website delivery and file storage) and Resend (e-mails). We announce changes at least 30 days ahead on the privacy policy page or by e-mail; the organiser may object and end the contract.",
