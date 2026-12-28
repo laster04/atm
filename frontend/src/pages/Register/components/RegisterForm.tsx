@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { authApi } from '@/services/api';
 import { normalizeEmail } from '@/utils/email';
 import { safeNextPath, withNext } from '@/utils/nextPath';
+import { trackSignUp } from '@/utils/adsConversion';
 import { AxiosError } from 'axios';
 import { CheckCircle, Mail, Trophy } from 'lucide-react';
 import GoogleSignInButton from '@components/GoogleSignInButton';
@@ -42,6 +43,7 @@ export default function RegisterForm() {
     try {
       const email = normalizeEmail(data.email);
       await authApi.register({ email, password: data.password, name: data.name, role, ...(next && { next }) });
+      trackSignUp();
       setRegisteredEmail(email);
       setSuccess(true);
     } catch (err) {

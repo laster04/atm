@@ -226,7 +226,7 @@ Images: reuse the 1.91:1 and square creatives from the first campaign (canvas bo
 | Description | Tabulka a statistiky hráčů se počítají z výsledků, které zadáte u zápasu. | 73 |
 | Description | Fanoušci vidí výsledky bez registrace. Tabulku vložíte i na web klubu. | 70 |
 | Description | Přihlášky týmů online s uzávěrkou a čekací listinou. | 52 |
-| Description | Hokej, florbal, fotbal, volejbal, házená a další sporty. | 56 |
+| Description | Hokej, florbal, fotbal, volejbal i basketbal. | 45 |
 
 ### Slovak asset group
 
@@ -245,7 +245,7 @@ Images: reuse the 1.91:1 and square creatives from the first campaign (canvas bo
 | Description | Tabuľka a štatistiky hráčov sa počítajú z výsledkov zadaných pri zápase. | 72 |
 | Description | Fanúšikovia vidia výsledky bez registrácie. Tabuľku vložíte aj na web klubu. | 76 |
 | Description | Prihlášky tímov online s uzávierkou a čakacou listinou. | 55 |
-| Description | Hokej, florbal, futbal, volejbal, hádzaná a ďalšie športy. | 58 |
+| Description | Hokej, florbal, futbal, volejbal aj basketbal. | 46 |
 
 Targeting: start with *optimised targeting* off and these custom segments — people who searched the Search keywords above, and people browsing sites like `ceskyflorbal.cz`, `cvf.cz`, `cslh.cz`, `fotbal.cz`, `szfb.sk`, `hockeyslovakia.sk`, `svf.sk`. Exclude placements: mobile games apps (category *Games*).
 
