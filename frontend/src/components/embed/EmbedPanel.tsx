@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { Check, Copy } from 'lucide-react';
 import { embedApi } from '@/services/api';
 import type { EmbedCompetition, EmbedTeamOption } from '@types';
-import type { EmbedLang } from '@/embed/Widget';
+import { EMBED_LANGS, embedLangOf, type EmbedLang } from '@/embed/langs';
+import { menuLanguages } from '@/i18n/languages';
 import { CUSTOM_CSS_MAX, sanitizeCustomCss } from '@/embed/customCss';
 
 interface EmbedPanelProps {
@@ -40,7 +41,7 @@ export default function EmbedPanel({ kind, id, accent, fixedTeam }: EmbedPanelPr
 	const [results, setResults] = useState(true);
 	const [theme, setTheme] = useState<'light' | 'dark'>('light');
 	const [color, setColor] = useState(accent);
-	const [lang, setLang] = useState<EmbedLang>(i18n.language.startsWith('en') ? 'en' : i18n.language.startsWith('sk') ? 'sk' : 'cs');
+	const [lang, setLang] = useState<EmbedLang>(embedLangOf(i18n.language));
 	const [logos, setLogos] = useState(true);
 	const [hideBrand, setHideBrand] = useState(false);
 	const [css, setCss] = useState('');
@@ -186,9 +187,9 @@ export default function EmbedPanel({ kind, id, accent, fixedTeam }: EmbedPanelPr
 						<label className={label}>
 							{t('embedPanel.language')}
 							<select className={field} value={lang} onChange={(e) => setLang(e.target.value as EmbedLang)}>
-								<option value="cs">Čeština</option>
-								<option value="en">English</option>
-								<option value="sk">Slovenčina</option>
+								{menuLanguages(i18n.language)
+									.filter(({ code }) => (EMBED_LANGS as readonly string[]).includes(code))
+									.map(({ code, label: name }) => <option key={code} value={code}>{name}</option>)}
 							</select>
 						</label>
 					</div>

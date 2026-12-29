@@ -13,8 +13,8 @@ export default function Panel({ title, description, action, flush, className = '
 	return (
 		<section className={`overflow-hidden rounded-2xl border border-border bg-card shadow-sm ${className}`}>
 			{(title || action) && (
-				<header className="flex items-start gap-3 border-b border-border px-5 py-4">
-					<div className="flex min-w-0 flex-col gap-1">
+				<header className="flex flex-wrap items-start gap-x-3 gap-y-2 border-b border-border px-5 py-4">
+					<div className="flex min-w-[45%] flex-1 flex-col gap-1">
 						{title && <h2 className="text-[17px] font-bold leading-tight">{title}</h2>}
 						{description && <div className="text-[13px] text-muted-foreground">{description}</div>}
 					</div>

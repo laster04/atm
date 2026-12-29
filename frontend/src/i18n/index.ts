@@ -11,6 +11,7 @@ const STORAGE_KEY = 'i18nextLng';
 const LOADERS: Record<string, () => Promise<{ default: Record<string, unknown> }>> = {
 	sk: () => import('./locales/sk.json'),
 	pl: () => import('./locales/pl.json'),
+	de: () => import('./locales/de.json'),
 };
 
 const stored = (): string | null => {

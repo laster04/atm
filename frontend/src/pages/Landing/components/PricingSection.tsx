@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Check } from 'lucide-react';
 import { billingApi } from '@/services/api';
+import { languageOf } from '@/i18n/languages';
 import { formatMoney } from '@/utils/money';
 import type { PlanName, PublicPlanPrice } from '@types';
 import LeaguePlanInterest from './LeaguePlanInterest';
@@ -28,6 +29,8 @@ export default function PricingSection({ signedIn }: { signedIn: boolean }) {
 	// No prices, no section: a price list with gaps would mislead more than none.
 	if (!plans || plans.length === 0) return null;
 	const free = plans.find((plan) => plan.plan === 'FREE');
+	// German readers pay in euros and have no use for crowns; their texts name one price only.
+	const currency = languageOf(i18n.language)?.code === 'de' ? 'EUR' : 'CZK';
 
 	return (
 		<section id="cenik" className="mx-auto w-full max-w-[1600px] px-4 py-14 sm:px-8">
@@ -59,7 +62,7 @@ export default function PricingSection({ signedIn }: { signedIn: boolean }) {
 							</div>
 							<div className="flex flex-col">
 								<span className="text-[30px] font-extrabold leading-none tracking-tight tabular-nums">
-									{formatMoney(plan.prices.CZK, 'CZK', i18n.language)}
+									{formatMoney(plan.prices[currency], currency, i18n.language)}
 								</span>
 								<span className="mt-1.5 text-[12.5px] text-muted-foreground">
 									{plan.prices.CZK > 0
