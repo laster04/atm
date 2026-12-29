@@ -479,7 +479,8 @@ export type MatchAttendance = 'CAME' | 'PAID' | 'OWES';
 /** Players against played matches; a match a player missed is left out of theirs. */
 export interface AttendanceOverview {
   payments: boolean;
-  matches: { id: string; title: string; startsAt: string }[];
+  /** `gameId` is set on a league fixture, whose page is the game's. */
+  matches: { id: string; title: string; startsAt: string; gameId: string | null }[];
   players: {
     id: string;
     name: string;

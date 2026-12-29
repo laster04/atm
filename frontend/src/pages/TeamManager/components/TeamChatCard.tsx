@@ -11,13 +11,14 @@ import { Input } from '@/components/base/input';
 interface TeamChatCardProps {
 	teamId: string;
 	initialUrl: string | null | undefined;
+	onSaved?: (url: string | null) => void;
 }
 
 /**
  * The team keeps talking where it already talks: the manager pastes the group's
  * invite link and every player gets a button to it on their dashboard.
  */
-export default function TeamChatCard({ teamId, initialUrl }: TeamChatCardProps) {
+export default function TeamChatCard({ teamId, initialUrl, onSaved }: TeamChatCardProps) {
 	const { t } = useTranslation();
 	const [saved, setSaved] = useState(initialUrl ?? '');
 	const [value, setValue] = useState(initialUrl ?? '');
@@ -40,6 +41,7 @@ export default function TeamChatCard({ teamId, initialUrl }: TeamChatCardProps) 
 			const res = await teamApi.update(teamId, { chatUrl: next.trim() || null });
 			setSaved(res.data.chatUrl ?? '');
 			setValue(res.data.chatUrl ?? '');
+			onSaved?.(res.data.chatUrl ?? null);
 			toast.success(t(res.data.chatUrl ? 'teamManagement.chat.saved' : 'teamManagement.chat.removed'));
 		} catch (err) {
 			const axiosError = err as AxiosError<{ error: string }>;
@@ -55,7 +57,7 @@ export default function TeamChatCard({ teamId, initialUrl }: TeamChatCardProps) 
 		<Card>
 			<CardHeader>
 				<div className="flex items-center gap-2">
-					<MessageCircle className="size-5 text-primary" aria-hidden />
+					<MessageCircle className="size-5 shrink-0 text-[color:var(--team-text)]" aria-hidden />
 					<div>
 						<CardTitle>{t('teamManagement.chat.title')}</CardTitle>
 						<CardDescription>{t('teamManagement.chat.description')}</CardDescription>
@@ -86,7 +88,7 @@ export default function TeamChatCard({ teamId, initialUrl }: TeamChatCardProps) 
 						<button
 							type="submit"
 							disabled={!dirty || saving}
-							className="h-11 flex-1 rounded-[10px] bg-primary text-[14.5px] font-semibold text-primary-foreground disabled:opacity-50"
+							className="h-11 flex-1 rounded-[10px] bg-[color:var(--team)] text-[14.5px] font-semibold text-[color:var(--team-ink)] disabled:opacity-50"
 						>
 							{t('teamManagement.chat.save')}
 						</button>

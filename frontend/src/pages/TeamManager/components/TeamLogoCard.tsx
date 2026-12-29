@@ -39,7 +39,7 @@ export default function TeamLogoCard({ teamId, teamName, color, initialLogo, onL
 		<Card>
 			<CardHeader>
 				<div className="flex items-center gap-2">
-					<Image className="size-5 text-primary" aria-hidden />
+					<Image className="size-5 shrink-0 text-[color:var(--team-text)]" aria-hidden />
 					<div>
 						<CardTitle>{t('teamManagement.logo.title')}</CardTitle>
 						<CardDescription>{t('teamManagement.logo.description')}</CardDescription>

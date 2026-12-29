@@ -1342,23 +1342,6 @@
        three lines. One row per player, position kept, 44px+ touch targets.
        ------------------------------------------------------------------------- */
 
-    .tm-toolbar {
-        @apply sticky top-0 z-10 flex items-center gap-2 overflow-x-auto bg-card border-b border-border px-4 py-2;
-        scrollbar-width: none;
-    }
-
-    .tm-toolbar::-webkit-scrollbar {
-        display: none;
-    }
-
-    .tm-search {
-        @apply flex items-center gap-2 w-full h-11 rounded-lg bg-input-background px-3;
-    }
-
-    .tm-search input {
-        @apply flex-1 bg-transparent border-0 outline-none text-sm min-w-0;
-    }
-
     .tm-pill-strip {
         @apply flex min-w-0 flex-1 items-center gap-2 overflow-x-auto;
         scrollbar-width: none;
@@ -1374,14 +1357,6 @@
 
     .tm-sort-pill[aria-pressed="true"] {
         @apply text-white border-transparent;
-    }
-
-    .tm-player-row {
-        @apply flex items-center gap-3 w-full min-h-[62px] px-4 py-2 text-left border-b border-border transition-colors;
-    }
-
-    .tm-player-row:active {
-        @apply bg-muted/40;
     }
 
     .tm-player-number {
@@ -1402,22 +1377,6 @@
 
     .tm-player-meta {
         @apply text-xs text-muted-foreground leading-tight truncate;
-    }
-
-    .tm-player-stats {
-        @apply flex shrink-0 gap-1;
-    }
-
-    .tm-player-stat {
-        @apply flex w-9 flex-col items-center gap-px;
-    }
-
-    .tm-player-stat b {
-        @apply text-[15px] font-semibold leading-none tabular-nums;
-    }
-
-    .tm-player-stat span {
-        @apply text-[9px] font-semibold uppercase tracking-wider text-muted-foreground leading-none;
     }
 
     .tm-fab {
@@ -1452,72 +1411,6 @@
         @apply text-[11.5px] font-semibold uppercase tracking-wider text-muted-foreground;
     }
 
-    .tm-game-card {
-        @apply flex items-center gap-3 w-full p-3 text-left bg-card border border-border rounded-xl shadow-sm transition-colors;
-    }
-
-    .tm-game-card:active {
-        @apply bg-muted/30;
-    }
-
-    .tm-date-block {
-        @apply flex flex-col items-center justify-center gap-px shrink-0 w-[46px] py-1.5 rounded-lg bg-input-background;
-    }
-
-    .tm-date-block .tm-date-dow {
-        @apply text-[10.5px] font-semibold uppercase tracking-wide text-muted-foreground;
-    }
-
-    .tm-date-block .tm-date-day {
-        @apply text-[19px] font-bold leading-none;
-    }
-
-    .tm-date-block .tm-date-mon {
-        @apply text-[10.5px] text-muted-foreground;
-    }
-
-    .tm-date-block.is-postponed {
-        background-color: #fef3c7;
-    }
-
-    .tm-date-block.is-postponed .tm-date-dow,
-    .tm-date-block.is-postponed .tm-date-mon {
-        color: #92400e;
-    }
-
-    .tm-date-block.is-postponed .tm-date-day {
-        color: #92400e;
-        text-decoration: line-through;
-    }
-
-    .tm-date-block.is-tbd .tm-date-day {
-        @apply text-sm font-semibold text-muted-foreground;
-    }
-
-    .tm-game-main {
-        @apply flex flex-col gap-1 flex-1 min-w-0;
-    }
-
-    .tm-game-opponent {
-        @apply text-[15.5px] font-semibold leading-tight truncate;
-    }
-
-    .tm-game-meta {
-        @apply flex items-center gap-1.5 text-xs text-muted-foreground min-w-0;
-    }
-
-    .tm-game-meta > span {
-        @apply truncate;
-    }
-
-    .tm-side-pill {
-        @apply shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wide;
-    }
-
-    .tm-side-pill.is-away {
-        @apply border border-border text-muted-foreground;
-    }
-
     .tm-status-pill {
         @apply shrink-0 px-2 py-0.5 rounded-lg text-[11px] font-semibold;
     }
@@ -1528,10 +1421,6 @@
 
     .tm-rows-card > * + * {
         @apply border-t border-border;
-    }
-
-    .tm-compact-row {
-        @apply flex items-center gap-3 w-full min-h-[54px] px-3 text-left;
     }
 
     /* -------------------------------------------------------------------------

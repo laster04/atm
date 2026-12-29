@@ -20,7 +20,7 @@ export default function TeamEmbedCard({ team, seasonId }: TeamEmbedCardProps) {
 		<Card>
 			<CardHeader>
 				<div className="flex items-center gap-2">
-					<Code2 className="size-5 text-primary" aria-hidden />
+					<Code2 className="size-5 shrink-0 text-[color:var(--team-text)]" aria-hidden />
 					<div>
 						<CardTitle>{t('embedPanel.title')}</CardTitle>
 						<CardDescription>{t('embedPanel.teamHint')}</CardDescription>

@@ -5,7 +5,7 @@ import { Prisma, SportType } from '@prisma/client';
 import { STAT_KEYS, type StatKey, checkStats, profileFor } from '../services/sports/profile.js';
 import { toId } from '../utils/ids.js';
 import { isAdmin } from '../services/access.js';
-import { listedGameWhere } from '../services/visibility.js';
+import { listedGameWhere, teamSeasonWhere } from '../services/visibility.js';
 
 /**
  * A statistic row belongs to one player on one team in one game, so two people
@@ -46,8 +46,13 @@ export const getStatisticsByGameId = async (req: Request, res: Response): Promis
 export const getStatisticsByPlayerId = async (req: AuthRequest, res: Response): Promise<void> => {
 	try {
 		const { playerId } = req.params;
+		const player = await prisma.player.findUnique({ where: { id: playerId }, select: { teamId: true } });
+		if (!player) {
+			res.json([]);
+			return;
+		}
 		const statistics = await prisma.playerGameStatistic.findMany({
-			where: { playerId: playerId, game: listedGameWhere(req.user) },
+			where: { playerId: playerId, game: { season: await teamSeasonWhere(req.user, player.teamId) } },
 			include: {
 				game: {
 					include: {

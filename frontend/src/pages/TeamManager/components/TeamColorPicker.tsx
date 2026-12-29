@@ -67,7 +67,7 @@ export default function TeamColorPicker({
 		<Card>
 			<CardHeader>
 				<div className="flex items-center gap-2">
-					<Palette className="size-5 text-primary"/>
+					<Palette className="size-5 shrink-0 text-[color:var(--team-text)]"/>
 					<div>
 						<CardTitle>{t('teamManagement.branding.title')}</CardTitle>
 						<CardDescription>{t('teamManagement.branding.description', { name: teamName })}</CardDescription>

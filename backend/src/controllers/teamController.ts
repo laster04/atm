@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import prisma from '../config/database.js';
 import { canAdministerTeam } from '../services/access.js';
 import { canSeeFullRoster, toPublicManager, toPublicPlayer } from '../services/publicView.js';
-import { listedSeasonWhere, listedTeamWhere } from '../services/visibility.js';
+import { listedSeasonWhere, listedTeamWhere, teamSeasonWhere } from '../services/visibility.js';
 import { teamSports } from '../services/teamSports.js';
 import {
   AuthRequest,
@@ -18,6 +18,7 @@ import { assertSeasonTeamSlot, SeasonTeamLimitError, seasonTeamLimitBody } from 
 
 export const getMyTeams = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
+    const now = new Date();
     const teams = await prisma.team.findMany({
       where: { managerId: req.user!.id },
       include: {
@@ -32,15 +33,15 @@ export const getMyTeams = async (req: AuthRequest, res: Response): Promise<void>
         },
         _count: { select: { players: true } },
         manager: { select: { id: true, name: true, email: true } },
-        // Only the next dated fixture on each side; the list screen shows one.
+        // Only the next fixture still ahead on each side; the list screen shows one.
         homeGames: {
-          where: { status: 'SCHEDULED', date: { not: null } },
+          where: { status: 'SCHEDULED', date: { gte: now } },
           include: { awayTeam: { select: { id: true, name: true } } },
           orderBy: { date: 'asc' },
           take: 1
         },
         awayGames: {
-          where: { status: 'SCHEDULED', date: { not: null } },
+          where: { status: 'SCHEDULED', date: { gte: now } },
           include: { homeTeam: { select: { id: true, name: true } } },
           orderBy: { date: 'asc' },
           take: 1
@@ -91,13 +92,14 @@ export const getTeamById = async (req: AuthRequest, res: Response): Promise<void
   try {
     const { id } = req.params;
     // A team is never hidden, but what it did in a hidden season is: its page
-    // shows the seasons and fixtures that are listed, and nothing else.
-    const listedSeason = listedSeasonWhere(req.user);
+    // shows the seasons and fixtures that are listed, and to its own manager
+    // also the unlisted ones.
+    const shownSeason = await teamSeasonWhere(req.user, id);
     const team = await prisma.team.findUnique({
       where: { id: id },
       include: {
         seasonTeams: {
-          where: { season: listedSeason },
+          where: { season: shownSeason },
           include: {
             season: {
               include: {
@@ -109,16 +111,16 @@ export const getTeamById = async (req: AuthRequest, res: Response): Promise<void
         players: { orderBy: { number: 'asc' } },
         manager: { select: { id: true, name: true, email: true } },
         homeGames: {
-          where: { season: listedSeason },
+          where: { season: shownSeason },
           include: {
-            awayTeam: { select: { id: true, name: true } }
+            awayTeam: { select: { id: true, name: true, logo: true, primaryColor: true } }
           },
           orderBy: { date: 'asc' }
         },
         awayGames: {
-          where: { season: listedSeason },
+          where: { season: shownSeason },
           include: {
-            homeTeam: { select: { id: true, name: true } }
+            homeTeam: { select: { id: true, name: true, logo: true, primaryColor: true } }
           },
           orderBy: { date: 'asc' }
         }

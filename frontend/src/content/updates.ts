@@ -39,6 +39,36 @@ export const updatesLocale = (language: string | undefined): UpdatesLocale =>
 
 export const RELEASES: ReleaseNote[] = [
 	{
+		slug: 'nova-sprava-tymu',
+		releasedAt: '2026-12-29',
+		areas: ['team', 'fixes'],
+		docs: ['sprava-tymu'],
+		content: {
+			cs: {
+				title: 'Nová správa týmu',
+				summary: 'Přehlednější menu, na úvod to, co na vás čeká, a všechno k zápasu na jedné stránce.',
+				items: [
+					'Menu má pět míst: Domů, Program, Hráči, Platby a Tým. Zápasy a tréninky jsou v Programu pohromadě.',
+					'Domů ukazuje, co na vás čeká: chybějící výsledek, hráče bez odpovědi a nezaplacené zápasy.',
+					'Zápas má jednu stránku. Před ním vidíte, kdo přijde, po něm zapíšete výsledek a góly a odškrtnete platby. Sestava se předvyplní podle docházky.',
+					'Platby mají vlastní místo se seznamem, kdo ještě nezaplatil.',
+					'Opraveno: manažer týmu teď vidí zápasy a tabulku i v neveřejné sezóně, kterou jeho tým hraje.',
+				],
+			},
+			en: {
+				title: 'A new way to manage your team',
+				summary: 'A clearer menu, what is waiting for you first, and everything about a game on one page.',
+				items: [
+					'The menu has five places: Home, Schedule, Players, Payments and Team. Games and training sit together in the Schedule.',
+					'Home shows what is waiting for you: a missing score, players who have not answered and unpaid games.',
+					'A game has one page. Before it you see who is coming; after it you enter the score and goals and tick off payments. The line-up is filled in from attendance.',
+					'Payments have a place of their own, listing who has not paid yet.',
+					'Fixed: a team manager now sees the games and table of an unlisted season their team plays in.',
+				],
+			},
+		},
+	},
+	{
 		slug: 'dochazka-pres-odkaz-a-platby',
 		releasedAt: '2026-12-28',
 		areas: ['team'],

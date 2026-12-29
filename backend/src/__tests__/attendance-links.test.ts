@@ -227,6 +227,45 @@ describe('payments stay with the team manager', () => {
   });
 });
 
+describe('the event of a league game', () => {
+  const byGame = (gameId: string, token = manager.token, team = teamId) =>
+    request(app).get(`/api/events/team/${team}/game/${gameId}`).set(auth(token));
+  const gameOf = async (eventId: string) =>
+    (await prisma.teamEvent.findUniqueOrThrow({ where: { id: eventId } })).gameId!;
+
+  it('is found by the game, the same as by its own id', async () => {
+    const res = await byGame(await gameOf(upcoming));
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual((await event(upcoming)).body);
+    expect(res.body.payments).toBe(true);
+  });
+
+  it('keeps payments from the league manager and is closed to players and strangers', async () => {
+    const gameId = await gameOf(upcoming);
+    const league = await byGame(gameId, leagueManager.token);
+    expect(league.status).toBe(200);
+    expect(league.body.payments).toBe(false);
+    expect(JSON.stringify(league.body)).not.toMatch(/paymentType|"paid"|perMatch/);
+    expect((await byGame(gameId, playerAccount.token)).status).toBe(403);
+    expect((await byGame(gameId, stranger.token)).status).toBe(403);
+    expect((await request(app).get(`/api/events/team/${teamId}/game/${gameId}`)).status).toBe(401);
+  });
+
+  it('is only ever the event of the team asked for', async () => {
+    const gameId = await gameOf(upcoming);
+    expect((await byGame(gameId, admin.token, otherTeamId)).status).toBe(404);
+    expect((await byGame('00000000-0000-0000-0000-000000000000')).status).toBe(404);
+  });
+
+  it('is named by the overview, so that a match there can be opened', async () => {
+    const played = await newEvent(-2 * DAY);
+    const match = (await overview()).body.matches.find((row: { id: string }) => row.id === played);
+    expect(match.gameId).toBe(await gameOf(played));
+    await prisma.game.delete({ where: { id: match.gameId } });
+    await prisma.teamEvent.deleteMany({ where: { id: played } });
+  });
+});
+
 describe('the overview', () => {
   let lastWeek: string;
   let twoWeeksAgo: string;
