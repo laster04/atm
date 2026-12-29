@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Check } from 'lucide-react';
 import { AxiosError } from 'axios';
 import { gameApi } from '@/services/api';
-import type { Game } from '@types';
+import { GameStatus, type Game } from '@types';
 import { SEASON_ACCENT, fromLocalInput, roundsOf, toLocalInput } from './util';
 import { APP_TIME_ZONE } from '@/utils/date';
 
@@ -19,7 +19,8 @@ interface RoundDatesSheetProps {
  * the same evening far more often than not. This sets the round's default once
  * and lets the odd fixture differ, then writes the round in one go.
  *
- * Fixtures with no round at all are collected under round 0.
+ * Fixtures with no round at all, play-off games included, are collected under
+ * round 0.
  */
 export default function RoundDatesSheet({ round, games, onClose, onSaved }: RoundDatesSheetProps) {
 	const { t, i18n } = useTranslation();
@@ -61,7 +62,11 @@ export default function RoundDatesSheet({ round, games, onClose, onSaved }: Roun
 		try {
 			// No bulk endpoint exists; the round is small enough to write in parallel.
 			const results = await Promise.all(
-				changed.map((g) => gameApi.update(g.id, { date: fromLocalInput(drafts[g.id]) }))
+				changed.map((g) => gameApi.update(g.id, {
+					date: fromLocalInput(drafts[g.id]),
+					// A new day puts a postponed game back among those to be played.
+					...(g.status === GameStatus.POSTPONED && drafts[g.id] && { status: GameStatus.SCHEDULED }),
+				}))
 			);
 			onSaved(results.map((res) => res.data));
 		} catch (err) {
@@ -86,12 +91,14 @@ export default function RoundDatesSheet({ round, games, onClose, onSaved }: Roun
 				style={{ backgroundColor: SEASON_ACCENT }}
 			>
 				<div className="flex items-center gap-3 px-4 py-3">
-					<button onClick={onClose} className="-ml-2 flex size-10 items-center justify-center rounded-lg">
+					<button onClick={onClose} aria-label={t('common.back')} className="-ml-2 flex size-10 items-center justify-center rounded-lg">
 						<ArrowLeft className="size-5" aria-hidden />
 					</button>
 					<div className="min-w-0 flex-1">
 						<h1 className="truncate text-lg font-bold">
-							{t('seasonManagement.dates.title', { n: round })}
+							{round > 0
+								? t('seasonManagement.dates.title', { n: round })
+								: t(rows.every((g) => g.playoffSeriesId) ? 'seasonHub.games.playoffDates' : 'seasonHub.games.otherDates')}
 						</h1>
 						<p className="truncate text-xs text-white/85">
 							{t('seasonManagement.dates.subtitle', { count: missing, total: rows.length })}

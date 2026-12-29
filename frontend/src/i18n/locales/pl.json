@@ -740,41 +740,12 @@
     "newSeason": "Nowy sezon",
     "createError": "Nie udało się utworzyć sezonu",
     "notFound": "Nie znaleziono sezonu",
-    "tabs": {
-      "season": "Sezon",
-      "games": "Mecze",
-      "teams": "Drużyny",
-      "table": "Tabela",
-      "more": "Więcej"
-    },
     "status": {
       "DRAFT": "Szkic",
       "ACTIVE": "Aktywny",
       "COMPLETED": "Zakończony"
     },
-    "stats": {
-      "teams": "Drużyny",
-      "games": "Mecze",
-      "played": "Rozegrane"
-    },
-    "attention": {
-      "allClear": "Wszystko ustawione",
-      "allClearHint": "Każdy mecz ma termin. Wpisuj wyniki na bieżąco."
-    },
-    "nextUp": {
-      "label": "Najbliższe mecze",
-      "all": "Wszystkie ({{count}})",
-      "empty": "Brak meczów z terminem"
-    },
     "publish": {
-      "title": "Sezon w przygotowaniu",
-      "hint": "Aktywuj go, gdy zaczną się mecze",
-      "action": "Aktywuj",
-      "liveTitle": "Sezon trwa",
-      "liveHint": "Mecze są rozgrywane",
-      "complete": "Zakończ",
-      "completedTitle": "Sezon zakończony",
-      "completedHint": "Wyniki są ostateczne",
       "error": "Nie udało się zmienić stanu sezonu"
     },
     "games": {
@@ -782,21 +753,10 @@
       "fixtures_few": "{{count}} mecze",
       "fixtures_many": "{{count}} meczów",
       "fixtures_other": "{{count}} meczów",
-      "filters": {
-        "noDate": "Bez terminu {{count}}",
-        "dated": "Z terminem {{count}}",
-        "played": "Rozegrane {{count}}"
-      },
-      "allRounds": "Wszystkie kolejki",
       "roundShort": "K{{n}}",
       "round": "{{n}}. kolejka",
       "noRound": "Bez kolejki",
-      "noDate": "Termin nieustalony",
-      "result": "Wynik",
-      "setDate": "Ustal termin",
-      "changeDate": "Zmień termin",
-      "edit": "Edytuj",
-      "empty": "W tym widoku nie ma meczów"
+      "noDate": "Termin nieustalony"
     },
     "dates": {
       "title": "Terminy {{n}}. kolejki",
@@ -819,23 +779,14 @@
       "saveError": "Nie udało się zapisać terminów"
     },
     "result": {
-      "title": "Wpisz wynik",
-      "finalScore": "Wynik końcowy",
       "home": "Gospodarze",
       "away": "Goście",
       "periods": "Tercje",
       "optional": "opcjonalnie",
       "period": "T{{n}}",
-      "status": "Stan",
-      "save": "Zapisz wynik",
       "saveError": "Nie udało się zapisać wyniku",
       "derivedNote": "Ten wynik wylicza się z protokołu meczu. Zmienisz go, edytując protokół.",
-      "openReport": "Protokół meczu",
-      "openPlayerStats": "Statystyki zawodników",
-      "fromReport": "z protokołu",
-      "saveStatus": "Zapisz stan",
-      "saveAndConfirm": "Zapisz i zatwierdź",
-      "confirmedNote": "Mecz jest zatwierdzony i nie można go zmienić. Najpierw otwórz protokół meczu i go odblokuj."
+      "openPlayerStats": "Statystyki zawodników"
     },
     "teams": {
       "count_one": "{{count}} w tym sezonie",
@@ -843,7 +794,6 @@
       "count_many": "{{count}} w tym sezonie",
       "count_other": "{{count}} w tym sezonie",
       "noManager": "Jeszcze bez menedżera",
-      "players": "Zawodnicy",
       "add": "Dodaj drużynę",
       "empty": "W tym sezonie nie ma jeszcze drużyn",
       "createError": "Nie udało się utworzyć drużyny",
@@ -874,27 +824,17 @@
       "wouldDrop": "Spadłaby o {{places}} na {{rank}}. miejsce",
       "unplaced": "Bez przydziału",
       "pendingTag": "Czeka",
-      "awaitingConfirmation": "Rozegrany, czeka na zatwierdzenie",
-      "volleyballRecord": "W3 {{v3}} · W2 {{v2}} · P1 {{p1}} · P0 {{p0}} · sety {{sets}}"
+      "awaitingConfirmation": "Rozegrany, czeka na zatwierdzenie"
     },
     "more": {
-      "seasonInfo": "O sezonie",
-      "league": "Liga",
-      "starts": "Początek",
-      "ends": "Koniec",
-      "actions": "Akcje",
       "generateSchedule": "Wygeneruj terminarz",
       "generateHint": "Utworzy mecze dla wszystkich kolejek",
       "regenerateHint": "Zastąpi istniejące mecze",
       "generateError": "Nie udało się wygenerować terminarza",
-      "publicPage": "Pokaż stronę publiczną",
       "scoring": "Punktacja",
       "scoringInherited": "Używa domyślnych ustawień dla tego sportu",
       "scoringCustom": "{{win}} za zwycięstwo, {{draw}} za remis",
       "resultsEmail": "Roześlij wyniki",
-      "resultsEmailHint": "Wybierz rozegrane mecze i wyślij wyniki oraz tabelę wszystkim w sezonie",
-      "divisions": "Grupy",
-      "divisionsHint": "Podzieli sezon na grupy, każda z własną tabelą",
       "playoffHint": "Drabinka dla najlepszych drużyn tabeli",
       "importSchedule": "Importuj terminarz",
       "importScheduleHint": "Drużyny i mecze z pliku XLSX lub CSV, np. z eksportu ČVS"
@@ -1072,7 +1012,6 @@
       "placeError": "Nie udało się przydzielić drużyny"
     },
     "visibility": {
-      "label": "Widoczność",
       "PUBLIC": {
         "title": "Opublikowany",
         "hint": "Sezon znajdzie każdy."
@@ -1085,9 +1024,7 @@
         "title": "Ukryty",
         "hint": "Sezon widzą tylko osoby zarządzające ligą."
       },
-      "publish": "Opublikuj",
       "change": "Zmień",
-      "done": "Gotowe",
       "leagueUNLISTED": "Liga jest nieopublikowana, więc i ten sezon nie pojawi się na listach, niezależnie od ustawienia.",
       "leaguePRIVATE": "Liga jest ukryta, więc tego sezonu nikt inny nie zobaczy, niezależnie od ustawienia.",
       "error": "Nie udało się zmienić, kto widzi sezon"
@@ -2420,16 +2357,8 @@
       "inviteManager": "Zaproś menedżera",
       "resend": "Wyślij ponownie",
       "cancel": "Anuluj zaproszenie",
-      "menuLabel": "Zaproszenie dla {{team}}",
       "resendError": "Nie udało się ponownie wysłać zaproszenia.",
       "cancelError": "Nie udało się anulować zaproszenia."
-    },
-    "summary": {
-      "title": "Menedżerowie drużyn",
-      "activeOf": "{{active}} z {{total}} aktywnych",
-      "active": "aktywni: {{count}}",
-      "invited": "zaproszeni: {{count}}",
-      "none": "bez menedżera: {{count}}"
     },
     "teamCard": {
       "title": "Menedżer drużyny",
@@ -2507,16 +2436,15 @@
     "submitPlayer": "Przyjmij i dołącz do drużyny"
   },
   "setupChecklist": {
-    "nextLabel": "Następny krok · {{current}} z {{total}}",
-    "progress": "{{done}} z {{total}}",
+    "progress": "Gotowe {{done}} z {{total}}",
     "done": "Gotowe"
   },
   "seasonChecklist": {
-    "title": "Start sezonu",
+    "title": "Przygotuj sezon",
     "guide": "Przeczytaj przewodnik dla menedżera sezonu",
     "steps": {
       "teams": {
-        "title": "Dodaj drużyny",
+        "title": "Drużyny",
         "status_one": "{{count}} drużyna",
         "status_few": "{{count}} drużyny",
         "status_many": "{{count}} drużyn",
@@ -2533,37 +2461,39 @@
         "action_few": "Zaproś pozostałe {{count}}",
         "action_many": "Zaproś pozostałych {{count}}",
         "action_other": "Zaproś pozostałych {{count}}",
-        "skip": "Sam będę zarządzać drużynami"
+        "skip": "Sam będę zarządzać drużynami",
+        "skipped": "Zarządzasz drużynami samodzielnie"
       },
       "schedule": {
-        "title": "Wygeneruj terminarz",
+        "title": "Terminarz",
         "status_one": "{{count}} mecz",
         "status_few": "{{count}} mecze",
         "status_many": "{{count}} meczów",
         "status_other": "{{count}} meczów",
-        "none": "Jeszcze niewygenerowany",
+        "none": "Wygeneruj go albo zaimportuj",
         "body": "Wybierz format, a ATM ułoży pary. Mecze możesz potem edytować.",
-        "action": "Wygeneruj terminarz"
+        "action": "Wygeneruj terminarz",
+        "import": "Zaimportuj z pliku"
       },
       "dates": {
-        "title": "Ustal terminy",
+        "title": "Terminy",
         "status": "{{undated}} z {{total}} bez terminu",
         "body": "Drużyny widzą mecz w swoim terminarzu dopiero, gdy ma termin.",
-        "action": "Ustal terminy"
-      },
-      "publish": {
-        "title": "Opublikuj sezon",
-        "draft": "Szkic",
-        "live": "Opublikowany",
-        "body": "Po publikacji terminarz i tabela pojawią się w części publicznej.",
-        "action": "Opublikuj sezon"
+        "action": "Ustal terminy",
+        "none": "Kiedy odbywają się kolejki"
       },
       "registrations": {
-        "title": "Pozwól drużynom się zgłosić",
+        "title": "Zgłoszenia",
         "none": "Jeszcze bez formularza",
         "body": "Otwórz formularz zgłoszeń i wyślij link: drużyny zgłoszą się same, a ty tylko je zatwierdzisz, zamiast dodawać każdą ręcznie.",
         "action": "Otwórz zgłoszenia",
-        "skip": "Dodam drużyny ręcznie"
+        "skip": "Dodam drużyny ręcznie",
+        "skipped": "Dodasz drużyny ręcznie"
+      },
+      "start": {
+        "title": "Początek sezonu",
+        "none": "Uruchomić i zdecydować, kto go zobaczy",
+        "body": "Uruchom sezon i zdecyduj, kto go zobaczy: wszyscy, tylko osoby z linkiem albo na razie nikt."
       }
     },
     "new": "Nowe"
@@ -2865,8 +2795,6 @@
     "promotedOutOfOrder": "Przesunięto poza kolejnością, {{name}}, {{date}}",
     "someone": "menedżer",
     "waitlistPosition": "Czeka, {{position}}.",
-    "manage": "Zarządzaj",
-    "overviewHint": "Nowe: {{pending}} · na liście rezerwowej: {{waiting}}",
     "setup": {
       "title": "Pozwól drużynom się zgłosić",
       "body": "Otwórz formularz zgłoszeń: drużyny zgłoszą się same, a ty tylko je zatwierdzisz, zamiast wpisywać każdą ręcznie.",
@@ -3791,9 +3719,6 @@
     "theirScore": "{{team}} zgłasza {{score}}",
     "goalsMismatch": "Gole twoich zawodników dają razem {{sum}}, a twój wynik to {{score}}.",
     "awaitingResult": "Czeka na wynik",
-    "reported": "Zgłosiły drużyny",
-    "notReported": "Niewysłane",
-    "useScore": "Użyj",
     "state": {
       "WAITING": "Wynik wysłała dotąd jedna z dwóch drużyn.",
       "CONFIRMED": "Obie drużyny wysłały taki sam wynik. Mecz jest zatwierdzony.",
@@ -3808,14 +3733,6 @@
       "ARCHIVED": "Sezon jest zarchiwizowany.",
       "NOT_PLAYED_YET": "Wynik będzie można wysłać, gdy mecz się zacznie.",
       "NOT_PLAYED": "Mecz został przełożony lub odwołany."
-    },
-    "badge": {
-      "WAITING": "Zgłosiła 1 z 2 drużyn",
-      "CONFIRMED": "Zatwierdzone przez drużyny",
-      "AGREED": "Drużyny są zgodne",
-      "DISAGREE": "Drużyny nie są zgodne",
-      "CONFLICTS_WITH_GAME": "Różni się od wyniku",
-      "NEEDS_WINNER": "Remis w play-off"
     },
     "setting": {
       "title": "Wyniki od drużyn",
@@ -4542,6 +4459,249 @@
       "points_few": "{{count}} punkty",
       "points_many": "{{count}} punktów",
       "points_other": "{{count}} punktów"
+    }
+  },
+  "seasonHub": {
+    "nav": {
+      "label": "Menu sezonu",
+      "home": "Start",
+      "games": "Mecze",
+      "teams": "Drużyny",
+      "table": "Tabela",
+      "settings": "Ustawienia"
+    },
+    "switchSeason": "zmień sezon",
+    "state": {
+      "DRAFT": "w przygotowaniu",
+      "COMPLETED": "zakończony",
+      "archived": "zarchiwizowany"
+    },
+    "actions": {
+      "decide": "Rozstrzygnij",
+      "confirm": "Zatwierdź",
+      "enter": "Wpisz",
+      "show": "Pokaż",
+      "settle": "Rozpatrz",
+      "import": "Importuj",
+      "set": "Ustal",
+      "invite": "Zaproś",
+      "choose": "Wybierz"
+    },
+    "needs": {
+      "DISAGREE": "Drużyny nie są zgodne",
+      "CONFLICTS_WITH_GAME": "Drużyny wysłały inny wynik niż wpisany",
+      "NEEDS_WINNER": "Mecz play-off nie ma zwycięzcy",
+      "AGREED": "Obie drużyny wysłały {{score}}",
+      "CONFIRM": "Wynik {{score}} czeka na zatwierdzenie",
+      "WAITING": "Wynik wysłała tylko drużyna {{team}}",
+      "MISSING": "Brakuje wyniku"
+    },
+    "tasks": {
+      "planText": "Do tego czasu sezon nie zostanie opublikowany",
+      "moreResults_one": "I jeszcze {{count}} mecz",
+      "moreResults_few": "I jeszcze {{count}} mecze",
+      "moreResults_many": "I jeszcze {{count}} meczów",
+      "moreResults_other": "I jeszcze {{count}} meczu",
+      "moreResultsText": "Czekają na wynik lub zatwierdzenie",
+      "applications_one": "{{count}} nowe zgłoszenie",
+      "applications_few": "{{count}} nowe zgłoszenia",
+      "applications_many": "{{count}} nowych zgłoszeń",
+      "applications_other": "{{count}} zgłoszenia",
+      "applicationsText": "Zdecyduj, kto zagra",
+      "noGames": "Nie ma tu jeszcze meczów",
+      "noGamesText": "Wczytaj terminarz z pliku",
+      "undated_one": "{{count}} mecz nie ma terminu",
+      "undated_few": "{{count}} mecze nie mają terminu",
+      "undated_many": "{{count}} meczów nie ma terminu",
+      "undated_other": "{{count}} meczu nie ma terminu",
+      "unmanaged_one": "{{count}} drużyna nie ma menedżera",
+      "unmanaged_few": "{{count}} drużyny nie mają menedżera",
+      "unmanaged_many": "{{count}} drużyn nie ma menedżera",
+      "unmanaged_other": "{{count}} drużyny nie ma menedżera"
+    },
+    "home": {
+      "nextRound": "Następne mecze, {{round}}",
+      "next": "Następne mecze",
+      "allGames": "Wszystkie",
+      "noNext": "Żaden kolejny mecz nie ma terminu.",
+      "fullTable": "Cała tabela",
+      "archived": "Sezon jest zarchiwizowany. Tabelę końcową znajdziesz na jego stronie publicznej.",
+      "completed": "Sezon jest zakończony, a wyniki są ostateczne."
+    },
+    "quick": {
+      "result": "Wpisz wynik",
+      "date": "Zmień termin",
+      "publicPage": "Strona publiczna"
+    },
+    "games": {
+      "filter": "Które mecze pokazać",
+      "all": "Wszystkie",
+      "undated": "Bez terminu",
+      "played": "Rozegrane",
+      "round": "Kolejka",
+      "waiting": "Wymaga twojej uwagi",
+      "live": "Trwa teraz",
+      "changeDates": "Zmień terminy",
+      "setDates": "Ustal terminy",
+      "allDated": "Wszystkie mecze mają termin.",
+      "pastTitle": "Rozegrane mecze",
+      "nonePlayed": "Nic jeszcze nie rozegrano.",
+      "none": "Nie ma tu jeszcze żadnych meczów.",
+      "schedule": "Terminarz",
+      "needsTeams": "Najpierw dodaj co najmniej dwie drużyny",
+      "noDate": "Termin nieustalony",
+      "postponed": "Przełożony, czeka na nowy termin",
+      "playoffDates": "Terminy play-off",
+      "otherDates": "Terminy meczów bez kolejki"
+    },
+    "match": {
+      "finalScore": "Wynik końcowy",
+      "claims": {
+        "different": "Drużyny wysłały różne wyniki",
+        "same": "Drużyny wysłały wynik",
+        "one": "Wynik wysłała jedna drużyna"
+      },
+      "pickClaim": "Dotknij, aby go użyć, albo ustaw wynik niżej.",
+      "conflict": "Przy meczu wpisany jest inny wynik.",
+      "accordingTo": "Według drużyny {{team}}",
+      "details": "Szczegóły",
+      "parts": {
+        "PERIOD": "Wynik po tercjach",
+        "HALF": "Wynik po połowach",
+        "QUARTER": "Wynik po kwartach",
+        "SET": "Sety"
+      },
+      "partsEmpty": "Jeszcze niewypełnione",
+      "report": {
+        "penalties": "Gole, asysty i kary",
+        "cards": "Gole, asysty i kartki",
+        "goals": "Gole i asysty"
+      },
+      "players": "Zawodnicy obu drużyn",
+      "playersHint": "Kto grał i jego statystyki",
+      "whenWhere": "Kiedy i gdzie",
+      "noPlace": "Miejsce niepodane",
+      "dateField": "Data i godzina",
+      "placeField": "Miejsce",
+      "dateSaved": "Mecz zapisany.",
+      "after": {
+        "title": "Co się stanie po meczu",
+        "send": "Obie drużyny wyślą wynik.",
+        "agree": "Jeśli się zgadzają, mecz zatwierdzi się sam, a tabela się przeliczy.",
+        "agreeManual": "Jeśli się zgadzają, wystarczy zatwierdzić wynik.",
+        "disagree": "Jeśli się nie zgadzają, mecz znajdziesz na ekranie Start w części Czeka na ciebie.",
+        "enter": "Wynik wpiszesz na tej stronie.",
+        "table": "Mecz się zamknie, a tabela od razu się przeliczy."
+      },
+      "willNotPlay": "Mecz się nie odbędzie",
+      "notPlayed": "Mecz się nie odbył",
+      "callOffHint": "Przełóż albo odwołaj",
+      "postpone": "Przełóż",
+      "postponeHint": "Przełożony mecz poczeka wśród meczów bez terminu, aż ustalisz nowy dzień.",
+      "postponedToast": "Mecz przełożony.",
+      "cancel": "Odwołaj mecz",
+      "cancelTitle": "Odwołać ten mecz?",
+      "cancelText": "Zniknie z terminarzy obu drużyn razem z odpowiedziami zawodników. Mecz można potem przywrócić, odpowiedzi nie.",
+      "isPostponed": "Mecz jest przełożony i czeka na nowy termin.",
+      "isCancelled": "Mecz jest odwołany.",
+      "restore": "Przywróć mecz",
+      "restored": "Mecz wrócił do terminarza.",
+      "confirmed": "Wynik jest zatwierdzony i liczy się do tabeli.",
+      "confirmedPlayoff": "Wynik jest zatwierdzony.",
+      "correct": "Popraw wynik",
+      "correctText": "Mecz otworzy się ponownie i nie będzie się liczył do nowego zatwierdzenia. Napisz, dlaczego zmieniasz wynik.",
+      "pickScore": "Najpierw wybierz wynik",
+      "enterScore": "Najpierw ustaw wynik",
+      "enterSets": "Najpierw wpisz sety",
+      "needsWinner": "Play-off musi mieć zwycięzcę",
+      "confirmScore": "Zatwierdź wynik {{score}}",
+      "saveScore": "Zapisz wynik {{score}}",
+      "confirmNote": "Mecz się zamknie, a tabela od razu się przeliczy.",
+      "confirmNotePlayoff": "Mecz się zamknie, a drabinka od razu się uzupełni.",
+      "unpaidNote": "Zatwierdzisz go, gdy plan Liga będzie opłacony.",
+      "stillPlaying": "Mecz jeszcze trwa, zapisz tylko wynik",
+      "confirmedToast": "Wynik {{score}} zatwierdzony.",
+      "savedToast": "Wynik {{score}} zapisany."
+    },
+    "teams": {
+      "managed_one": "Menedżera ma {{managed}} z {{count}} drużyny",
+      "managed_few": "Menedżera ma {{managed}} z {{count}} drużyn",
+      "managed_many": "Menedżera ma {{managed}} z {{count}} drużyn",
+      "managed_other": "Menedżera ma {{managed}} z {{count}} drużyn",
+      "whoPlays": "Kto gra i z kim",
+      "formDraft": "Formularz nie jest jeszcze opublikowany",
+      "waitlisted_one": "{{count}} czeka na miejsce",
+      "waitlisted_few": "{{count}} czekają na miejsce",
+      "waitlisted_many": "{{count}} czeka na miejsce",
+      "waitlisted_other": "{{count}} czeka na miejsce",
+      "groups_one": "{{count}} grupa z własną tabelą",
+      "groups_few": "{{count}} grupy, każda z własną tabelą",
+      "groups_many": "{{count}} grup, każda z własną tabelą",
+      "groups_other": "{{count}} grupy, każda z własną tabelą",
+      "noGroups": "Cały sezon ma jedną tabelę"
+    },
+    "table": {
+      "after_one": "Po {{settled}} z {{count}} meczu",
+      "after_few": "Po {{settled}} z {{count}} meczów",
+      "after_many": "Po {{settled}} z {{count}} meczów",
+      "after_other": "Po {{settled}} z {{count}} meczów",
+      "beforeStart": "Kolejność drużyn",
+      "noTeams": "Tabela powstanie, gdy dodasz drużyny.",
+      "missing_one": "{{count}} mecz czeka na wynik lub zatwierdzenie",
+      "missing_few": "{{count}} mecze czekają na wynik lub zatwierdzenie",
+      "missing_many": "{{count}} meczów czeka na wynik lub zatwierdzenie",
+      "missing_other": "{{count}} meczu czeka na wynik lub zatwierdzenie",
+      "fill": "Uzupełnij",
+      "tellOthers": "Daj znać innym",
+      "unsent_one": "{{count}} wynik nie został jeszcze wysłany",
+      "unsent_few": "{{count}} wyniki nie zostały jeszcze wysłane",
+      "unsent_many": "{{count}} wyników nie zostało jeszcze wysłanych",
+      "unsent_other": "{{count}} wyniku nie wysłano",
+      "allSent": "Wszystkie wyniki już wysłano",
+      "emailHint": "Wszyscy w sezonie dostaną e-mail z wynikami, tabelą i najlepszymi strzelcami. To samo możesz udostępnić jako obrazek.",
+      "pickAndSend": "Wybierz i wyślij",
+      "openEmail": "Wysłane e-maile",
+      "rules": "Zasady i liczby",
+      "playersHint": "Na publicznej stronie sezonu",
+      "rank": "Miejsce",
+      "played": "Rozegrane mecze",
+      "recordShort": "Z-R-P",
+      "record": "Zwycięstwa, remisy, porażki",
+      "score": "Bilans",
+      "sets": "Sety",
+      "points": "Punkty",
+      "volleyballRecord": "W3 {{v3}} · W2 {{v2}} · P1 {{p1}} · P0 {{p0}}"
+    },
+    "settings": {
+      "whoSees": "Kto widzi sezon",
+      "autoConfirm": "Zatwierdzaj zgodne wyniki",
+      "web": "W sieci",
+      "publicPageHint": "Jak sezon widzą inni",
+      "guideHint": "Przewodnik dla menedżera sezonu",
+      "end": "Koniec sezonu",
+      "lifecycle": {
+        "DRAFT": "Sezon jest w przygotowaniu",
+        "DRAFTHint": "Uruchom go, gdy zaczną się mecze.",
+        "ACTIVE": "Sezon trwa",
+        "ACTIVEHint": "Po zakończeniu wyniki są ostateczne.",
+        "COMPLETED": "Sezon jest zakończony",
+        "COMPLETEDHint": "Wyniki są ostateczne."
+      },
+      "gamesLeft_one": "Pozostał {{count}} mecz.",
+      "gamesLeft_few": "Pozostały {{count}} mecze.",
+      "gamesLeft_many": "Pozostało {{count}} meczów.",
+      "gamesLeft_other": "Pozostało {{count}} meczu.",
+      "start": "Uruchom",
+      "finish": "Zakończ",
+      "finishTitle": "Zakończyć sezon?",
+      "finishText": "Wyniki będą ostateczne, a sezonu nie da się uruchomić ponownie."
+    },
+    "start": {
+      "intro": "Sezon się rozpocznie, a na ekranie Start zobaczysz zadania dotyczące meczów. Zdecyduj jeszcze, kto go zobaczy.",
+      "pickFirst": "Najpierw wybierz, kto go zobaczy",
+      "action": "Uruchom sezon",
+      "note": "Potem nie da się już wygenerować nowego terminarza. Terminy i mecze można dalej zmieniać.",
+      "done": "Sezon trwa."
     }
   }
 }

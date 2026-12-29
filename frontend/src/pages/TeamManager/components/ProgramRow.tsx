@@ -74,7 +74,7 @@ export default function ProgramRow({ item, withMonth }: {
 
 	return (
 		<Link to={itemPath(team.id, item)} className="flex items-center gap-3 px-3 py-[11px]">
-			<DayTile date={item.startsAt} match={item.isMatch} />
+			<DayTile date={item.startsAt} tone={item.isMatch ? 'accent' : 'plain'} />
 			<span className="flex min-w-0 flex-1 flex-col">
 				<span className="text-base font-bold leading-snug">{title}</span>
 				<span className="text-sm text-subtle-foreground">{text}</span>

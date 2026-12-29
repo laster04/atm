@@ -5,7 +5,7 @@ import type { LeaguePlanView, Season } from '@types';
 import { leagueApi, seasonApi } from '@/services/api';
 import { formatSeasonDate } from '@/utils/date';
 import LeaguePlanDialog from './LeaguePlanDialog';
-import { SEASON_ACCENT } from './util';
+import { card, mainButton, Section } from '@/components/manager/ui';
 
 interface LeaguePlanCardProps {
 	season: Season;
@@ -58,9 +58,8 @@ export default function LeaguePlanCard({ season, onSeasonChange }: LeaguePlanCar
 					: null;
 
 	return (
-		<div className="flex flex-col gap-2">
-			<span className="tm-section-label">{t('leaguePlan.label')}</span>
-			<div className={`flex flex-col gap-3 rounded-xl border bg-card p-3.5 shadow-sm ${waiting ? 'border-amber-300' : 'border-border'}`}>
+		<Section title={t('leaguePlan.label')}>
+			<div className={`${card} flex flex-col gap-3 p-3.5`}>
 				<div className="flex items-start gap-3">
 					<span
 						className="flex size-9 shrink-0 items-center justify-center rounded-[10px]"
@@ -87,8 +86,7 @@ export default function LeaguePlanCard({ season, onSeasonChange }: LeaguePlanCar
 				{action && view.enabled && (
 					<button
 						onClick={() => setOpen(true)}
-						className="flex h-11 items-center justify-center rounded-[10px] text-[14.5px] font-semibold text-white"
-						style={{ backgroundColor: SEASON_ACCENT }}
+						className={mainButton}
 					>
 						{action}
 					</button>
@@ -101,6 +99,6 @@ export default function LeaguePlanCard({ season, onSeasonChange }: LeaguePlanCar
 				onOpenChange={setOpen}
 				onChanged={refresh}
 			/>
-		</div>
+		</Section>
 	);
 }

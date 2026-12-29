@@ -1,4 +1,4 @@
-import { GameStatus, SeasonStatus, type Game, type Season } from '@types';
+import { SeasonStatus, type Game, type Season } from '@types';
 
 /**
  * Seasons carry no colour of their own — a team does, a league does not — so
@@ -8,33 +8,16 @@ import { GameStatus, SeasonStatus, type Game, type Season } from '@types';
  */
 export const SEASON_ACCENT = '#0F172A';
 
-/** Tinted pill backgrounds, matching the ones ScheduleTab uses for games. */
+/** Tinted pill backgrounds. */
 export const SEASON_STATUS_TONE: Record<SeasonStatus, { bg: string; fg: string }> = {
 	[SeasonStatus.DRAFT]: { bg: '#fef3c7', fg: '#92400e' },
 	[SeasonStatus.ACTIVE]: { bg: '#dcfce7', fg: '#15803d' },
 	[SeasonStatus.COMPLETED]: { bg: '#e8f1ff', fg: '#0b63f6' },
 };
 
-export const GAME_STATUS_TONE: Record<string, { bg: string; fg: string }> = {
-	[GameStatus.SCHEDULED]: { bg: '#e0e7ff', fg: '#3730a3' },
-	[GameStatus.IN_PROGRESS]: { bg: '#dcfce7', fg: '#166534' },
-	[GameStatus.COMPLETED]: { bg: '#e5e7eb', fg: '#374151' },
-	[GameStatus.POSTPONED]: { bg: '#fef3c7', fg: '#92400e' },
-	[GameStatus.CANCELLED]: { bg: '#fee2e2', fg: '#991b1b' },
-};
-
 /** Teams reach a season through `seasonTeams`, so `_count` names it either way. */
 export function teamCount(season: Season | null): number {
 	return season?._count?.seasonTeams ?? season?._count?.teams ?? season?.teams?.length ?? 0;
-}
-
-export function isPlayed(game: Game): boolean {
-	return game.status === GameStatus.COMPLETED;
-}
-
-/** A fixture the manager still has to date: scheduled, or postponed to nowhere. */
-export function needsDate(game: Game): boolean {
-	return !game.date && game.status !== GameStatus.CANCELLED;
 }
 
 /** Two-letter badge for a team with no logo, e.g. "Jiskra Třeboň" -> "JT". */
@@ -45,7 +28,6 @@ export function initials(name: string): string {
 	return (words[0][0] + words[1][0]).toUpperCase();
 }
 
-/** `datetime-local` wants `YYYY-MM-DDTHH:mm` in local time, not an ISO instant. */
 /** Game times are entered and shown in the app zone, not the browser's. */
 export { toZonedInput as toLocalInput, fromZonedInput as fromLocalInput } from '@/utils/date';
 

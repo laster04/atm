@@ -21,7 +21,7 @@ import SeasonDetail from './pages/SeasonDetail';
 import TeamDetail from './pages/TeamDetail';
 import PlayerDetail from './pages/PlayerDetail';
 import { TeamManagerLayout, TeamManagerIndex, MyTeamsPage, TeamDetailPage, TeamWorkspace, TeamManagerMatchPage, TeamManagerEventPage, TeamManagerPlayerDetailPage } from './pages/TeamManager';
-import { SeasonManagerLayout, SeasonManagerIndex, MySeasonsPage, SeasonManagePage } from './pages/SeasonManager';
+import { SeasonManagerLayout, SeasonManagerIndex, MySeasonsPage, SeasonManagePage, SeasonWorkspace, SeasonManagerMatchPage } from './pages/SeasonManager';
 import Teams from './pages/Teams';
 import Players from './pages/Players';
 import Games from './pages/Games';
@@ -149,7 +149,10 @@ function AppContent() {
         <Route path="/season-management" element={<SeasonManagerLayout />}>
           <Route index element={<SeasonManagerIndex />} />
           <Route path="my-seasons" element={<MySeasonsPage />} />
-          <Route path=":id" element={<SeasonManagePage />} />
+          <Route path=":id" element={<SeasonWorkspace />}>
+            <Route index element={<SeasonManagePage />} />
+            <Route path="game/:gameId" element={<SeasonManagerMatchPage />} />
+          </Route>
         </Route>
         <Route path="/tournament-management" element={<TournamentManagementLayout />}>
           <Route index element={<TournamentManagementIndex />} />

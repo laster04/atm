@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useSearchParams } from 'react-router-dom';
-import { ChevronRight, CircleHelp, Code2, Globe, MessageCircle, Palette, Send, Trophy, UserCog, type LucideIcon } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { CircleHelp, Code2, Globe, MessageCircle, Palette, Send, Trophy, UserCog } from 'lucide-react';
 import TeamCrest from '@components/public/TeamCrest';
 import { useAuth } from '@/context/AuthContext';
 import { inviteApi } from '@/services/api';
@@ -12,7 +12,7 @@ import TeamColorPicker from './TeamColorPicker';
 import TeamEmbedCard from './TeamEmbedCard';
 import TeamLogoCard from './TeamLogoCard';
 import TeamManagerCard from './TeamManagerCard';
-import { card, rows, Section } from './ui';
+import { card, IconRow, rows, Section } from './ui';
 
 /** The team itself: how it looks, where it talks and plays, and where to get help. */
 export default function TeamTab() {
@@ -72,24 +72,6 @@ export default function TeamTab() {
 		);
 	}
 
-	const row = (icon: LucideIcon, title: string, text: string, to?: string) => {
-		const Icon = icon;
-		const content = (
-			<>
-				<span className="flex size-[42px] shrink-0 items-center justify-center rounded-lg bg-[color:var(--team-soft)] text-[color:var(--team-text)]">
-					<Icon className="size-[22px]" aria-hidden />
-				</span>
-				<span className="flex min-w-0 flex-1 flex-col">
-					<span className="text-base font-bold">{title}</span>
-					<span className="text-sm text-subtle-foreground">{text}</span>
-				</span>
-				{to && <ChevronRight className="size-[18px] shrink-0 text-subtle-foreground" aria-hidden />}
-			</>
-		);
-		const className = 'flex min-h-[66px] items-center gap-3 px-3.5 py-2.5';
-		return to ? <Link key={title} to={to} className={className}>{content}</Link> : <div key={title} className={className}>{content}</div>;
-	};
-
 	const record = standing && [
 		t('teamHub.team.wins', { count: standing.wins }),
 		t('teamHub.team.draws', { count: standing.draws }),
@@ -112,24 +94,24 @@ export default function TeamTab() {
 
 				<Section title={t('teamHub.team.settings')}>
 					<div className={rows}>
-						{row(Palette, t('teamHub.team.look'), t('teamHub.team.lookHint'), tabPath(team.id, 'team', 'view=look'))}
-						{row(MessageCircle, t('teamManagement.chat.title'), t(team.chatUrl ? 'teamHub.team.chatOn' : 'teamHub.team.chatOff'), tabPath(team.id, 'team', 'view=chat'))}
-						{team.season && row(Code2, t('teamHub.team.web'), t('teamHub.team.webHint'), tabPath(team.id, 'team', 'view=web'))}
+						<IconRow icon={Palette} title={t('teamHub.team.look')} text={t('teamHub.team.lookHint')} to={tabPath(team.id, 'team', 'view=look')} />
+						<IconRow icon={MessageCircle} title={t('teamManagement.chat.title')} text={t(team.chatUrl ? 'teamHub.team.chatOn' : 'teamHub.team.chatOff')} to={tabPath(team.id, 'team', 'view=chat')} />
+						{team.season && <IconRow icon={Code2} title={t('teamHub.team.web')} text={t('teamHub.team.webHint')} to={tabPath(team.id, 'team', 'view=web')} />}
 					</div>
 				</Section>
 
 				<Section title={t('teamHub.team.competition')}>
 					<div className={rows}>
-						{team.season && row(Trophy, t('teamHub.team.table'), t('teamHub.team.tableHint'), `/season-detail/${team.season.id}?tab=standings`)}
-						{row(Globe, t('teamHub.team.publicPage'), t('teamHub.team.publicPageHint'), `/teams/${team.id}`)}
-						{row(UserCog, t('invites.teamCard.title'), team.manager?.name ?? t('invites.status.noManager'), canInvite ? tabPath(team.id, 'team', 'view=manager') : undefined)}
+						{team.season && <IconRow icon={Trophy} title={t('teamHub.team.table')} text={t('teamHub.team.tableHint')} to={`/season-detail/${team.season.id}?tab=standings`} />}
+						<IconRow icon={Globe} title={t('teamHub.team.publicPage')} text={t('teamHub.team.publicPageHint')} to={`/teams/${team.id}`} />
+						<IconRow icon={UserCog} title={t('invites.teamCard.title')} text={team.manager?.name ?? t('invites.status.noManager')} to={canInvite ? tabPath(team.id, 'team', 'view=manager') : undefined} />
 					</div>
 				</Section>
 
 				<Section title={t('teamHub.team.support')}>
 					<div className={rows}>
-						{row(CircleHelp, t('teamHub.team.guide'), t('teamHub.team.guideHint'), '/docs/sprava-tymu')}
-						{row(Send, t('teamHub.team.contact'), t('teamHub.team.contactHint'), '/contact')}
+						<IconRow icon={CircleHelp} title={t('teamHub.team.guide')} text={t('teamHub.team.guideHint')} to="/docs/sprava-tymu" />
+						<IconRow icon={Send} title={t('teamHub.team.contact')} text={t('teamHub.team.contactHint')} to="/contact" />
 					</div>
 				</Section>
 			</div>

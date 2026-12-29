@@ -39,6 +39,40 @@ export const updatesLocale = (language: string | undefined): UpdatesLocale =>
 
 export const RELEASES: ReleaseNote[] = [
 	{
+		slug: 'nova-sprava-sezony',
+		releasedAt: '2026-12-29',
+		areas: ['league', 'fixes'],
+		docs: ['sprava-sezony'],
+		content: {
+			cs: {
+				title: 'Nová správa sezóny',
+				summary: 'Na úvod to, co sezóna potřebuje, a všechno k zápasu na jedné stránce.',
+				items: [
+					'Domů ukazuje, co na vás čeká: neshodu týmů, chybějící výsledek, zápasy bez termínu i nové přihlášky.',
+					'Zápas má vlastní stránku. Výsledek, který poslaly týmy, převezmete ťuknutím a jedním tlačítkem potvrdíte.',
+					'Termín i místo jednoho zápasu změníte přímo u něj. Odložený zápas počká, než mu dáte nový den.',
+					'Poslední krok přípravy sezónu spustí a zeptá se, kdo ji uvidí. Dřív mohla zůstat nezveřejněná, aniž byste to věděli.',
+					'Příprava sezóny i správa týmu mají stejný vzhled, takže se vyznáte v obou.',
+					'Opraveno: příští zápasy už neukazují odehrané a nový rozpis se nenabízí v běžící sezóně, kde ho nešlo vytvořit.',
+					'Opraveno: když změníte místo zápasu, změní se i v kalendáři obou týmů.',
+				],
+			},
+			en: {
+				title: 'A new way to manage your season',
+				summary: 'What the season needs comes first, and everything about a game is on one page.',
+				items: [
+					'Home shows what is waiting for you: teams that disagree, missing scores, games without a date and new applications.',
+					'A game has its own page. Tap the score the teams sent and confirm it with one button.',
+					'Change the date and place of a single game right on it. A postponed game waits until you give it a new day.',
+					'The last setup step starts the season and asks who can see it. Before, it could stay unpublished without you knowing.',
+					'Setting up a season and managing a team now look the same, so you know your way around both.',
+					'Fixed: next games no longer include played ones, and a new schedule is not offered in a running season, where it could not be created.',
+					'Fixed: when you change the place of a game, it changes in both teams’ calendars too.',
+				],
+			},
+		},
+	},
+	{
 		slug: 'nova-sprava-tymu',
 		releasedAt: '2026-12-29',
 		areas: ['team', 'fixes'],

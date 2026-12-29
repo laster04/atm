@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import SetupChecklist, { type SetupStep } from '@/components/SetupChecklist';
 import { AttendanceStatus } from '@types';
-import { DEFAULT_TEAM_COLOR } from '../teamColor';
 import { useWorkspace } from '../workspace';
 import { tabPath } from './Shell';
 
@@ -103,8 +102,6 @@ export default function TeamChecklist({ onSendLinks }: { onSendLinks: () => void
 		<SetupChecklist
 			steps={steps}
 			title={t('teamChecklist.title')}
-			accent={color || DEFAULT_TEAM_COLOR}
-			accentInk="var(--team-ink)"
 			guide={{ to: '/docs/zacinate-jako-manazer-tymu', label: t('teamChecklist.guide') }}
 		/>
 	);

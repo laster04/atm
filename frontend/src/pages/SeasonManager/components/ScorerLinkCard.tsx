@@ -5,6 +5,7 @@ import { Copy, Link2, Share2, XCircle } from 'lucide-react';
 import { AxiosError } from 'axios';
 import { gameApi } from '@/services/api';
 import type { Game, ScorerLinkState } from '@types';
+import { card, Section } from '@/components/manager/ui';
 import { SEASON_ACCENT } from './util';
 import { APP_TIME_ZONE } from '@/utils/date';
 
@@ -116,9 +117,8 @@ export default function ScorerLinkCard({ game }: ScorerLinkCardProps) {
 	const ghost = 'flex h-10 items-center justify-center gap-1.5 rounded-[10px] border border-border px-3 text-[13.5px] font-semibold';
 
 	return (
-		<div className="flex flex-col gap-2.5 rounded-xl border border-border bg-card p-3.5 shadow-sm">
-			<span className="tm-section-label">{t('scorerLink.title')}</span>
-
+		<Section title={t('scorerLink.title')}>
+		<div className={`${card} flex flex-col gap-2.5 p-3.5`}>
 			{url && active ? (
 				<>
 					<p className="text-[12.5px] leading-snug text-muted-foreground">
@@ -205,5 +205,6 @@ export default function ScorerLinkCard({ game }: ScorerLinkCardProps) {
 
 			{error && <p className="text-sm text-red-600">{error}</p>}
 		</div>
+		</Section>
 	);
 }

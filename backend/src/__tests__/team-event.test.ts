@@ -177,6 +177,23 @@ describe('fixtures in the calendar', () => {
     }
   });
 
+  it('moves both calendars to a new place, but not a copy the team corrected', async () => {
+    const temp = await request(app).post(`/api/games/season/${seasonId}`).set(auth(admin.token))
+      .send({ homeTeamId: teamId, awayTeamId: otherTeamId, date: inDays(13), location: 'Old rink' });
+    const placeFor = async (side: string) => {
+      const res = await request(app).get(`/api/events/team/${side}`).set(auth(admin.token));
+      return res.body.find((e: { gameId: string | null }) => e.gameId === temp.body.id) as { id: string; location: string };
+    };
+    await request(app).put(`/api/games/${temp.body.id}`).set(auth(admin.token)).send({ location: 'New rink' });
+    expect((await placeFor(teamId)).location).toBe('New rink');
+    expect((await placeFor(otherTeamId)).location).toBe('New rink');
+
+    await prisma.teamEvent.update({ where: { id: (await placeFor(teamId)).id }, data: { location: 'New rink, back door' } });
+    await request(app).put(`/api/games/${temp.body.id}`).set(auth(admin.token)).send({ location: 'Third rink' });
+    expect((await placeFor(teamId)).location).toBe('New rink, back door');
+    expect((await placeFor(otherTeamId)).location).toBe('Third rink');
+  });
+
   it('takes the fixture back out when its date is cleared', async () => {
     const temp = await request(app).post(`/api/games/season/${seasonId}`).set(auth(admin.token))
       .send({ homeTeamId: teamId, awayTeamId: otherTeamId, date: inDays(14) });

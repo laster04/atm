@@ -222,3 +222,16 @@ export function isAfterToday(dateString: string | null | undefined): boolean {
 	if (!dateString) return false;
 	return zonedDayKey(dateString) > zonedDayKey(new Date());
 }
+
+/**
+ * The days a round is played on, as short as the language allows.
+ * Example output: "Jan 1 – 3"
+ */
+export function formatDateRange(from: string, to: string, locale: string): string {
+	const format = new Intl.DateTimeFormat(getLocale(locale), {
+		day: 'numeric',
+		month: 'long',
+		timeZone: APP_TIME_ZONE,
+	}) as Intl.DateTimeFormat & { formatRange: (from: Date, to: Date) => string };
+	return format.formatRange(new Date(from), new Date(to));
+}

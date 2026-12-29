@@ -18,8 +18,8 @@ export default function SeasonManagerLayout() {
 		);
 	}
 
-	// The season detail screen carries its own header, tabs and bottom nav.
-	const isDetailPage = /^\/season-management\/(?!my-seasons$)[^/]+$/.test(location.pathname);
+	// A season's own screens carry their own header and menu.
+	const isDetailPage = /^\/season-management\/(?!my-seasons\/?$)[^/]+/.test(location.pathname);
 
 	return (
 		<div className="min-h-screen bg-background">
