@@ -32,7 +32,8 @@ describe('the language of an e-mail', () => {
     expect(localeOf('sk-SK')).toBe('sk');
     expect(localeOf('EN')).toBe('en');
     expect(localeOf('pl-PL')).toBe('pl');
-    expect(localeOf('de')).toBe('cs');
+    expect(localeOf('de-AT')).toBe('de');
+    expect(localeOf('fr')).toBe('cs');
     expect(localeOf(undefined)).toBe('cs');
     expect(localeOf(42)).toBe('cs');
   });
@@ -66,9 +67,16 @@ describe('the language of an e-mail', () => {
     expect(lastMail()).toMatchObject({ to: email, subject: emailTexts('pl').activation.subject });
   });
 
+  it('writes German e-mails to an Austrian sign-up', async () => {
+    const email = `register-at-lang-${stamp}@test.com`;
+    await request(app).post('/api/auth/register').send({ email, password: 'password123', name: 'Anna', locale: 'de-AT' });
+    expect((await prisma.user.findUniqueOrThrow({ where: { email } })).locale).toBe('de');
+    expect(lastMail()).toMatchObject({ to: email, subject: emailTexts('de').activation.subject });
+  });
+
   it('keeps Czech for a language the server does not write', async () => {
-    const email = `register-de-lang-${stamp}@test.com`;
-    await request(app).post('/api/auth/register').send({ email, password: 'password123', name: 'Anna', locale: 'de' });
+    const email = `register-fr-lang-${stamp}@test.com`;
+    await request(app).post('/api/auth/register').send({ email, password: 'password123', name: 'Anne', locale: 'fr' });
     expect((await prisma.user.findUniqueOrThrow({ where: { email } })).locale).toBe('cs');
   });
 

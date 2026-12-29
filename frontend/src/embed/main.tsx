@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import Widget, { type WidgetOptions } from './Widget';
 import { applyCustomCss } from './customCss';
+import { embedLangOf } from './langs';
 import './embed.css';
 
 /**
@@ -27,7 +28,7 @@ const options: WidgetOptions | null = kind && view && path[2]
 		kind,
 		id: path[2],
 		view,
-		lang: query.get('lang') === 'en' ? 'en' : query.get('lang') === 'sk' ? 'sk' : 'cs',
+		lang: embedLangOf(query.get('lang')),
 		rows: positive(query.get('rows')),
 		team: query.get('team'),
 		group: query.get('group'),

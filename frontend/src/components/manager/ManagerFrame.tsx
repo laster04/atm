@@ -79,7 +79,7 @@ export default function ManagerFrame({ theme, label, items, current, side, heade
 				) : (
 					<nav
 						aria-label={label}
-						className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-border bg-card px-1 pb-[env(safe-area-inset-bottom,0px)] lg:hidden"
+						className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-[repeat(5,minmax(max-content,1fr))] border-t border-border bg-card px-1 pb-[env(safe-area-inset-bottom,0px)] lg:hidden"
 					>
 						{items.map((item) => (
 							<Link
@@ -87,7 +87,7 @@ export default function ManagerFrame({ theme, label, items, current, side, heade
 								to={item.to}
 								replace={replace}
 								aria-current={item.id === current ? 'page' : undefined}
-								className={`relative flex h-16 flex-col items-center justify-center gap-1 text-[13px] ${
+								className={`relative flex h-16 flex-col items-center justify-center gap-1 px-1 text-[13px] ${
 									item.id === current ? 'font-bold text-[color:var(--team-mark)]' : 'font-medium text-subtle-foreground'
 								}`}
 							>

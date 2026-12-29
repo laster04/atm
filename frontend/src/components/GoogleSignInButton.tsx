@@ -22,10 +22,10 @@ const GSI_SRC = 'https://accounts.google.com/gsi/client';
 let gsiScript: Promise<GoogleAccountsId> | null = null;
 
 /** Loads Google's script once for the whole app. */
-const loadGsi = (): Promise<GoogleAccountsId> => {
+const loadGsi = (language: string): Promise<GoogleAccountsId> => {
   gsiScript ??= new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    script.src = GSI_SRC;
+    script.src = `${GSI_SRC}?hl=${language}`;
     script.async = true;
     script.onload = () => (window.google ? resolve(window.google.accounts.id) : reject(new Error('GSI missing')));
     script.onerror = () => {
@@ -81,7 +81,7 @@ export default function GoogleSignInButton({ next, text = 'continue_with' }: Goo
   useEffect(() => {
     if (!clientId) return;
     let cancelled = false;
-    loadGsi()
+    loadGsi(i18n.language)
       .then((gsi) => {
         if (cancelled || !container.current) return;
         gsi.initialize({ client_id: clientId, callback: ({ credential }) => onCredential.current(credential) });

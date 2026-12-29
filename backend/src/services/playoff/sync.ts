@@ -135,11 +135,15 @@ async function settleSeries(seasonId: string, s: SeriesRow, bySlot: Map<string, 
   if (missing <= 0) return;
 
   let number = s.games.filter(g => g.status !== 'CANCELLED').length;
+  // A series lists its games by when they were made. Two made in the same
+  // millisecond would have no order, so each is stamped after the one before.
+  let lastMade = Math.max(0, ...s.games.map(g => g.createdAt.getTime()));
   for (let i = 0; i < missing; i++) {
     number++;
     // The series' home side (the better seed, unless there was an upset) hosts
     // games 1, 3, 5 and 7.
     const homeFirst = number % 2 === 1;
+    lastMade = Math.max(Date.now(), lastMade + 1);
     const game = await prisma.game.create({
       data: {
         seasonId,
@@ -147,6 +151,7 @@ async function settleSeries(seasonId: string, s: SeriesRow, bySlot: Map<string, 
         homeTeamId: homeFirst ? s.homeTeamId : s.awayTeamId,
         awayTeamId: homeFirst ? s.awayTeamId : s.homeTeamId,
         status: 'SCHEDULED',
+        createdAt: new Date(lastMade),
       },
     });
     s.games.push(game);

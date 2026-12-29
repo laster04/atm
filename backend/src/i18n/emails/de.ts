@@ -1,0 +1,196 @@
+import type { EmailTexts } from '../index.js';
+
+/** German e-mails, in the informal "du" like the app itself. Intros go on after "Hallo <strong>…</strong>,", so they start in lower case. */
+const de: EmailTexts = {
+  greeting: 'Hallo <strong>{{name}}</strong>,',
+  copyLink: 'Der Button funktioniert nicht? Kopiere diesen Link in deinen Browser:',
+  footer: 'ATM – Amateur Team Management',
+  poweredBy: 'Läuft mit ATM',
+
+  activation: {
+    subject: 'Aktiviere dein ATM-Konto',
+    header: 'Willkommen bei ATM!',
+    intro: 'danke für deine Registrierung bei Amateur Team Management (ATM). Klick auf den Button, um sie abzuschließen und dein Konto zu aktivieren:',
+    button: 'Konto aktivieren',
+    expiry: 'Dieser Aktivierungslink gilt <strong>24 Stunden</strong>.',
+    ignore: 'Wenn du kein Konto erstellt hast, kannst du diese E-Mail ignorieren.',
+  },
+  passwordReset: {
+    subject: 'Setze dein ATM-Passwort zurück',
+    header: 'Passwort zurücksetzen',
+    intro: 'jemand möchte das Passwort für dein ATM-Konto zurücksetzen. Klick auf den Button, um ein neues Passwort festzulegen:',
+    button: 'Neues Passwort festlegen',
+    expiry: 'Dieser Link gilt <strong>1 Stunde</strong>.',
+    warningTitle: 'Das warst nicht du?',
+    warningText: 'Wenn du kein neues Passwort angefordert hast, kannst du diese E-Mail ignorieren. Dein Passwort bleibt, wie es ist.',
+  },
+  passwordChanged: {
+    subject: 'Dein ATM-Passwort wurde geändert',
+    header: 'Passwort geändert',
+    done: 'dein Passwort wurde geändert.',
+    noAction: 'Wenn du das selbst warst, musst du nichts weiter tun.',
+    warningTitle: 'Das warst nicht du?',
+    warningText: 'Wenn du dein Passwort nicht geändert hast, melde dich bitte sofort bei uns. Vielleicht hat jemand anderes Zugriff auf dein Konto.',
+  },
+  welcome: {
+    subject: 'Willkommen bei ATM – dein Konto ist aktiviert',
+    header: 'Konto aktiviert!',
+    intro: 'dein Konto ist jetzt aktiviert. Du kannst dich einloggen und mit ATM loslegen.',
+    button: 'Jetzt einloggen',
+    canTitle: 'Mit ATM kannst du:',
+    can: ['deine Teams und Spieler verwalten', 'Spielpläne und Ergebnisse verfolgen', 'Tabellen und Statistiken ansehen'],
+    questions: 'Wenn du Fragen hast, melde dich gern bei uns.',
+  },
+
+  invite: {
+    subject: {
+      TEAM: { byName: '{{inviter}} lädt dich ein, {{target}} zu managen', anonymous: 'Du bist eingeladen, {{target}} zu managen' },
+      LEAGUE: { byName: '{{inviter}} lädt dich ein, {{target}} zu managen', anonymous: 'Du bist eingeladen, {{target}} zu managen' },
+      PLAYER: { byName: '{{inviter}} lädt dich ins Team ein: {{target}}', anonymous: 'Du bist ins Team eingeladen: {{target}}' },
+    },
+    header: { TEAM: 'Einladung als Teammanager', LEAGUE: 'Einladung als Saisonmanager', PLAYER: 'Einladung als Spieler' },
+    invited: {
+      TEAM: {
+        byName: '<strong>{{inviter}}</strong> hat dich eingeladen, <strong>{{target}}</strong>{{context}} in ATM zu managen.',
+        anonymous: 'Du wurdest eingeladen, <strong>{{target}}</strong>{{context}} in ATM zu managen.',
+      },
+      LEAGUE: {
+        byName: '<strong>{{inviter}}</strong> hat dich eingeladen, <strong>{{target}}</strong>{{context}} in ATM zu managen.',
+        anonymous: 'Du wurdest eingeladen, <strong>{{target}}</strong>{{context}} in ATM zu managen.',
+      },
+      PLAYER: {
+        byName: '<strong>{{inviter}}</strong> hat dich in das Team <strong>{{target}}</strong>{{context}} in ATM eingeladen.',
+        anonymous: 'Du wurdest in das Team <strong>{{target}}</strong>{{context}} in ATM eingeladen.',
+      },
+    },
+    context: ' ({{context}})',
+    next: {
+      hasAccount: 'Du hast schon ein ATM-Konto. Öffne die Einladung, logg dich mit deinem gewohnten Passwort ein und nimm sie an.',
+      PLAYER: 'Öffne die Einladung, leg ein Passwort fest und schon bist du im Team.',
+      manager: 'Öffne die Einladung, leg ein Passwort fest und du kommst direkt zu deinem Team oder deiner Liga.',
+    },
+    button: 'Einladung annehmen',
+    expiry: 'Der Link gilt bis <strong>{{date}}</strong>.',
+    canTitle: { PLAYER: 'In ATM kannst du', manager: 'Das kannst du dann' },
+    can: {
+      PLAYER: ['den Teamkalender sehen: Trainings, Spiele und Besprechungen', 'bei jedem Termin sagen, ob du kommst'],
+      TEAM: ['den Kader aktuell halten', 'Teamfarben und Logo festlegen', 'Trainings planen und sehen, wer kommt', 'nach dem Spiel die Statistiken deiner Spieler eintragen'],
+      LEAGUE: ['Saisons anlegen und Teams hinzufügen', 'Teammanager einladen', 'den Spielplan erstellen und Ergebnisse eintragen', 'die Saison veröffentlichen und Ergebnisse per E-Mail verschicken'],
+    },
+    keepTitle: { byName: 'Darum kümmert sich {{inviter}}', anonymous: 'Darum kümmert sich der Saisonmanager' },
+    keep: ['Spielplan und Spieltermine', 'Ergebnisse und Tabelle', 'das Bestätigen der Spielberichte'],
+    ignore: 'Du hast das nicht erwartet? Dann ignoriere diese E-Mail. Bis du annimmst, ändert sich nichts.',
+    reply: {
+      PLAYER: 'Fragen zum Team? Antworte auf diese E-Mail und du erreichst die Person, die dich eingeladen hat.',
+      manager: 'Fragen zum Wettbewerb? Antworte auf diese E-Mail und du erreichst die Person, die dich eingeladen hat.',
+    },
+  },
+
+  roundSummary: {
+    intro: {
+      round: 'die Ergebnisse der Runde {{round}} in {{season}} sind da. So ist sie ausgegangen.',
+      picked: 'neue Ergebnisse aus {{season}} sind da. So ist es ausgegangen.',
+    },
+    notConfirmed: 'nicht bestätigt',
+    results: 'Ergebnisse',
+    table: 'Tabelle',
+    topScorers: 'Topscorer',
+    colTeam: 'Team',
+    colPlayed: 'Sp',
+    colPoints: 'Pkt',
+    colPlayer: 'Spieler',
+    colGoalsAssists: 'T+A',
+    button: 'Saison öffnen',
+    optOut: 'Diese Übersichten kannst du in deiner ATM-Übersicht abschalten.',
+    header: { round: '{{league}} – Runde {{round}}', picked: '{{league}} – Ergebnisse' },
+    subject: { round: '{{season}} – Übersicht der Runde {{round}}', picked: '{{season}} – neue Ergebnisse' },
+  },
+  resultsImage: {
+    results: 'Ergebnisse',
+    table: 'Tabelle',
+    topScorers: 'Topscorer',
+    notConfirmed: 'nicht bestätigt',
+    round: 'Runde {{n}}',
+    more: 'und {{n}} weitere',
+    played: 'Sp',
+    points: 'Pkt',
+  },
+
+  taxDocument: {
+    subject: 'Zahlung erhalten – Beleg {{number}}',
+    header: 'Zahlung erhalten',
+    body: 'deine Zahlung über <strong>{{amount}}</strong> ist angekommen und der Plan ist aktiv: {{item}}.',
+    attached: 'Den Steuerbeleg Nr. {{number}} findest du im Anhang.',
+    file: 'beleg-{{number}}.pdf',
+  },
+
+  paymentInstructions: {
+    subject: 'Zahlung für {{product}} – Referenz {{variableSymbol}}',
+    header: 'So bezahlst du',
+    intro: 'du hast <strong>{{product}}</strong> gewählt. Der Plan beginnt, sobald die Zahlung da ist und wir sie bestätigen.',
+    amount: 'Betrag',
+    account: 'Konto',
+    iban: 'IBAN',
+    bic: 'BIC (SWIFT)',
+    recipient: 'Empfänger',
+    variableSymbol: 'Variables Symbol',
+    message: 'Verwendungszweck',
+    qr: 'Den QR-Code findest du in ATM beim Plan: {{format}}.',
+    formats: { SPD: 'tschechische QR-Zahlung', BYSQUARE: 'PAY by square für slowakische Banken' },
+    sepa: 'Bitte überweise per SEPA in Euro und übernimm den Verwendungszweck genau; daran erkennen wir die Zahlung.',
+    button: 'Zahlung anzeigen',
+  },
+
+  registrationReceived: {
+    subject: 'Anmeldung von {{team}} – {{competition}}',
+    header: 'Anmeldung erhalten',
+    received: 'die Anmeldung von <strong>{{team}}</strong> für <strong>{{competition}}</strong> ist angekommen.',
+    nextWaitlisted: 'Der Wettbewerb ist gerade voll, deshalb steht ihr auf der Warteliste. Wird ein Platz frei, kann euch der Veranstalter aufnehmen. Du erfährst es per E-Mail.',
+    next: 'Der Veranstalter sieht sie sich jetzt an. Die Entscheidung bekommst du per E-Mail.',
+    button: 'Wettbewerb ansehen',
+    status: 'Status der Anmeldung ansehen',
+    statusHint: 'Auf der Seite der Anmeldung siehst du die Entscheidung des Veranstalters und kannst die Anmeldung zurückziehen. Behalte den Link für dich.',
+  },
+  registrationDecision: {
+    subject: {
+      APPROVED: '{{team}} ist dabei: {{competition}}',
+      REJECTED: 'Die Anmeldung von {{team}} wurde nicht angenommen',
+      WAITLISTED: '{{team}} steht auf der Warteliste – {{competition}}',
+      PROMOTED: 'Ein Platz für {{team}} ist frei geworden – {{competition}}',
+    },
+    header: { APPROVED: 'Anmeldung angenommen', REJECTED: 'Anmeldung abgelehnt', WAITLISTED: 'Warteliste', PROMOTED: 'Ein Platz ist frei geworden' },
+    text: {
+      APPROVED: 'der Veranstalter hat die Anmeldung von <strong>{{team}}</strong> für <strong>{{competition}}</strong> angenommen. Das Team ist jetzt im Wettbewerb.',
+      REJECTED: 'der Veranstalter von <strong>{{competition}}</strong> hat die Anmeldung von <strong>{{team}}</strong> nicht angenommen.',
+      WAITLISTED: 'die Anmeldung von <strong>{{team}}</strong> für <strong>{{competition}}</strong> steht auf der Warteliste. Wird ein Platz frei, kann euch der Veranstalter aufnehmen.',
+      PROMOTED: 'in <strong>{{competition}}</strong> ist ein Platz frei geworden und die Anmeldung von <strong>{{team}}</strong> ist von der Warteliste nachgerückt. Jetzt wartet sie auf die Entscheidung des Veranstalters.',
+    },
+    reason: 'Grund: {{reason}}',
+    buttonApproved: 'ATM öffnen',
+    button: 'Wettbewerb ansehen',
+  },
+  registrationNotice: {
+    subject: 'Neue Anmeldung: {{team}} – {{competition}}',
+    header: 'Neue Teamanmeldung',
+    applied: 'Das Team <strong>{{team}}</strong> hat sich für <strong>{{competition}}</strong> angemeldet.',
+    contact: 'Kontakt: {{name}} &lt;{{email}}&gt;',
+    waitlisted: 'Der Wettbewerb ist voll, deshalb steht die Anmeldung auf der Warteliste.',
+    button: 'Anmeldungen öffnen',
+  },
+  registrationWithdrawn: {
+    subject: 'Ein Platz ist frei geworden: {{competition}}',
+    header: 'Anmeldung zurückgezogen',
+    withdrew: 'Das Team <strong>{{team}}</strong> hat seine Anmeldung für <strong>{{competition}}</strong> zurückgezogen. Damit ist ein Platz frei.',
+    waiting: 'Auf der Warteliste: {{count}}. Niemand rückt von selbst nach; das nächste Team lässt du bei den Anmeldungen nachrücken.',
+    button: 'Anmeldungen öffnen',
+  },
+  places: {
+    approved: '{{count}} im Wettbewerb',
+    pending: '{{count}} warten auf Entscheidung',
+    waitlisted: '{{count}} auf der Warteliste',
+    max: '{{count}} Plätze',
+    noLimit: 'unbegrenzt viele Plätze',
+  },
+};
+
+export default de;

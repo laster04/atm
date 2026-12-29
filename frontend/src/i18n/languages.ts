@@ -26,6 +26,8 @@ export const LANGUAGES: Language[] = [
 	{ code: 'sk', label: 'Slovenčina', short: 'SK', live: true, fallback: ['cs', 'en'], content: 'cs', locale: 'sk-SK' },
 	// Waiting for the owner's check: reachable with ?lang=pl only.
 	{ code: 'pl', label: 'Polski', short: 'PL', live: false, fallback: ['en'], content: 'en', locale: 'pl-PL' },
+	// Waiting for the owner's check: reachable with ?lang=de only.
+	{ code: 'de', label: 'Deutsch', short: 'DE', live: false, fallback: ['en'], content: 'en', locale: 'de-DE' },
 ];
 
 export const DEFAULT_LANGUAGE = 'en';
