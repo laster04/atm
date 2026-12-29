@@ -24,10 +24,14 @@ const LINK_NOT_FOUND = 'This link does not exist or was replaced by a new one';
  * One event with the whole roster on it. The payment side - who pays per match
  * and who has - is added only for the team's own manager.
  */
-export const getEvent = async (req: AuthRequest, res: Response): Promise<void> => {
+const sendEvent = async (
+  req: AuthRequest,
+  res: Response,
+  where: Prisma.TeamEventWhereUniqueInput
+): Promise<void> => {
   try {
     const event = await prisma.teamEvent.findUnique({
-      where: { id: req.params.id },
+      where,
       select: {
         id: true,
         type: true,
@@ -83,6 +87,15 @@ export const getEvent = async (req: AuthRequest, res: Response): Promise<void> =
   }
 };
 
+export const getEvent = (req: AuthRequest, res: Response): Promise<void> =>
+  sendEvent(req, res, { id: req.params.id });
+
+/** The team's own event for a league fixture; there is none until the fixture has a date. */
+export const getEventByGame = (req: AuthRequest, res: Response): Promise<void> => {
+  const { teamId, gameId } = req.params;
+  return sendEvent(req, res, { teamId_gameId: { teamId, gameId } });
+};
+
 /**
  * Players against matches already played: who came and, for the team's own
  * manager, who has not paid. "Came" is the answer on record, which the manager
@@ -103,6 +116,7 @@ export const getTeamOverview = async (req: AuthRequest, res: Response): Promise<
           id: true,
           title: true,
           startsAt: true,
+          gameId: true,
           attendances: {
             where: { status: 'ATTENDING' },
             select: { playerId: true, perMatch: true, paidAt: true },
@@ -130,7 +144,7 @@ export const getTeamOverview = async (req: AuthRequest, res: Response): Promise<
 
     res.json({
       payments,
-      matches: matches.map(({ id, title, startsAt }) => ({ id, title, startsAt })),
+      matches: matches.map(({ id, title, startsAt, gameId }) => ({ id, title, startsAt, gameId })),
       players: roster.map(player => ({
         id: player.id,
         name: player.name,

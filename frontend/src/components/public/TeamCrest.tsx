@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Team } from '@types';
+import { inkOn } from '@/utils/color';
 
 /** Initials stand in where a team has no logo: first letters, at most two. */
 function initials(name: string): string {
@@ -39,12 +40,13 @@ export default function TeamCrest({ team, size = 34, className = '' }: TeamCrest
 	return (
 		<span
 			aria-hidden
-			className={`flex shrink-0 items-center justify-center font-bold text-white ${className}`}
+			className={`flex shrink-0 items-center justify-center font-bold ${className}`}
 			style={{
 				width: size,
 				height: size,
 				borderRadius: radius,
 				backgroundColor: color,
+				color: inkOn(color),
 				fontSize: Math.max(9, Math.round(size * 0.34)),
 			}}
 		>

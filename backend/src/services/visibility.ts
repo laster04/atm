@@ -25,7 +25,8 @@ import { isAdmin } from './access.js';
  *
  * "Manages" means what it does in services/access: an admin, the league's
  * manager for a league and its seasons, the series manager for a series and its
- * tournaments. A team manager does not manage the season their team plays in.
+ * tournaments. A team manager does not manage the season their team plays in,
+ * but has its link by taking part: teamSeasonWhere shows it with their own team.
  */
 
 export const VISIBILITY_LEVELS: Visibility[] = ['PUBLIC', 'UNLISTED', 'PRIVATE'];
@@ -98,6 +99,18 @@ export const viewableSeasonWhere = (user: Viewer): Prisma.SeasonWhereInput =>
         { visibility: BY_LINK, league: { visibility: BY_LINK }, ...PAID },
         id => ({ league: { managerId: id } })
       );
+
+/**
+ * Seasons shown with one team: on its page, and in what its players did. The
+ * team's own manager also gets the unlisted ones it plays in - a season starts
+ * unlisted, and running the team through it is the point. A hidden season stays
+ * with those who manage it, and everyone else sees what is listed.
+ */
+export const teamSeasonWhere = async (user: Viewer, teamId: string): Promise<Prisma.SeasonWhereInput> => {
+  if (!user || seesEverything(user)) return listedSeasonWhere(user);
+  const own = await prisma.team.count({ where: { id: teamId, managerId: user.id } });
+  return own > 0 ? viewableSeasonWhere(user) : listedSeasonWhere(user);
+};
 
 // ---------------------------------------------------------------------------
 // What lives inside a season

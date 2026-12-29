@@ -11,7 +11,7 @@ import { toId } from '../utils/ids.js';
 import { canManageTeam } from '../services/access.js';
 import { normalizeEmail } from '../utils/email.js';
 import { canSeeFullRoster, toPublicPlayer } from '../services/publicView.js';
-import { listedGameWhere, listedPlayerWhere, listedSeasonWhere } from '../services/visibility.js';
+import { listedGameWhere, listedPlayerWhere, listedSeasonWhere, teamSeasonWhere } from '../services/visibility.js';
 import { checkPosition, positionsForSports } from '../utils/playerPositions.js';
 import { teamSports } from '../services/teamSports.js';
 
@@ -40,13 +40,14 @@ export const getPlayersByTeamId = async (req: AuthRequest, res: Response): Promi
 export const getPlayerById = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
-    const player = await prisma.player.findUnique({
+    const owner = await prisma.player.findUnique({ where: { id }, select: { teamId: true } });
+    const player = owner && await prisma.player.findUnique({
       where: { id: id },
       include: {
         team: {
           include: {
             seasonTeams: {
-              where: { season: listedSeasonWhere(req.user) },
+              where: { season: await teamSeasonWhere(req.user, owner.teamId) },
               include: {
                 season: true
               }

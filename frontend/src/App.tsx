@@ -20,7 +20,7 @@ import Seasons from './pages/Seasons';
 import SeasonDetail from './pages/SeasonDetail';
 import TeamDetail from './pages/TeamDetail';
 import PlayerDetail from './pages/PlayerDetail';
-import { TeamManagerLayout, TeamManagerIndex, MyTeamsPage, TeamDetailPage, GameStatsPage, TeamManagerEventPage, TeamManagerPlayerDetailPage } from './pages/TeamManager';
+import { TeamManagerLayout, TeamManagerIndex, MyTeamsPage, TeamDetailPage, TeamWorkspace, TeamManagerMatchPage, TeamManagerEventPage, TeamManagerPlayerDetailPage } from './pages/TeamManager';
 import { SeasonManagerLayout, SeasonManagerIndex, MySeasonsPage, SeasonManagePage } from './pages/SeasonManager';
 import Teams from './pages/Teams';
 import Players from './pages/Players';
@@ -138,10 +138,12 @@ function AppContent() {
         <Route path="/team-management" element={<TeamManagerLayout />}>
           <Route index element={<TeamManagerIndex />} />
           <Route path="my-teams" element={<MyTeamsPage />} />
-          <Route path=":id" element={<TeamDetailPage />} />
-          <Route path=":id/game/:gameId" element={<GameStatsPage />} />
-          <Route path=":id/event/:eventId" element={<TeamManagerEventPage />} />
-          <Route path=":id/player/:playerId" element={<TeamManagerPlayerDetailPage />} />
+          <Route path=":id" element={<TeamWorkspace />}>
+            <Route index element={<TeamDetailPage />} />
+            <Route path="game/:gameId" element={<TeamManagerMatchPage />} />
+            <Route path="event/:eventId" element={<TeamManagerEventPage />} />
+            <Route path="player/:playerId" element={<TeamManagerPlayerDetailPage />} />
+          </Route>
           <Route path="game-statistic/:id" element={<GameStatistic />} />
         </Route>
         <Route path="/season-management" element={<SeasonManagerLayout />}>

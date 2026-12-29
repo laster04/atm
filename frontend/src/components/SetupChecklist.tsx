@@ -25,12 +25,14 @@ interface SetupChecklistProps {
 	title: string;
 	/** The shell's colour: season navy, or the team's own. */
 	accent: string;
+	/** Text on that colour; white unless the colour is a light one. */
+	accentInk?: string;
 	guide: { to: string; label: string };
 }
 
-function StepBadge({ label, accent }: { label: string; accent: string }) {
+function StepBadge({ label, accent, ink }: { label: string; accent: string; ink: string }) {
 	return (
-		<span className="ml-2 inline-block rounded-full px-1.5 py-px align-middle text-[10.5px] font-bold uppercase tracking-wide text-white" style={{ backgroundColor: accent }}>
+		<span className="ml-2 inline-block rounded-full px-1.5 py-px align-middle text-[10.5px] font-bold uppercase tracking-wide" style={{ backgroundColor: accent, color: ink }}>
 			{label}
 		</span>
 	);
@@ -41,7 +43,7 @@ function StepBadge({ label, accent }: { label: string; accent: string }) {
  * is pulled out as the one thing to do next, the rest stay listed beneath it.
  * Shared by the season and team manager screens.
  */
-export default function SetupChecklist({ steps, title, accent, guide }: SetupChecklistProps) {
+export default function SetupChecklist({ steps, title, accent, accentInk = '#ffffff', guide }: SetupChecklistProps) {
 	const { t } = useTranslation();
 	const headingId = useId();
 	const listId = useId();
@@ -62,15 +64,15 @@ export default function SetupChecklist({ steps, title, accent, guide }: SetupChe
 				</span>
 				<h2 id={headingId} className="text-[17px] font-bold leading-snug">
 					{next.title}
-					{next.badge && <StepBadge label={next.badge} accent={accent} />}
+					{next.badge && <StepBadge label={next.badge} accent={accent} ink={accentInk} />}
 				</h2>
 				<p className="text-[13.5px] leading-snug text-muted-foreground">{next.body}</p>
 				<button
 					type="button"
 					onClick={next.run}
 					disabled={next.busy}
-					className="flex h-11 items-center justify-center rounded-[10px] text-[14.5px] font-semibold text-white disabled:opacity-60"
-					style={{ backgroundColor: accent }}
+					className="flex h-11 items-center justify-center rounded-[10px] text-[14.5px] font-semibold disabled:opacity-60"
+					style={{ backgroundColor: accent, color: accentInk }}
 				>
 					{next.action}
 				</button>
@@ -105,9 +107,9 @@ export default function SetupChecklist({ steps, title, accent, guide }: SetupChe
 							) : (
 								<span
 									className={`flex size-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
-										index === nextIndex ? 'text-white' : 'border-2 border-border text-muted-foreground'
+										index === nextIndex ? '' : 'border-2 border-border text-muted-foreground'
 									}`}
-									style={index === nextIndex ? { backgroundColor: accent } : undefined}
+									style={index === nextIndex ? { backgroundColor: accent, color: accentInk } : undefined}
 								>
 									{index + 1}
 								</span>
@@ -115,7 +117,7 @@ export default function SetupChecklist({ steps, title, accent, guide }: SetupChe
 							<span className="flex min-w-0 flex-1 flex-col gap-px">
 								<span className={`text-sm font-semibold ${step.done ? 'text-muted-foreground' : ''}`}>
 									{step.title}
-									{step.badge && !step.done && <StepBadge label={step.badge} accent={accent} />}
+									{step.badge && !step.done && <StepBadge label={step.badge} accent={accent} ink={accentInk} />}
 								</span>
 								<span className="text-xs text-muted-foreground">{step.status}</span>
 							</span>

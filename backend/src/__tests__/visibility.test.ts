@@ -341,6 +341,88 @@ describe('a season inside a public league', () => {
   });
 });
 
+describe('a team\'s own manager', () => {
+  let teamManager: string;
+  let rival: string;
+  const teamPage = (token?: string, id = teamId) => {
+    const req = request(app).get(`/api/teams/${id}`);
+    return token ? req.set(auth(token)) : req;
+  };
+  const shown = async (token?: string, id = teamId) => {
+    const { body } = await teamPage(token, id);
+    return { season: body.season?.id ?? null, games: body.games.map((game: { id: string }) => game.id) };
+  };
+  const stats = async (token?: string) => {
+    const req = request(app).get(`/api/game-statistics/player/${playerId}`);
+    return (await (token ? req.set(auth(token)) : req)).body.length as number;
+  };
+  const nothing = { season: null, games: [] };
+
+  beforeAll(async () => {
+    const own = await account('team-manager-visibility');
+    const other = await account('rival-manager-visibility');
+    teamManager = own.token;
+    rival = other.token;
+    await prisma.team.update({ where: { id: teamId }, data: { managerId: own.id } });
+    await prisma.team.update({ where: { id: otherTeamId }, data: { managerId: other.id } });
+    await setLeague('PUBLIC');
+  });
+  afterAll(async () => {
+    await prisma.team.updateMany({ where: { id: { in: [teamId, otherTeamId] } }, data: { managerId: null } });
+    await setLeague('PUBLIC');
+    await setSeason('PUBLIC');
+  });
+
+  it('sees the unlisted season the team plays in, its games and its players\' numbers', async () => {
+    await setSeason('UNLISTED');
+    expect(await shown(teamManager)).toEqual({ season: seasonId, games: [gameId] });
+    expect(await stats(teamManager)).toBe(1);
+    const player = await request(app).get(`/api/players/${playerId}`).set(auth(teamManager));
+    expect(player.body.team.season.id).toBe(seasonId);
+  });
+
+  it('sees it in an unlisted league too', async () => {
+    await setLeague('UNLISTED');
+    await setSeason('PUBLIC');
+    expect(await shown(teamManager)).toEqual({ season: seasonId, games: [gameId] });
+    await setLeague('PUBLIC');
+  });
+
+  it('is the only one: visitors, strangers and the rival\'s manager still get nothing', async () => {
+    await setSeason('UNLISTED');
+    for (const token of [undefined, strangerToken, rival]) {
+      expect(await shown(token)).toEqual(nothing);
+      expect(await stats(token)).toBe(0);
+    }
+    // And the exception reaches no further than their own team.
+    expect(await shown(teamManager, otherTeamId)).toEqual(nothing);
+    const seasons = await request(app).get('/api/seasons').set(auth(teamManager));
+    expect(JSON.stringify(seasons.body)).not.toContain(seasonId);
+  });
+
+  it('is told of a game still ahead as the next one, not of one already played', async () => {
+    const next = async () =>
+      (await request(app).get('/api/teams/my').set(auth(teamManager))).body[0].nextGame?.id ?? null;
+    expect(await next()).toBeNull();
+    const ahead = await prisma.game.create({
+      data: { seasonId, homeTeamId: otherTeamId, awayTeamId: teamId, date: new Date(Date.now() + 86_400_000) },
+    });
+    expect(await next()).toBe(ahead.id);
+    await prisma.game.delete({ where: { id: ahead.id } });
+  });
+
+  it('does not see a private season or one waiting for its plan', async () => {
+    await setSeason('PRIVATE');
+    expect(await shown(teamManager)).toEqual(nothing);
+    expect(await stats(teamManager)).toBe(0);
+    await setSeason('UNLISTED');
+    const { plan } = await prisma.season.findUniqueOrThrow({ where: { id: seasonId } });
+    await prisma.season.update({ where: { id: seasonId }, data: { plan: 'UNPAID' } });
+    expect(await shown(teamManager)).toEqual(nothing);
+    await prisma.season.update({ where: { id: seasonId }, data: { plan } });
+  });
+});
+
 describe('a public season waiting for its League plan', () => {
   beforeAll(async () => {
     await setLeague('PUBLIC');

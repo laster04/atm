@@ -367,6 +367,8 @@ export const teamEventApi = {
   // Upcoming events across every roster spot the signed-in user holds.
   getMine: () => api.get<MyTeamEvent[]>('/events/mine'),
   getById: (id: string) => api.get<TeamEventDetail>(`/events/${id}`),
+  // The team's own event for a league fixture; 404 until the fixture has a date.
+  getByGame: (teamId: string, gameId: string) => api.get<TeamEventDetail>(`/events/team/${teamId}/game/${gameId}`),
   getOverview: (teamId: string) => api.get<AttendanceOverview>(`/events/team/${teamId}/overview`),
   // Every player's personal link; the first call makes them.
   getLinks: (teamId: string) => api.post<AttendanceLink[]>(`/events/team/${teamId}/links`),

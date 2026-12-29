@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ChevronRight } from 'lucide-react';
 import type { Team } from '@types';
-import { APP_TIME_ZONE } from '@/utils/date';
+import { APP_TIME_ZONE, getLocale } from '@/utils/date';
+import { teamTheme } from '../teamColor';
 
 interface TeamCardProps {
 	team: Team;
@@ -20,7 +21,6 @@ const monogram = (name: string) => {
 export default function TeamCard({ team }: TeamCardProps) {
 	const { t, i18n } = useTranslation();
 
-	const color = team.primaryColor || '#003E7E';
 	const next = team.nextGame;
 	const isHome = next ? next.homeTeamId === team.id : false;
 	const opponent = next
@@ -31,15 +31,10 @@ export default function TeamCard({ team }: TeamCardProps) {
 		<Link
 			to={`/team-management/${team.id}`}
 			className="flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md"
+			style={teamTheme(team.primaryColor)}
 		>
-			<div
-				className="flex items-center gap-3 p-3.5"
-				style={{ borderLeft: `4px solid ${color}` }}
-			>
-				<span
-					className="flex size-11 shrink-0 items-center justify-center rounded-xl text-[15px] font-bold text-white"
-					style={{ backgroundColor: color }}
-				>
+			<div className="flex items-center gap-3 border-l-4 border-l-[color:var(--team)] p-3.5">
+				<span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[color:var(--team)] text-[15px] font-bold text-[color:var(--team-ink)]">
 					{monogram(team.name)}
 				</span>
 				<span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -61,8 +56,8 @@ export default function TeamCard({ team }: TeamCardProps) {
 							{opponent} ({isHome ? t('teamManagement.pwa.home') : t('teamManagement.pwa.away')})
 						</span>
 						<span className="shrink-0 text-xs font-medium">
-							{new Date(next.date!).toLocaleDateString(i18n.language, { timeZone: APP_TIME_ZONE, 
-								weekday: 'short', day: 'numeric', month: 'short',
+							{new Date(next.date!).toLocaleDateString(getLocale(i18n.language), {
+								timeZone: APP_TIME_ZONE, weekday: 'short', day: 'numeric', month: 'short',
 							})}
 						</span>
 					</>

@@ -9,6 +9,7 @@ import {
 } from '../controllers/teamEventController.js';
 import {
   getEvent,
+  getEventByGame,
   getTeamLinks,
   getTeamOverview,
   resetPlayerLink,
@@ -27,6 +28,7 @@ router.get('/mine', authenticate, getMyEvents);
 // the team see only their own.
 router.get('/team/:teamId', authenticate, getEventsByTeam);
 router.post('/team/:teamId', authenticate, requireTeamAccess('teamId'), createEvent);
+router.get('/team/:teamId/game/:gameId', authenticate, requireTeamAccess('teamId'), getEventByGame);
 router.get('/team/:teamId/overview', authenticate, requireTeamAccess('teamId'), getTeamOverview);
 // A POST because the first call makes the links.
 router.post('/team/:teamId/links', authenticate, requireTeamAccess('teamId'), getTeamLinks);
