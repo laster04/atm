@@ -14,7 +14,9 @@ const css = (rgb: Rgb): string => `rgb(${rgb.map(Math.round).join(' ')})`;
  * - `--team`: the colour itself, for surfaces
  * - `--team-ink`: text and icons on it
  * - `--team-text`: the colour used as text on white, darkened until it reads
+ * - `--team-mark`: the colour as a mark on white; here the same as the text
  * - `--team-soft`: a tint for quiet surfaces
+ * - `--team-pressed`, `--team-hover`: the open and the pointed-at place in the side menu
  */
 export function teamTheme(color: string | null | undefined): CSSProperties {
 	const rgb = parseHex(color || DEFAULT_TEAM_COLOR) ?? parseHex(DEFAULT_TEAM_COLOR)!;
@@ -24,6 +26,9 @@ export function teamTheme(color: string | null | undefined): CSSProperties {
 		'--team': css(rgb),
 		'--team-ink': onWhite(rgb) < 3.2 ? DARK_INK : '#ffffff',
 		'--team-text': css(text),
+		'--team-mark': css(text),
 		'--team-soft': css(rgb.map((c) => 255 - (255 - c) * 0.1) as Rgb),
+		'--team-pressed': 'rgb(0 0 0 / 0.2)',
+		'--team-hover': 'rgb(0 0 0 / 0.1)',
 	} as CSSProperties;
 }

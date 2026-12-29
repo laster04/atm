@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
-import { Check, ChevronDown, ChevronRight, MoreVertical, Plus, Send, Trash2, UserPlus } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { ClipboardSignature, LayoutGrid, MoreVertical, Plus, Send, Trash2, UserPlus, X } from 'lucide-react';
 import { AxiosError } from 'axios';
+import { toast } from 'sonner';
 import { inviteApi, teamApi } from '@/services/api';
-import type { ManagerInvite, ManagerInviteSent, Season, Team } from '@types';
-import TeamFormModal, { type TeamFormData } from '@/pages/Admin/components/teams/TeamFormModal';
+import type { ManagerInvite, ManagerInviteSent, Team } from '@types';
+import TeamCrest from '@components/public/TeamCrest';
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -13,67 +14,66 @@ import {
 	DropdownMenuTrigger,
 } from '@components/base/dropdown-menu';
 import InviteManagerSheet from '@/components/invite/InviteManagerSheet';
-import ConfirmDialog from '@/pages/Admin/components/list/ConfirmDialog';
 import { invitesByTarget, managerState, sentAgo, type ManagerState } from '@/components/invite/inviteState';
-import { SEASON_ACCENT, initials } from './util';
+import { Empty, IconRow, rows, Section } from '@/components/manager/ui';
+import ConfirmDialog from '@/pages/Admin/components/list/ConfirmDialog';
+import TeamFormModal, { type TeamFormData } from '@/pages/Admin/components/teams/TeamFormModal';
+import { useSeason } from '../workspace';
+import Shell, { headerAction, TabHeader, viewPath } from './Shell';
+import { SEASON_ACCENT } from './util';
 
-interface TeamsTabProps {
-	season: Season;
-	teams: Team[];
-	invites: ManagerInvite[];
-	onTeamsChange: (teams: Team[]) => void;
-	onInvitesChange: (invites: ManagerInvite[]) => void;
-}
+/** Teams nobody runs yet come first. */
+const ORDER: Record<ManagerState, number> = { NONE: 0, EXPIRED: 1, INVITED: 2, ACTIVE: 3 };
 
-const STATE_COLOR: Record<ManagerState, string> = {
-	ACTIVE: '#15803d',
-	INVITED: '#d97706',
-	EXPIRED: '#b45309',
-	NONE: '#cbd5e1',
-};
+const messageOf = (err: unknown, fallback: string) =>
+	(err as AxiosError<{ error: string }>).response?.data?.error || fallback;
 
-export default function TeamsTab({ season, teams, invites, onTeamsChange, onInvitesChange }: TeamsTabProps) {
+/** Who plays, who runs each team, and how teams get in. */
+export default function TeamsTab() {
 	const { t, i18n } = useTranslation();
-	const navigate = useNavigate();
-	const [showForm, setShowForm] = useState(false);
-	const [error, setError] = useState('');
+	const { season, teams, invites, registrations, tables, archived, setTeams, setInvites } = useSeason();
 	/** The team being invited for, and the result when the sheet shows a sent invite. */
 	const [sheet, setSheet] = useState<{ team: Team; sent?: ManagerInviteSent } | null>(null);
 	const [deleting, setDeleting] = useState<Team | null>(null);
 
-	const inviteFor = useMemo(() => invitesByTarget(invites, 'teamId'), [invites]);
-	const stateOf = (team: Team) => managerState(team.managerId ?? team.manager?.id, inviteFor.get(team.id));
+	const [params, setParams] = useSearchParams();
+	const adding = params.get('add') === '1' && !archived;
+	const setAdding = (next: boolean) =>
+		setParams((prev) => {
+			if (next) prev.set('add', '1');
+			else prev.delete('add');
+			return prev;
+		}, { replace: true });
 
-	const counts = useMemo(() => {
-		const tally: Record<ManagerState, number> = { ACTIVE: 0, INVITED: 0, EXPIRED: 0, NONE: 0 };
-		teams.forEach((team) => {
-			tally[managerState(team.managerId ?? team.manager?.id, inviteFor.get(team.id))] += 1;
-		});
-		return tally;
-	}, [teams, inviteFor]);
+	const list = useMemo(() => {
+		const inviteFor = invitesByTarget(invites, 'teamId');
+		return teams
+			.map((team) => {
+				const invite = inviteFor.get(team.id);
+				return { team, invite, state: managerState(team.managerId ?? team.manager?.id, invite) };
+			})
+			.sort((a, b) => ORDER[a.state] - ORDER[b.state] || a.team.name.localeCompare(b.team.name, i18n.language));
+	}, [teams, invites, i18n.language]);
+	const managed = list.filter(({ state }) => state === 'ACTIVE').length;
 
 	const handleCreate = async (data: TeamFormData) => {
-		setError('');
 		try {
 			const res = await teamApi.create(season.id, { name: data.name, logo: data.logo });
-			onTeamsChange([...teams, res.data]);
-			setShowForm(false);
+			setTeams([...teams, res.data]);
+			setAdding(false);
 		} catch (err) {
-			const axiosError = err as AxiosError<{ error: string }>;
-			setError(axiosError.response?.data?.error || t('seasonManagement.teams.createError'));
+			toast.error(messageOf(err, t('seasonManagement.teams.createError')));
 		}
 	};
 
 	const handleDelete = async (team: Team) => {
-		setError('');
 		try {
 			await teamApi.delete(team.id);
-			onTeamsChange(teams.filter((other) => other.id !== team.id));
+			setTeams(teams.filter((other) => other.id !== team.id));
 		} catch (err) {
-			const axiosError = err as AxiosError<{ error: string; code?: string; games?: number }>;
-			const body = axiosError.response?.data;
+			const body = (err as AxiosError<{ error: string; code?: string; games?: number }>).response?.data;
 			// A team with games stays: its results are part of everyone's table.
-			setError(
+			toast.error(
 				body?.code === 'TEAM_HAS_GAMES'
 					? t('seasonManagement.teams.deleteHasGames', { count: body.games ?? 0, team: team.name })
 					: body?.error || t('seasonManagement.teams.deleteError')
@@ -81,229 +81,174 @@ export default function TeamsTab({ season, teams, invites, onTeamsChange, onInvi
 		}
 	};
 
-	const replaceInvite = (invite: ManagerInvite) => {
-		onInvitesChange([invite, ...invites.filter((i) => i.teamId !== invite.teamId)]);
-	};
+	const replaceInvite = (invite: ManagerInvite) =>
+		setInvites([invite, ...invites.filter((i) => i.teamId !== invite.teamId)]);
 
 	const resend = async (team: Team, invite: ManagerInvite) => {
-		setError('');
 		try {
 			const res = await inviteApi.resend(invite.id);
 			replaceInvite(res.data.invite);
 			setSheet({ team, sent: res.data });
 		} catch (err) {
-			const axiosError = err as AxiosError<{ error: string }>;
-			setError(axiosError.response?.data?.error || t('invites.actions.resendError'));
+			toast.error(messageOf(err, t('invites.actions.resendError')));
 		}
 	};
 
 	const cancel = async (invite: ManagerInvite) => {
-		setError('');
 		try {
 			await inviteApi.cancel(invite.id);
-			onInvitesChange(invites.filter((i) => i.id !== invite.id));
+			setInvites(invites.filter((i) => i.id !== invite.id));
 		} catch (err) {
-			const axiosError = err as AxiosError<{ error: string }>;
-			setError(axiosError.response?.data?.error || t('invites.actions.cancelError'));
+			toast.error(messageOf(err, t('invites.actions.cancelError')));
 		}
+	};
+
+	const statusLine = ({ team, invite, state }: (typeof list)[number]) => {
+		if (state === 'ACTIVE') return team.manager?.name;
+		if (state === 'INVITED' && invite) return t('invites.status.invited', { when: sentAgo(invite.sentAt, i18n.language), email: invite.email });
+		if (state === 'EXPIRED' && invite) return t('invites.status.expired', { email: invite.email });
+		return t('invites.status.noManager');
+	};
+
+	const inviteButton = ({ team, invite, state }: (typeof list)[number]) => {
+		// Someone asked lately is left alone; the menu still has the resend.
+		if (state === 'ACTIVE' || state === 'INVITED' || archived) return null;
+		const [label, run] = state === 'NONE' || !invite
+			? [t('invites.actions.invite'), () => setSheet({ team })] as const
+			: [t('invites.actions.resend'), () => void resend(team, invite)] as const;
+		return (
+			<button
+				type="button"
+				onClick={run}
+				aria-label={`${label}: ${team.name}`}
+				className={`h-11 shrink-0 rounded-[10px] px-3 text-[14.5px] font-bold ${
+					state === 'NONE' ? 'bg-[color:var(--team)] text-[color:var(--team-ink)]' : 'border border-slate-300 bg-card'
+				}`}
+			>
+				{label}
+			</button>
+		);
 	};
 
 	// After one invite, offer the next team nobody has been asked to run yet.
 	const nextUninvited = (current: Team) =>
-		teams.find((team) => team.id !== current.id && stateOf(team) === 'NONE') ?? null;
+		list.find(({ team, state }) => team.id !== current.id && state === 'NONE')?.team ?? null;
 
-	const statusLine = (team: Team) => {
-		const state = stateOf(team);
-		const invite = inviteFor.get(team.id);
-		if (state === 'ACTIVE') {
-			return (
-				<span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-					<Check className="size-3 shrink-0" style={{ color: STATE_COLOR.ACTIVE }} aria-hidden />
-					<span className="truncate">{team.manager?.name}</span>
-				</span>
-			);
-		}
-		if (state === 'INVITED' && invite) {
-			return (
-				<span className="truncate text-xs" style={{ color: '#92400e' }}>
-					{t('invites.status.invited', { when: sentAgo(invite.sentAt, i18n.language), email: invite.email })}
-				</span>
-			);
-		}
-		if (state === 'EXPIRED' && invite) {
-			return (
-				<span className="truncate text-xs" style={{ color: '#92400e' }}>
-					{t('invites.status.expired', { email: invite.email })}
-				</span>
-			);
-		}
-		return (
-			<span className="text-xs" style={{ color: '#92400e' }}>
-				{t('invites.status.noManager')}
-			</span>
-		);
-	};
-
-	const action = (team: Team) => {
-		const state = stateOf(team);
-		const invite = inviteFor.get(team.id);
-		if (state === 'NONE') {
-			return (
-				<button
-					type="button"
-					onClick={() => setSheet({ team })}
-					className="flex h-11 shrink-0 items-center gap-1.5 rounded-[10px] px-3.5 text-[14px] font-semibold text-white"
-					style={{ backgroundColor: SEASON_ACCENT }}
-				>
-					<UserPlus className="size-4" aria-hidden />
-					{t('invites.actions.invite')}
-				</button>
-			);
-		}
-		if ((state === 'INVITED' || state === 'EXPIRED') && invite) {
-			return (
-				<DropdownMenu>
-					<DropdownMenuTrigger asChild>
-						<button
-							type="button"
-							className="flex h-11 shrink-0 items-center gap-1 rounded-[10px] border border-amber-300 bg-amber-50 px-3 text-[13px] font-semibold text-amber-900"
-							aria-label={t('invites.actions.menuLabel', { team: team.name })}
-						>
-							{state === 'EXPIRED' ? t('invites.status.expiredLabel') : t('invites.status.invitedLabel')}
-							<ChevronDown className="size-3.5" aria-hidden />
-						</button>
-					</DropdownMenuTrigger>
-					<DropdownMenuContent align="end">
-						<DropdownMenuItem onSelect={() => void resend(team, invite)}>
-							<Send className="size-4" aria-hidden />
-							{t('invites.actions.resend')}
-						</DropdownMenuItem>
-						<DropdownMenuItem onSelect={() => void cancel(invite)}>
-							{t('invites.actions.cancel')}
-						</DropdownMenuItem>
-					</DropdownMenuContent>
-				</DropdownMenu>
-			);
-		}
-		return (
-			<span className="flex shrink-0 flex-col items-center gap-px">
-				<span className="text-[15px] font-semibold tabular-nums">
-					{team._count?.players ?? team.players?.length ?? 0}
-				</span>
-				<span className="text-[9px] font-semibold uppercase tracking-wider text-muted-foreground">
-					{t('seasonManagement.teams.players')}
-				</span>
-			</span>
-		);
-	};
+	const groups = tables.filter((table) => table.group).length;
+	const formState = registrations && [
+		registrations.lifecycle === 'DRAFT' ? t('seasonHub.teams.formDraft') : t(`registrations.lifecycle.${registrations.lifecycle}`),
+		registrations.capacity.waitlisted > 0 && t('seasonHub.teams.waitlisted', { count: registrations.capacity.waitlisted }),
+	].filter(Boolean).join(' · ');
 
 	return (
-		<div className="flex flex-col gap-2.5">
-			{error && <p className="text-sm text-red-600">{error}</p>}
-
-			{teams.length > 0 && (
-				<section
-					aria-labelledby="team-managers-title"
-					className="flex flex-col gap-2.5 rounded-xl border border-border bg-card p-3.5 shadow-sm"
-				>
-					<div className="flex items-baseline justify-between gap-3">
-						<h2 id="team-managers-title" className="text-[15px] font-bold">
-							{t('invites.summary.title')}
-						</h2>
-						<span className="text-[13px] font-semibold text-muted-foreground">
-							{t('invites.summary.activeOf', { active: counts.ACTIVE, total: teams.length })}
-						</span>
-					</div>
-					<div className="flex h-2 overflow-hidden rounded-full bg-muted" aria-hidden>
-						<div style={{ width: `${(counts.ACTIVE / teams.length) * 100}%`, backgroundColor: STATE_COLOR.ACTIVE }} />
-						<div
-							style={{
-								width: `${((counts.INVITED + counts.EXPIRED) / teams.length) * 100}%`,
-								backgroundColor: STATE_COLOR.INVITED,
-							}}
-						/>
-					</div>
-					<div className="flex flex-wrap gap-x-3.5 gap-y-1 text-xs text-muted-foreground">
-						<Legend color={STATE_COLOR.ACTIVE} label={t('invites.summary.active', { count: counts.ACTIVE })} />
-						<Legend
-							color={STATE_COLOR.INVITED}
-							label={t('invites.summary.invited', { count: counts.INVITED + counts.EXPIRED })}
-						/>
-						<Legend color={STATE_COLOR.NONE} label={t('invites.summary.none', { count: counts.NONE })} />
-					</div>
-				</section>
-			)}
-
-			{teams.length === 0 ? (
-				<div className="rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">
-					{t('seasonManagement.teams.empty')}
-				</div>
-			) : (
-				teams.map((team) => {
-					const color = team.primaryColor || SEASON_ACCENT;
-					return (
-						<div
-							key={team.id}
-							className="flex items-center gap-2 rounded-xl border border-border bg-card p-3 shadow-sm"
-							style={{ borderLeft: `4px solid ${color}` }}
-						>
-							<button
-								type="button"
-								onClick={() => navigate(`/team-management/${team.id}`)}
-								className="flex min-w-0 flex-1 items-center gap-3 text-left"
-							>
-								<span
-									className="flex size-[42px] shrink-0 items-center justify-center rounded-[11px] text-sm font-bold text-white"
-									style={{ backgroundColor: color }}
-								>
-									{initials(team.name)}
-								</span>
-								<span className="flex min-w-0 flex-1 flex-col gap-0.5">
-									<span className="truncate text-[15.5px] font-semibold leading-tight">{team.name}</span>
-									{statusLine(team)}
-								</span>
-								{stateOf(team) === 'ACTIVE' && (
-									<ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-								)}
-							</button>
-							{action(team)}
-							<DropdownMenu>
-								<DropdownMenuTrigger asChild>
-									<button
-										type="button"
-										className="flex size-11 shrink-0 items-center justify-center rounded-[10px] text-muted-foreground hover:bg-muted"
-										aria-label={t('seasonManagement.teams.menuLabel', { team: team.name })}
-									>
-										<MoreVertical className="size-4" aria-hidden />
-									</button>
-								</DropdownMenuTrigger>
-								<DropdownMenuContent align="end">
-									<DropdownMenuItem onSelect={() => setDeleting(team)} className="text-destructive-strong">
-										<Trash2 className="size-4" aria-hidden />
-										{t('seasonManagement.teams.delete')}
-									</DropdownMenuItem>
-								</DropdownMenuContent>
-							</DropdownMenu>
-						</div>
-					);
-				})
-			)}
-
-			<button
-				onClick={() => setShowForm(true)}
-				className="tm-fab"
-				style={{ backgroundColor: SEASON_ACCENT }}
-			>
-				<Plus className="size-5" aria-hidden />
-				{t('seasonManagement.teams.add')}
-			</button>
-
-			{showForm && (
-				<TeamFormModal
-					onSubmit={handleCreate}
-					onClose={() => setShowForm(false)}
+		<Shell
+			tab="teams"
+			replace
+			header={
+				<TabHeader
+					title={t('seasonHub.nav.teams')}
+					action={!archived && (
+						<button type="button" onClick={() => setAdding(true)} className={headerAction} aria-label={t('seasonManagement.teams.add')}>
+							<Plus className="size-[18px]" strokeWidth={2.5} aria-hidden />
+							{t('teamManagement.pwa.add')}
+						</button>
+					)}
 				/>
-			)}
+			}
+		>
+			<div className="flex flex-col gap-[22px]">
+				{list.length === 0 ? (
+					<Empty>{t(archived ? 'seasonHub.home.archived' : 'seasonManagement.teams.empty')}</Empty>
+				) : (
+					<Section title={t('seasonHub.teams.managed', { count: list.length, managed })}>
+						<div className="flex h-3 gap-1" aria-hidden>
+							{list.map((_, index) => (
+								<span key={index} className={`flex-1 rounded ${index < managed ? 'bg-[color:var(--team)]' : 'border-[1.5px] border-slate-400 bg-card'}`} />
+							))}
+						</div>
+						<div className={rows}>
+							{list.map((entry) => {
+								const { team, invite, state } = entry;
+								const players = team._count?.players ?? team.players?.length ?? 0;
+								return (
+									<div key={team.id} className="flex min-h-16 items-center gap-1 py-2 pl-3 pr-1">
+										<Link to={`/team-management/${team.id}`} className="flex min-w-0 flex-1 items-center gap-3">
+											<TeamCrest team={team} size={42} />
+											<span className="flex min-w-0 flex-1 flex-col">
+												<span className="text-base font-bold leading-snug">{team.name}</span>
+												<span className={`break-words text-sm ${state === 'ACTIVE' ? 'text-subtle-foreground' : 'text-warning-strong'}`}>{statusLine(entry)}</span>
+											</span>
+											{state === 'ACTIVE' && (
+												<span className="shrink-0 text-sm text-subtle-foreground">{t('teamManagement.pwa.playerCount', { count: players })}</span>
+											)}
+										</Link>
+										{inviteButton(entry)}
+										{!archived && (
+											<DropdownMenu>
+												<DropdownMenuTrigger asChild>
+													<button
+														type="button"
+														className="flex h-11 w-10 shrink-0 items-center justify-center text-subtle-foreground"
+														aria-label={t('seasonManagement.teams.menuLabel', { team: team.name })}
+													>
+														<MoreVertical className="size-5" aria-hidden />
+													</button>
+												</DropdownMenuTrigger>
+												<DropdownMenuContent align="end">
+													{invite && (state === 'INVITED' || state === 'EXPIRED') && (
+														<>
+															<DropdownMenuItem onSelect={() => void resend(team, invite)}>
+																<Send className="size-4" aria-hidden />
+																{t('invites.actions.resend')}
+															</DropdownMenuItem>
+															<DropdownMenuItem onSelect={() => void cancel(invite)}>
+																<X className="size-4" aria-hidden />
+																{t('invites.actions.cancel')}
+															</DropdownMenuItem>
+														</>
+													)}
+													{state === 'NONE' && (
+														<DropdownMenuItem onSelect={() => setSheet({ team })}>
+															<UserPlus className="size-4" aria-hidden />
+															{t('invites.actions.inviteManager')}
+														</DropdownMenuItem>
+													)}
+													<DropdownMenuItem onSelect={() => setDeleting(team)} className="text-destructive-strong">
+														<Trash2 className="size-4" aria-hidden />
+														{t('seasonManagement.teams.delete')}
+													</DropdownMenuItem>
+												</DropdownMenuContent>
+											</DropdownMenu>
+										)}
+									</div>
+								);
+							})}
+						</div>
+					</Section>
+				)}
+
+				{!archived && (
+					<Section title={t('seasonHub.teams.whoPlays')}>
+						<div className={rows}>
+							<IconRow
+								icon={ClipboardSignature}
+								title={t('registrations.title')}
+								text={formState || t('registrations.hint')}
+								count={registrations?.capacity.pending}
+								to={viewPath(season.id, 'teams', 'registrations')}
+							/>
+							<IconRow
+								icon={LayoutGrid}
+								title={t('seasonManagement.divisions.title')}
+								text={groups > 0 ? t('seasonHub.teams.groups', { count: groups }) : t('seasonHub.teams.noGroups')}
+								to={teams.length > 0 ? viewPath(season.id, 'teams', 'groups') : undefined}
+							/>
+						</div>
+					</Section>
+				)}
+			</div>
+
+			{adding && <TeamFormModal onSubmit={handleCreate} onClose={() => setAdding(false)} />}
 
 			{deleting && (
 				<ConfirmDialog
@@ -332,15 +277,6 @@ export default function TeamsTab({ season, teams, invites, onTeamsChange, onInvi
 					/>
 				);
 			})()}
-		</div>
-	);
-}
-
-function Legend({ color, label }: { color: string; label: string }) {
-	return (
-		<span className="flex items-center gap-1.5">
-			<span className="size-2 rounded-full" style={{ backgroundColor: color }} aria-hidden />
-			{label}
-		</span>
+		</Shell>
 	);
 }

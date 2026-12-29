@@ -1,7 +1,7 @@
-import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { Check } from 'lucide-react';
+import { Check, ChevronRight } from 'lucide-react';
+import { card, mainButton, rows, Section } from '@/components/manager/ui';
 
 export interface SetupStep {
 	id: string;
@@ -13,124 +13,76 @@ export interface SetupStep {
 	action: string;
 	run: () => void;
 	done: boolean;
+	/** Another way to do the same, e.g. importing a schedule instead of generating it. */
+	instead?: { label: string; run: () => void };
 	/** A way past a step that is fine to leave, e.g. running the teams yourself. */
 	skip?: { label: string; run: () => void };
-	busy?: boolean;
-	/** A short tag beside the title, e.g. "New" for a step a feature just added. */
-	badge?: string;
 }
 
 interface SetupChecklistProps {
 	steps: SetupStep[];
 	title: string;
-	/** The shell's colour: season navy, or the team's own. */
-	accent: string;
-	/** Text on that colour; white unless the colour is a light one. */
-	accentInk?: string;
 	guide: { to: string; label: string };
-}
-
-function StepBadge({ label, accent, ink }: { label: string; accent: string; ink: string }) {
-	return (
-		<span className="ml-2 inline-block rounded-full px-1.5 py-px align-middle text-[10.5px] font-bold uppercase tracking-wide" style={{ backgroundColor: accent, color: ink }}>
-			{label}
-		</span>
-	);
 }
 
 /**
  * Setting something up, in the order it is actually built: the first open step
- * is pulled out as the one thing to do next, the rest stay listed beneath it.
- * Shared by the season and team manager screens.
+ * is spelled out in its place as the one thing to do next. Shared by the season
+ * and team manager screens, inside their frame and in its colour.
  */
-export default function SetupChecklist({ steps, title, accent, accentInk = '#ffffff', guide }: SetupChecklistProps) {
+export default function SetupChecklist({ steps, title, guide }: SetupChecklistProps) {
 	const { t } = useTranslation();
-	const headingId = useId();
-	const listId = useId();
 	const nextIndex = steps.findIndex((step) => !step.done);
-	const next = steps[nextIndex];
+	if (nextIndex < 0) return null;
 	const doneCount = steps.filter((step) => step.done).length;
-	if (!next) return null;
+	const textButton = 'h-11 text-[15px] font-bold text-[color:var(--team-text)]';
 
 	return (
-		<div className="flex flex-col gap-3">
-			<section
-				aria-labelledby={headingId}
-				className="flex flex-col gap-2.5 rounded-xl border-2 bg-card p-4 shadow-sm"
-				style={{ borderColor: accent }}
-			>
-				<span className="tm-section-label">
-					{t('setupChecklist.nextLabel', { current: nextIndex + 1, total: steps.length })}
-				</span>
-				<h2 id={headingId} className="text-[17px] font-bold leading-snug">
-					{next.title}
-					{next.badge && <StepBadge label={next.badge} accent={accent} ink={accentInk} />}
-				</h2>
-				<p className="text-[13.5px] leading-snug text-muted-foreground">{next.body}</p>
-				<button
-					type="button"
-					onClick={next.run}
-					disabled={next.busy}
-					className="flex h-11 items-center justify-center rounded-[10px] text-[14.5px] font-semibold disabled:opacity-60"
-					style={{ backgroundColor: accent, color: accentInk }}
-				>
-					{next.action}
-				</button>
-				{next.skip && (
-					<button
-						type="button"
-						onClick={next.skip.run}
-						className="h-10 text-[13px] font-semibold text-muted-foreground"
-					>
-						{next.skip.label}
-					</button>
-				)}
-			</section>
-
-			<section aria-labelledby={listId} className="flex flex-col rounded-xl border border-border bg-card px-3.5 pt-3 shadow-sm">
-				<div className="flex items-baseline justify-between pb-2">
-					<h2 id={listId} className="text-[15px] font-bold">
-						{title}
-					</h2>
-					<span className="text-[13px] text-muted-foreground">
-						{t('setupChecklist.progress', { done: doneCount, total: steps.length })}
-					</span>
-				</div>
-				<ol className="flex flex-col">
-					{steps.map((step, index) => (
-						<li key={step.id} className="flex min-h-[52px] items-center gap-3 border-t border-border-subtle py-2">
-							{step.done ? (
-								<span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-white">
-									<Check className="size-3.5" aria-hidden />
-									<span className="sr-only">{t('setupChecklist.done')}</span>
+		<Section title={title} aside={t('setupChecklist.progress', { done: doneCount, total: steps.length })}>
+			<div className="flex h-2.5 gap-1" aria-hidden>
+				{steps.map((step) => (
+					<span key={step.id} className={`flex-1 rounded ${step.done ? 'bg-success-strong' : 'border-[1.5px] border-slate-400 bg-card'}`} />
+				))}
+			</div>
+			<ol className={rows}>
+				{steps.map((step, index) => {
+					const isNext = index === nextIndex;
+					return (
+						<li key={step.id} aria-current={isNext ? 'step' : undefined} className={isNext ? 'bg-[color:var(--team-soft)] pb-3.5' : ''}>
+							<div className="flex min-h-[60px] items-center gap-3 px-3.5 py-2.5">
+								<span className={`flex size-[34px] shrink-0 items-center justify-center rounded-full text-[15px] font-bold ${
+									step.done
+										? 'bg-green-100 text-success-strong'
+										: isNext ? 'bg-[color:var(--team)] text-[color:var(--team-ink)]' : 'border-[1.5px] border-slate-400 text-subtle-foreground'
+								}`}>
+									{step.done ? (
+										<>
+											<Check className="size-[19px]" strokeWidth={3} aria-hidden />
+											<span className="sr-only">{t('setupChecklist.done')}</span>
+										</>
+									) : index + 1}
 								</span>
-							) : (
-								<span
-									className={`flex size-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
-										index === nextIndex ? '' : 'border-2 border-border text-muted-foreground'
-									}`}
-									style={index === nextIndex ? { backgroundColor: accent, color: accentInk } : undefined}
-								>
-									{index + 1}
+								<span className="flex min-w-0 flex-1 flex-col">
+									<span className="text-base font-bold leading-snug">{step.title}</span>
+									<span className="text-sm text-subtle-foreground">{step.status}</span>
 								</span>
+							</div>
+							{isNext && (
+								<div className="flex flex-col gap-2.5 pl-[60px] pr-3.5">
+									<p>{step.body}</p>
+									<button type="button" onClick={step.run} className={mainButton}>{step.action}</button>
+									{step.instead && <button type="button" onClick={step.instead.run} className={textButton}>{step.instead.label}</button>}
+									{step.skip && <button type="button" onClick={step.skip.run} className={textButton}>{step.skip.label}</button>}
+								</div>
 							)}
-							<span className="flex min-w-0 flex-1 flex-col gap-px">
-								<span className={`text-sm font-semibold ${step.done ? 'text-muted-foreground' : ''}`}>
-									{step.title}
-									{step.badge && !step.done && <StepBadge label={step.badge} accent={accent} ink={accentInk} />}
-								</span>
-								<span className="text-xs text-muted-foreground">{step.status}</span>
-							</span>
 						</li>
-					))}
-				</ol>
-				<Link
-					to={guide.to}
-					className="border-t border-border-subtle py-3 text-center text-[13px] font-medium text-primary"
-				>
-					{guide.label}
-				</Link>
-			</section>
-		</div>
+					);
+				})}
+			</ol>
+			<Link to={guide.to} className={`${card} flex min-h-12 items-center gap-3 px-3.5 py-2.5 font-semibold`}>
+				<span className="flex-1">{guide.label}</span>
+				<ChevronRight className="size-[18px] shrink-0 text-subtle-foreground" aria-hidden />
+			</Link>
+		</Section>
 	);
 }

@@ -731,62 +731,22 @@
     "newSeason": "Nová sezóna",
     "createError": "Sezónu sa nepodarilo vytvoriť",
     "notFound": "Sezóna sa nenašla",
-    "tabs": {
-      "season": "Sezóna",
-      "games": "Zápasy",
-      "teams": "Tímy",
-      "table": "Tabuľka",
-      "more": "Viac"
-    },
     "status": {
       "DRAFT": "Koncept",
       "ACTIVE": "Aktívna",
       "COMPLETED": "Ukončená"
     },
-    "stats": {
-      "teams": "Tímy",
-      "games": "Zápasy",
-      "played": "Odohraté"
-    },
-    "attention": {
-      "allClear": "Všetko je nastavené",
-      "allClearHint": "Každý zápas má termín. Zapisujte výsledky, ako prichádzajú."
-    },
-    "nextUp": {
-      "label": "Najbližšie zápasy",
-      "all": "Všetkých {{count}}",
-      "empty": "Zatiaľ žiadny zápas s termínom"
-    },
     "publish": {
-      "title": "Sezóna sa pripravuje",
-      "hint": "Aktivujte ju, keď sa začne hrať",
-      "action": "Aktivovať",
-      "liveTitle": "Sezóna beží",
-      "liveHint": "Hrajú sa zápasy",
-      "complete": "Ukončiť",
-      "completedTitle": "Sezóna ukončená",
-      "completedHint": "Výsledky sú konečné",
       "error": "Stav sezóny sa nepodarilo zmeniť"
     },
     "games": {
       "fixtures_one": "{{count}} zápas",
       "fixtures_few": "{{count}} zápasy",
       "fixtures_other": "{{count}} zápasov",
-      "filters": {
-        "noDate": "Bez termínu {{count}}",
-        "dated": "S termínom {{count}}",
-        "played": "Odohraté {{count}}"
-      },
-      "allRounds": "Všetky kolá",
       "roundShort": "K{{n}}",
       "round": "{{n}}. kolo",
       "noRound": "Bez kola",
-      "noDate": "Termín nenastavený",
-      "result": "Výsledok",
-      "setDate": "Nastaviť termín",
-      "changeDate": "Zmeniť termín",
-      "edit": "Upraviť",
-      "empty": "V tomto výbere nie sú žiadne zápasy"
+      "noDate": "Termín nenastavený"
     },
     "dates": {
       "title": "Termíny {{n}}. kola",
@@ -808,30 +768,20 @@
       "saveError": "Termíny sa nepodarilo uložiť"
     },
     "result": {
-      "title": "Zapísať výsledok",
-      "finalScore": "Konečné skóre",
       "home": "Domáci",
       "away": "Hostia",
       "periods": "Tretiny",
       "optional": "nepovinné",
       "period": "T{{n}}",
-      "status": "Stav",
-      "save": "Uložiť výsledok",
       "saveError": "Výsledok sa nepodarilo uložiť",
       "derivedNote": "Toto skóre sa počíta zo zápisu o stretnutí. Zmeníte ho úpravou zápisu.",
-      "openReport": "Zápis o stretnutí",
-      "openPlayerStats": "Štatistiky hráčov",
-      "fromReport": "zo zápisu",
-      "saveStatus": "Uložiť stav",
-      "saveAndConfirm": "Uložiť a potvrdiť",
-      "confirmedNote": "Zápas je potvrdený a nedá sa meniť. Najprv otvorte zápis o stretnutí a odomknite ho."
+      "openPlayerStats": "Štatistiky hráčov"
     },
     "teams": {
       "count_one": "{{count}} v tejto sezóne",
       "count_few": "{{count}} v tejto sezóne",
       "count_other": "{{count}} v tejto sezóne",
       "noManager": "Zatiaľ bez manažéra",
-      "players": "Hráči",
       "add": "Pridať tím",
       "empty": "V tejto sezóne zatiaľ nie sú žiadne tímy",
       "createError": "Tím sa nepodarilo vytvoriť",
@@ -861,27 +811,17 @@
       "wouldDrop": "Klesol by o {{places}} na {{rank}}. miesto",
       "unplaced": "Nezaradené",
       "pendingTag": "Čaká",
-      "awaitingConfirmation": "Odohrané, čaká na potvrdenie",
-      "volleyballRecord": "V3 {{v3}} · V2 {{v2}} · P1 {{p1}} · P0 {{p0}} · sety {{sets}}"
+      "awaitingConfirmation": "Odohrané, čaká na potvrdenie"
     },
     "more": {
-      "seasonInfo": "O sezóne",
-      "league": "Liga",
-      "starts": "Začiatok",
-      "ends": "Koniec",
-      "actions": "Akcie",
       "generateSchedule": "Vygenerovať rozpis",
       "generateHint": "Vytvorí zápasy pre všetky kolá",
       "regenerateHint": "Nahradí existujúce zápasy",
       "generateError": "Rozpis sa nepodarilo vygenerovať",
-      "publicPage": "Zobraziť verejnú stránku",
       "scoring": "Bodovanie",
       "scoringInherited": "Používa predvolené nastavenie pre tento šport",
       "scoringCustom": "{{win}} za výhru, {{draw}} za remízu",
       "resultsEmail": "Rozoslať výsledky",
-      "resultsEmailHint": "Vyberte odohraté zápasy a pošlite výsledky a tabuľku všetkým v sezóne",
-      "divisions": "Skupiny",
-      "divisionsHint": "Rozdelí sezónu do skupín, každú s vlastnou tabuľkou",
       "playoffHint": "Pavúk pre najlepšie tímy tabuľky",
       "importSchedule": "Importovať rozpis",
       "importScheduleHint": "Tímy a zápasy zo súboru XLSX alebo CSV, napríklad z exportu ČVS"
@@ -1056,7 +996,6 @@
       "placeError": "Tím sa nepodarilo zaradiť"
     },
     "visibility": {
-      "label": "Viditeľnosť",
       "PUBLIC": {
         "title": "Zverejnená",
         "hint": "Sezónu nájde ktokoľvek."
@@ -1069,9 +1008,7 @@
         "title": "Skrytá",
         "hint": "Sezónu vidia len tí, ktorí spravujú ligu."
       },
-      "publish": "Zverejniť",
       "change": "Zmeniť",
-      "done": "Hotovo",
       "leagueUNLISTED": "Liga je neverejná, takže ani táto sezóna nie je v zoznamoch, nech je nastavená akokoľvek.",
       "leaguePRIVATE": "Liga je skrytá, takže túto sezónu nikto iný neuvidí, nech je nastavená akokoľvek.",
       "error": "Nepodarilo sa zmeniť, kto sezónu uvidí"
@@ -2397,16 +2334,8 @@
       "inviteManager": "Pozvať manažéra",
       "resend": "Poslať znova",
       "cancel": "Zrušiť pozvánku",
-      "menuLabel": "Pozvánka pre {{team}}",
       "resendError": "Pozvánku sa nepodarilo poslať znova.",
       "cancelError": "Pozvánku sa nepodarilo zrušiť."
-    },
-    "summary": {
-      "title": "Manažéri tímov",
-      "activeOf": "{{active}} z {{total}} aktívnych",
-      "active": "{{count}} aktívni",
-      "invited": "{{count}} pozvaných",
-      "none": "{{count}} bez manažéra"
     },
     "teamCard": {
       "title": "Manažér tímu",
@@ -2484,16 +2413,15 @@
     "submitPlayer": "Prijať a pripojiť sa k tímu"
   },
   "setupChecklist": {
-    "nextLabel": "Ďalší krok · {{current}} z {{total}}",
-    "progress": "{{done}} z {{total}}",
+    "progress": "Hotovo {{done}} z {{total}}",
     "done": "Hotovo"
   },
   "seasonChecklist": {
-    "title": "Spustenie sezóny",
+    "title": "Pripravte sezónu",
     "guide": "Prečítajte si sprievodcu pre manažéra sezóny",
     "steps": {
       "teams": {
-        "title": "Pridajte tímy",
+        "title": "Tímy",
         "status_one": "{{count}} tím",
         "status_few": "{{count}} tímy",
         "status_other": "{{count}} tímov",
@@ -2508,36 +2436,38 @@
         "action_one": "Pozvať zostávajúci tím",
         "action_few": "Pozvať zostávajúce {{count}}",
         "action_other": "Pozvať zostávajúcich {{count}}",
-        "skip": "Tímy budem spravovať sám/sama"
+        "skip": "Tímy budem spravovať sám/sama",
+        "skipped": "Tímy spravujete sami"
       },
       "schedule": {
-        "title": "Vygenerujte rozpis",
+        "title": "Rozpis",
         "status_one": "{{count}} zápas",
         "status_few": "{{count}} zápasy",
         "status_other": "{{count}} zápasov",
-        "none": "Zatiaľ nevygenerovaný",
+        "none": "Vygenerujte ho, alebo importujte",
         "body": "Zvoľte formát a ATM zostaví dvojice. Zápasy môžete aj potom upraviť.",
-        "action": "Vygenerovať rozpis"
+        "action": "Vygenerovať rozpis",
+        "import": "Importovať zo súboru"
       },
       "dates": {
-        "title": "Nastavte termíny",
+        "title": "Termíny",
         "status": "{{undated}} z {{total}} bez termínu",
         "body": "Tímy uvidia zápas vo svojom rozpise, až keď má termín.",
-        "action": "Nastaviť termíny"
-      },
-      "publish": {
-        "title": "Zverejnite sezónu",
-        "draft": "Koncept",
-        "live": "Zverejnená",
-        "body": "Zverejnením sa rozpis a tabuľka objavia vo verejnej časti.",
-        "action": "Zverejniť sezónu"
+        "action": "Nastaviť termíny",
+        "none": "Kedy sa ktoré kolá hrajú"
       },
       "registrations": {
-        "title": "Nechajte tímy, nech sa prihlásia",
+        "title": "Prihlášky",
         "none": "Zatiaľ bez formulára",
         "body": "Otvorte formulár prihlášky a pošlite odkaz: tímy sa prihlásia samy a vy ich len schválite, namiesto toho, aby ste každý tím pridávali sami.",
         "action": "Otvoriť prihlášky",
-        "skip": "Tímy pridám ručne"
+        "skip": "Tímy pridám ručne",
+        "skipped": "Tímy pridáte sami"
+      },
+      "start": {
+        "title": "Začiatok sezóny",
+        "none": "Spustiť a rozhodnúť, kto ju uvidí",
+        "body": "Spustite sezónu a rozhodnite, kto ju uvidí: všetci, len ľudia s odkazom, alebo zatiaľ nikto."
       }
     },
     "new": "Nové"
@@ -2829,8 +2759,6 @@
     "promotedOutOfOrder": "Posunuté mimo poradia, {{name}}, {{date}}",
     "someone": "manažér",
     "waitlistPosition": "Čaká, {{position}}.",
-    "manage": "Spravovať",
-    "overviewHint": "Nové: {{pending}} · na čakacej listine: {{waiting}}",
     "setup": {
       "title": "Nechajte tímy, nech sa prihlásia",
       "body": "Otvorte formulár prihlášky: tímy sa prihlásia samy a vy ich len schválite, namiesto toho, aby ste každý tím zadávali ručne.",
@@ -3732,9 +3660,6 @@
     "theirScore": "{{team}} hlási {{score}}",
     "goalsMismatch": "Góly vašich hráčov dávajú spolu {{sum}}, ale váš výsledok je {{score}}.",
     "awaitingResult": "Čaká na výsledok",
-    "reported": "Nahlásili tímy",
-    "notReported": "Neposlané",
-    "useScore": "Použiť",
     "state": {
       "WAITING": "Výsledok zatiaľ poslal jeden z dvoch tímov.",
       "CONFIRMED": "Oba tímy poslali rovnaký výsledok. Zápas je potvrdený.",
@@ -3749,14 +3674,6 @@
       "ARCHIVED": "Sezóna je archivovaná.",
       "NOT_PLAYED_YET": "Výsledok bude možné poslať, keď zápas začne.",
       "NOT_PLAYED": "Zápas bol odložený alebo zrušený."
-    },
-    "badge": {
-      "WAITING": "Nahlásil 1 z 2 tímov",
-      "CONFIRMED": "Potvrdené tímami",
-      "AGREED": "Tímy sa zhodujú",
-      "DISAGREE": "Tímy sa nezhodujú",
-      "CONFLICTS_WITH_GAME": "Líši sa od výsledku",
-      "NEEDS_WINNER": "Remíza v play-off"
     },
     "setting": {
       "title": "Výsledky od tímov",
@@ -4424,6 +4341,238 @@
       "points_one": "{{count}} bod",
       "points_few": "{{count}} body",
       "points_other": "{{count}} bodov"
+    }
+  },
+  "seasonHub": {
+    "nav": {
+      "label": "Menu sezóny",
+      "home": "Domov",
+      "games": "Zápasy",
+      "teams": "Tímy",
+      "table": "Tabuľka",
+      "settings": "Nastavenia"
+    },
+    "switchSeason": "prepnúť sezónu",
+    "state": {
+      "DRAFT": "v príprave",
+      "COMPLETED": "ukončená",
+      "archived": "archivovaná"
+    },
+    "actions": {
+      "decide": "Rozhodnúť",
+      "confirm": "Potvrdiť",
+      "enter": "Zapísať",
+      "show": "Zobraziť",
+      "settle": "Vybaviť",
+      "import": "Importovať",
+      "set": "Nastaviť",
+      "invite": "Pozvať",
+      "choose": "Zvoliť"
+    },
+    "needs": {
+      "DISAGREE": "Tímy sa nezhodujú",
+      "CONFLICTS_WITH_GAME": "Tímy poslali iný výsledok, než je zapísaný",
+      "NEEDS_WINNER": "Zápas play-off nemá víťaza",
+      "AGREED": "Oba tímy poslali {{score}}",
+      "CONFIRM": "Výsledok {{score}} čaká na potvrdenie",
+      "WAITING": "Výsledok poslal len tím {{team}}",
+      "MISSING": "Chýba výsledok"
+    },
+    "tasks": {
+      "planText": "Dovtedy sa sezóna nezverejní",
+      "moreResults_one": "A ešte {{count}} zápas",
+      "moreResults_few": "A ešte {{count}} zápasy",
+      "moreResults_other": "A ešte {{count}} zápasov",
+      "moreResultsText": "Čakajú na výsledok alebo potvrdenie",
+      "applications_one": "{{count}} nová prihláška",
+      "applications_few": "{{count}} nové prihlášky",
+      "applications_other": "{{count}} nových prihlášok",
+      "applicationsText": "Rozhodnite, kto bude hrať",
+      "noGames": "Zatiaľ tu nie sú zápasy",
+      "noGamesText": "Nahrajte rozpis zo súboru",
+      "undated_one": "{{count}} zápas nemá termín",
+      "undated_few": "{{count}} zápasy nemajú termín",
+      "undated_other": "{{count}} zápasov nemá termín",
+      "unmanaged_one": "{{count}} tím nemá manažéra",
+      "unmanaged_few": "{{count}} tímy nemajú manažéra",
+      "unmanaged_other": "{{count}} tímov nemá manažéra"
+    },
+    "home": {
+      "nextRound": "Najbližšie zápasy, {{round}}",
+      "next": "Najbližšie zápasy",
+      "allGames": "Všetky",
+      "noNext": "Žiadny ďalší zápas nemá termín.",
+      "fullTable": "Celá tabuľka",
+      "archived": "Sezóna je archivovaná. Konečnú tabuľku nájdete na jej verejnej stránke.",
+      "completed": "Sezóna je ukončená a výsledky sú konečné."
+    },
+    "quick": {
+      "result": "Zapísať výsledok",
+      "date": "Zmeniť termín",
+      "publicPage": "Verejná stránka"
+    },
+    "games": {
+      "filter": "Ktoré zápasy zobraziť",
+      "all": "Všetko",
+      "undated": "Bez termínu",
+      "played": "Odohraté",
+      "round": "Kolo",
+      "waiting": "Potrebuje vás",
+      "live": "Práve sa hrá",
+      "changeDates": "Zmeniť termíny",
+      "setDates": "Nastaviť termíny",
+      "allDated": "Všetky zápasy majú termín.",
+      "pastTitle": "Odohraté zápasy",
+      "nonePlayed": "Zatiaľ sa nič neodohralo.",
+      "none": "Zatiaľ tu nie sú žiadne zápasy.",
+      "schedule": "Rozpis",
+      "needsTeams": "Najprv pridajte aspoň dva tímy",
+      "noDate": "Termín nie je nastavený",
+      "postponed": "Odložené, čaká na nový termín",
+      "playoffDates": "Termíny play-off",
+      "otherDates": "Termíny zápasov bez kola"
+    },
+    "match": {
+      "finalScore": "Konečný výsledok",
+      "claims": {
+        "different": "Tímy poslali rôzne výsledky",
+        "same": "Tímy poslali výsledok",
+        "one": "Výsledok poslal jeden tím"
+      },
+      "pickClaim": "Ťuknutím ho prevezmete, alebo skóre nastavte nižšie.",
+      "conflict": "Pri zápase je zapísané iné skóre.",
+      "accordingTo": "Podľa tímu {{team}}",
+      "details": "Podrobnosti",
+      "parts": {
+        "PERIOD": "Skóre po tretinách",
+        "HALF": "Skóre po polčasoch",
+        "QUARTER": "Skóre po štvrtinách",
+        "SET": "Sety"
+      },
+      "partsEmpty": "Zatiaľ nevyplnené",
+      "report": {
+        "penalties": "Góly, asistencie a tresty",
+        "cards": "Góly, asistencie a karty",
+        "goals": "Góly a asistencie"
+      },
+      "players": "Hráči oboch tímov",
+      "playersHint": "Kto hral a jeho štatistiky",
+      "whenWhere": "Kedy a kde",
+      "noPlace": "Miesto nie je zadané",
+      "dateField": "Dátum a čas",
+      "placeField": "Miesto",
+      "dateSaved": "Zápas je uložený.",
+      "after": {
+        "title": "Čo sa stane po zápase",
+        "send": "Oba tímy pošlú výsledok.",
+        "agree": "Keď sa zhodnú, zápas sa potvrdí sám a tabuľka sa prepočíta.",
+        "agreeManual": "Keď sa zhodnú, stačí výsledok potvrdiť.",
+        "disagree": "Keď sa nezhodnú, nájdete zápas na obrazovke Domov v časti Čaká na vás.",
+        "enter": "Výsledok zapíšete na tejto stránke.",
+        "table": "Zápas sa uzavrie a tabuľka sa hneď prepočíta."
+      },
+      "willNotPlay": "Zápas sa nebude hrať",
+      "notPlayed": "Zápas sa nehral",
+      "callOffHint": "Odložiť alebo zrušiť",
+      "postpone": "Odložiť",
+      "postponeHint": "Odložený zápas počká medzi zápasmi bez termínu, kým mu nedáte nový deň.",
+      "postponedToast": "Zápas je odložený.",
+      "cancel": "Zrušiť zápas",
+      "cancelTitle": "Zrušiť tento zápas?",
+      "cancelText": "Zmizne z programu oboch tímov aj s odpoveďami hráčov, kto príde. Zápas potom môžete obnoviť, odpovede nie.",
+      "isPostponed": "Zápas je odložený a čaká na nový termín.",
+      "isCancelled": "Zápas je zrušený.",
+      "restore": "Obnoviť zápas",
+      "restored": "Zápas je späť v rozpise.",
+      "confirmed": "Výsledok je potvrdený a počíta sa do tabuľky.",
+      "confirmedPlayoff": "Výsledok je potvrdený.",
+      "correct": "Opraviť výsledok",
+      "correctText": "Zápas sa znovu otvorí a do nového potvrdenia sa nepočíta. Napíšte, prečo výsledok meníte.",
+      "pickScore": "Najprv vyberte výsledok",
+      "enterScore": "Najprv nastavte výsledok",
+      "enterSets": "Najprv vyplňte sety",
+      "needsWinner": "Play-off potrebuje víťaza",
+      "confirmScore": "Potvrdiť výsledok {{score}}",
+      "saveScore": "Uložiť výsledok {{score}}",
+      "confirmNote": "Zápas sa uzavrie a tabuľka sa hneď prepočíta.",
+      "confirmNotePlayoff": "Zápas sa uzavrie a pavúk sa hneď doplní.",
+      "unpaidNote": "Potvrdiť ho pôjde, keď bude plán Liga zaplatený.",
+      "stillPlaying": "Ešte sa hrá, len uložiť skóre",
+      "confirmedToast": "Výsledok {{score}} je potvrdený.",
+      "savedToast": "Výsledok {{score}} je uložený."
+    },
+    "teams": {
+      "managed_one": "{{managed}} z {{count}} tímu má manažéra",
+      "managed_few": "{{managed}} z {{count}} tímov má manažéra",
+      "managed_other": "{{managed}} z {{count}} tímov má manažéra",
+      "whoPlays": "Kto hrá a s kým",
+      "formDraft": "Formulár zatiaľ nie je zverejnený",
+      "waitlisted_one": "{{count}} čaká na miesto",
+      "waitlisted_few": "{{count}} čakajú na miesto",
+      "waitlisted_other": "{{count}} čaká na miesto",
+      "groups_one": "{{count}} skupina s vlastnou tabuľkou",
+      "groups_few": "{{count}} skupiny, každá s vlastnou tabuľkou",
+      "groups_other": "{{count}} skupín, každá s vlastnou tabuľkou",
+      "noGroups": "Celá sezóna má jednu tabuľku"
+    },
+    "table": {
+      "after_one": "Po {{settled}} z {{count}} zápasu",
+      "after_few": "Po {{settled}} z {{count}} zápasov",
+      "after_other": "Po {{settled}} z {{count}} zápasov",
+      "beforeStart": "Poradie tímov",
+      "noTeams": "Tabuľka vznikne, keď pridáte tímy.",
+      "missing_one": "{{count}} zápas čaká na výsledok alebo potvrdenie",
+      "missing_few": "{{count}} zápasy čakajú na výsledok alebo potvrdenie",
+      "missing_other": "{{count}} zápasov čaká na výsledok alebo potvrdenie",
+      "fill": "Doplniť",
+      "tellOthers": "Dajte vedieť ostatným",
+      "unsent_one": "{{count}} výsledok ešte neodišiel",
+      "unsent_few": "{{count}} výsledky ešte neodišli",
+      "unsent_other": "{{count}} výsledkov ešte neodišlo",
+      "allSent": "Všetky výsledky už odišli",
+      "emailHint": "Všetkým v sezóne príde e-mail s výsledkami, tabuľkou a najlepšími strelcami. To isté môžete zdieľať ako obrázok.",
+      "pickAndSend": "Vybrať a rozoslať",
+      "openEmail": "Odoslané e-maily",
+      "rules": "Pravidlá a čísla",
+      "playersHint": "Na verejnej stránke sezóny",
+      "rank": "Poradie",
+      "played": "Odohraté zápasy",
+      "recordShort": "V-R-P",
+      "record": "Výhry, remízy, prehry",
+      "score": "Skóre",
+      "sets": "Sety",
+      "points": "Body",
+      "volleyballRecord": "V3 {{v3}} · V2 {{v2}} · P1 {{p1}} · P0 {{p0}}"
+    },
+    "settings": {
+      "whoSees": "Kto sezónu vidí",
+      "autoConfirm": "Potvrdzovať zhodné výsledky",
+      "web": "Na webe",
+      "publicPageHint": "Ako sezónu vidia ostatní",
+      "guideHint": "Sprievodca pre manažéra sezóny",
+      "end": "Koniec sezóny",
+      "lifecycle": {
+        "DRAFT": "Sezóna sa pripravuje",
+        "DRAFTHint": "Spustite ju, keď sa začne hrať.",
+        "ACTIVE": "Sezóna beží",
+        "ACTIVEHint": "Po ukončení sú výsledky konečné.",
+        "COMPLETED": "Sezóna je ukončená",
+        "COMPLETEDHint": "Výsledky sú konečné."
+      },
+      "gamesLeft_one": "Zostáva {{count}} zápas.",
+      "gamesLeft_few": "Zostávajú {{count}} zápasy.",
+      "gamesLeft_other": "Zostáva {{count}} zápasov.",
+      "start": "Spustiť",
+      "finish": "Ukončiť",
+      "finishTitle": "Ukončiť sezónu?",
+      "finishText": "Výsledky budú konečné a sezónu už nejde znovu spustiť."
+    },
+    "start": {
+      "intro": "Sezóna sa spustí a na obrazovke Domov uvidíte, čo jej zápasy potrebujú. Ešte rozhodnite, kto ju uvidí.",
+      "pickFirst": "Najprv vyberte, kto ju uvidí",
+      "action": "Spustiť sezónu",
+      "note": "Nový rozpis potom už nejde vygenerovať. Termíny a zápasy meniť môžete.",
+      "done": "Sezóna beží."
     }
   }
 }

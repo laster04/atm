@@ -722,61 +722,21 @@
     "newSeason": "New season",
     "createError": "Failed to create the season",
     "notFound": "Season not found",
-    "tabs": {
-      "season": "Season",
-      "games": "Games",
-      "teams": "Teams",
-      "table": "Table",
-      "more": "More"
-    },
     "status": {
       "DRAFT": "Draft",
       "ACTIVE": "Active",
       "COMPLETED": "Completed"
     },
-    "stats": {
-      "teams": "Teams",
-      "games": "Games",
-      "played": "Played"
-    },
-    "attention": {
-      "allClear": "Everything is set",
-      "allClearHint": "Every fixture has a date. Record results as they come in."
-    },
-    "nextUp": {
-      "label": "Next up",
-      "all": "All {{count}}",
-      "empty": "No dated fixture yet"
-    },
     "publish": {
-      "title": "Season in preparation",
-      "hint": "Activate it once play begins",
-      "action": "Activate",
-      "liveTitle": "Season is live",
-      "liveHint": "Games are being played",
-      "complete": "Complete",
-      "completedTitle": "Season completed",
-      "completedHint": "Results are final",
       "error": "Failed to change the season status"
     },
     "games": {
       "fixtures_one": "{{count}} fixture",
       "fixtures_other": "{{count}} fixtures",
-      "filters": {
-        "noDate": "No date {{count}}",
-        "dated": "Dated {{count}}",
-        "played": "Played {{count}}"
-      },
-      "allRounds": "All rounds",
       "roundShort": "R{{n}}",
       "round": "Round {{n}}",
       "noRound": "No round",
-      "noDate": "No date set",
-      "result": "Result",
-      "setDate": "Set date",
-      "changeDate": "Change date",
-      "edit": "Edit",
-      "empty": "No fixtures in this view"
+      "noDate": "No date set"
     },
     "dates": {
       "title": "Round {{n}} dates",
@@ -797,29 +757,19 @@
       "saveError": "Failed to save the dates"
     },
     "result": {
-      "title": "Record result",
-      "finalScore": "Final score",
       "home": "Home",
       "away": "Away",
       "periods": "Periods",
       "optional": "optional",
       "period": "P{{n}}",
-      "status": "Status",
-      "save": "Save result",
       "saveError": "Failed to save the result",
       "derivedNote": "This score is calculated from the match report. Edit the report to change it.",
-      "openReport": "Match report",
-      "openPlayerStats": "Player statistics",
-      "fromReport": "from report",
-      "saveStatus": "Save status",
-      "saveAndConfirm": "Save and confirm",
-      "confirmedNote": "This game is confirmed and cannot be changed. Reopen it from the match report first."
+      "openPlayerStats": "Player statistics"
     },
     "teams": {
       "count_one": "{{count}} in this season",
       "count_other": "{{count}} in this season",
       "noManager": "No manager yet",
-      "players": "Players",
       "add": "Add team",
       "empty": "No teams in this season yet",
       "createError": "Failed to create the team",
@@ -846,27 +796,17 @@
       "wouldDrop": "Would drop {{places}} to {{rank}}",
       "unplaced": "Not placed",
       "pendingTag": "Pending",
-      "awaitingConfirmation": "Played, waiting to be confirmed",
-      "volleyballRecord": "W3 {{v3}} · W2 {{v2}} · L1 {{p1}} · L0 {{p0}} · sets {{sets}}"
+      "awaitingConfirmation": "Played, waiting to be confirmed"
     },
     "more": {
-      "seasonInfo": "Season info",
-      "league": "League",
-      "starts": "Starts",
-      "ends": "Ends",
-      "actions": "Actions",
       "generateSchedule": "Generate schedule",
       "generateHint": "Creates the fixtures for every round",
       "regenerateHint": "Replaces the existing fixtures",
       "generateError": "Failed to generate the schedule",
-      "publicPage": "View public page",
       "scoring": "Scoring rules",
       "scoringInherited": "Using the default for this sport",
       "scoringCustom": "{{win}} for a win, {{draw}} for a draw",
       "resultsEmail": "Email results",
-      "resultsEmailHint": "Pick finished games and email results and the table to everyone in the season",
-      "divisions": "Divisions",
-      "divisionsHint": "Split the season into groups with a table each",
       "playoffHint": "A bracket for the top teams of the table",
       "importSchedule": "Import fixture list",
       "importScheduleHint": "Teams and games from an XLSX or CSV file, such as the ČVS export"
@@ -1038,7 +978,6 @@
       "placeError": "Failed to place the team"
     },
     "visibility": {
-      "label": "Visibility",
       "PUBLIC": {
         "title": "Published",
         "hint": "Anyone can find this season."
@@ -1051,9 +990,7 @@
         "title": "Hidden",
         "hint": "Only people who manage the league can see this season."
       },
-      "publish": "Publish",
       "change": "Change",
-      "done": "Done",
       "leagueUNLISTED": "The league is unlisted, so this season is not listed either, whatever it is set to.",
       "leaguePRIVATE": "The league is private, so nobody else can see this season, whatever it is set to.",
       "error": "Failed to change who can see the season"
@@ -2358,16 +2295,8 @@
       "inviteManager": "Invite a manager",
       "resend": "Resend",
       "cancel": "Cancel invitation",
-      "menuLabel": "Invitation for {{team}}",
       "resendError": "The invitation could not be resent.",
       "cancelError": "The invitation could not be cancelled."
-    },
-    "summary": {
-      "title": "Team managers",
-      "activeOf": "{{active}} of {{total}} active",
-      "active": "{{count}} active",
-      "invited": "{{count}} invited",
-      "none": "{{count}} without a manager"
     },
     "teamCard": {
       "title": "Team manager",
@@ -2445,16 +2374,15 @@
     "submitPlayer": "Accept and join the team"
   },
   "setupChecklist": {
-    "nextLabel": "Next step · {{current}} of {{total}}",
-    "progress": "{{done}} of {{total}}",
+    "progress": "{{done}} of {{total}} done",
     "done": "Done"
   },
   "seasonChecklist": {
-    "title": "Get the season live",
+    "title": "Set up the season",
     "guide": "Read the season manager guide",
     "steps": {
       "teams": {
-        "title": "Add teams",
+        "title": "Teams",
         "status_one": "{{count}} team",
         "status_other": "{{count}} teams",
         "none": "No teams yet",
@@ -2467,35 +2395,37 @@
         "body": "Give each team someone who keeps its roster up to date. They get an email, and a link you can also send in WhatsApp.",
         "action_one": "Invite the remaining team",
         "action_other": "Invite the remaining {{count}}",
-        "skip": "I'll manage the teams myself"
+        "skip": "I'll manage the teams myself",
+        "skipped": "You run the teams yourself"
       },
       "schedule": {
-        "title": "Generate the schedule",
+        "title": "Schedule",
         "status_one": "{{count}} game",
         "status_other": "{{count}} games",
-        "none": "Not generated yet",
+        "none": "Generate or import it",
         "body": "Pick the format and ATM pairs every team. You can still change games afterwards.",
-        "action": "Generate schedule"
+        "action": "Generate schedule",
+        "import": "Import from a file"
       },
       "dates": {
-        "title": "Set game dates",
+        "title": "Dates",
         "status": "{{undated}} of {{total}} without a date",
         "body": "Teams only see a game in their schedule once it has a date.",
-        "action": "Set dates"
-      },
-      "publish": {
-        "title": "Publish the season",
-        "draft": "Draft",
-        "live": "Published",
-        "body": "Publishing shows the schedule and table on the public site.",
-        "action": "Publish season"
+        "action": "Set dates",
+        "none": "When each round is played"
       },
       "registrations": {
-        "title": "Let teams apply",
+        "title": "Applications",
         "none": "No application form yet",
         "body": "Open an application form and share its link: teams sign themselves up and you approve them, instead of adding every team yourself.",
         "action": "Open applications",
-        "skip": "I'll add the teams myself"
+        "skip": "I'll add the teams myself",
+        "skipped": "You add the teams yourself"
+      },
+      "start": {
+        "title": "Start of the season",
+        "none": "Start it and decide who sees it",
+        "body": "Start the season and decide who sees it: everyone, only people with the link, or nobody yet."
       }
     },
     "new": "New"
@@ -2777,8 +2707,6 @@
     "promotedOutOfOrder": "Moved up out of turn by {{name}} on {{date}}",
     "someone": "a manager",
     "waitlistPosition": "Waiting #{{position}}",
-    "manage": "Manage",
-    "overviewHint": "{{pending}} new · {{waiting}} on the waiting list",
     "setup": {
       "title": "Let teams apply",
       "body": "Open an application form: teams sign themselves up and you approve them, instead of typing every team in.",
@@ -3648,9 +3576,6 @@
     "theirScore": "{{team}} reports {{score}}",
     "goalsMismatch": "Your players' goals add up to {{sum}}, but your score is {{score}}.",
     "awaitingResult": "Awaiting result",
-    "reported": "Reported by the teams",
-    "notReported": "Not sent",
-    "useScore": "Use",
     "state": {
       "WAITING": "One of the two teams has sent its score.",
       "CONFIRMED": "Both teams sent the same score. The game is confirmed.",
@@ -3665,14 +3590,6 @@
       "ARCHIVED": "The season is archived.",
       "NOT_PLAYED_YET": "You can send the score once the game has started.",
       "NOT_PLAYED": "The game was postponed or cancelled."
-    },
-    "badge": {
-      "WAITING": "1 of 2 teams reported",
-      "CONFIRMED": "Confirmed by teams",
-      "AGREED": "Teams agree",
-      "DISAGREE": "Teams disagree",
-      "CONFLICTS_WITH_GAME": "Differs from the score",
-      "NEEDS_WINNER": "Draw in a play-off"
     },
     "setting": {
       "title": "Results from teams",
@@ -4302,6 +4219,227 @@
       "losses_other": "{{count}} losses",
       "points_one": "{{count}} point",
       "points_other": "{{count}} points"
+    }
+  },
+  "seasonHub": {
+    "nav": {
+      "label": "Season menu",
+      "home": "Home",
+      "games": "Games",
+      "teams": "Teams",
+      "table": "Table",
+      "settings": "Settings"
+    },
+    "switchSeason": "switch season",
+    "state": {
+      "DRAFT": "being set up",
+      "COMPLETED": "finished",
+      "archived": "archived"
+    },
+    "actions": {
+      "decide": "Decide",
+      "confirm": "Confirm",
+      "enter": "Enter",
+      "show": "Show",
+      "settle": "Review",
+      "import": "Import",
+      "set": "Set",
+      "invite": "Invite",
+      "choose": "Choose"
+    },
+    "needs": {
+      "DISAGREE": "The teams disagree",
+      "CONFLICTS_WITH_GAME": "The teams sent a different score than the one recorded",
+      "NEEDS_WINNER": "The play-off game has no winner",
+      "AGREED": "Both teams sent {{score}}",
+      "CONFIRM": "The score {{score}} waits for confirmation",
+      "WAITING": "Only {{team}} sent the score",
+      "MISSING": "The score is missing"
+    },
+    "tasks": {
+      "planText": "Until then the season stays unpublished",
+      "moreResults_one": "And {{count}} more game",
+      "moreResults_other": "And {{count}} more games",
+      "moreResultsText": "Waiting for a score or a confirmation",
+      "applications_one": "{{count}} new application",
+      "applications_other": "{{count}} new applications",
+      "applicationsText": "Decide who gets to play",
+      "noGames": "There are no games yet",
+      "noGamesText": "Bring in the schedule from a file",
+      "undated_one": "{{count}} game has no date",
+      "undated_other": "{{count}} games have no date",
+      "unmanaged_one": "{{count}} team has no manager",
+      "unmanaged_other": "{{count}} teams have no manager"
+    },
+    "home": {
+      "nextRound": "Next games, {{round}}",
+      "next": "Next games",
+      "allGames": "All",
+      "noNext": "No upcoming game has a date.",
+      "fullTable": "Full table",
+      "archived": "The season is archived. Its final table is on the public page.",
+      "completed": "The season is finished and its results are final."
+    },
+    "quick": {
+      "result": "Enter a score",
+      "date": "Change a date",
+      "publicPage": "Public page"
+    },
+    "games": {
+      "filter": "Which games to show",
+      "all": "All",
+      "undated": "No date",
+      "played": "Played",
+      "round": "Round",
+      "waiting": "Needs you",
+      "live": "Being played now",
+      "changeDates": "Change dates",
+      "setDates": "Set dates",
+      "allDated": "Every game has a date.",
+      "pastTitle": "Played games",
+      "nonePlayed": "Nothing has been played yet.",
+      "none": "There are no games yet.",
+      "schedule": "Schedule",
+      "needsTeams": "Add at least two teams first",
+      "noDate": "No date set",
+      "postponed": "Postponed, waiting for a new date",
+      "playoffDates": "Play-off dates",
+      "otherDates": "Dates of games without a round"
+    },
+    "match": {
+      "finalScore": "Final score",
+      "claims": {
+        "different": "The teams sent different scores",
+        "same": "The teams sent the score",
+        "one": "One team sent the score"
+      },
+      "pickClaim": "Tap to use it, or set the score below.",
+      "conflict": "The game has a different score recorded.",
+      "accordingTo": "According to {{team}}",
+      "details": "Details",
+      "parts": {
+        "PERIOD": "Score by period",
+        "HALF": "Score by half",
+        "QUARTER": "Score by quarter",
+        "SET": "Sets"
+      },
+      "partsEmpty": "Not filled in yet",
+      "report": {
+        "penalties": "Goals, assists and penalties",
+        "cards": "Goals, assists and cards",
+        "goals": "Goals and assists"
+      },
+      "players": "Players of both teams",
+      "playersHint": "Who played and their statistics",
+      "whenWhere": "When and where",
+      "noPlace": "No place set",
+      "dateField": "Date and time",
+      "placeField": "Place",
+      "dateSaved": "The game is saved.",
+      "after": {
+        "title": "What happens after the game",
+        "send": "Both teams send the score.",
+        "agree": "If they agree, the game confirms itself and the table updates.",
+        "agreeManual": "If they agree, you only confirm the score.",
+        "disagree": "If they disagree, you find the game on Home under Waiting for you.",
+        "enter": "You enter the score on this page.",
+        "table": "The game closes and the table updates straight away."
+      },
+      "willNotPlay": "The game will not be played",
+      "notPlayed": "The game was not played",
+      "callOffHint": "Postpone or cancel",
+      "postpone": "Postpone",
+      "postponeHint": "A postponed game waits among the games with no date until you give it a new day.",
+      "postponedToast": "The game is postponed.",
+      "cancel": "Cancel the game",
+      "cancelTitle": "Cancel this game?",
+      "cancelText": "It disappears from both teams’ schedules together with the players’ answers. You can bring the game back later, but not the answers.",
+      "isPostponed": "The game is postponed and waits for a new date.",
+      "isCancelled": "The game is cancelled.",
+      "restore": "Bring the game back",
+      "restored": "The game is back in the schedule.",
+      "confirmed": "The score is confirmed and counts in the table.",
+      "confirmedPlayoff": "The score is confirmed.",
+      "correct": "Correct the score",
+      "correctText": "The game opens again and does not count until you confirm it anew. Write why the score changes.",
+      "pickScore": "Pick the score first",
+      "enterScore": "Set the score first",
+      "enterSets": "Fill in the sets first",
+      "needsWinner": "A play-off game needs a winner",
+      "confirmScore": "Confirm the score {{score}}",
+      "saveScore": "Save the score {{score}}",
+      "confirmNote": "The game closes and the table updates straight away.",
+      "confirmNotePlayoff": "The game closes and the bracket updates straight away.",
+      "unpaidNote": "You can confirm it once the League plan is paid.",
+      "stillPlaying": "Still being played, only save the score",
+      "confirmedToast": "The score {{score}} is confirmed.",
+      "savedToast": "The score {{score}} is saved."
+    },
+    "teams": {
+      "managed_one": "{{managed}} of {{count}} team has a manager",
+      "managed_other": "{{managed}} of {{count}} teams have a manager",
+      "whoPlays": "Who plays and with whom",
+      "formDraft": "The form is not published yet",
+      "waitlisted_one": "{{count}} on the waiting list",
+      "waitlisted_other": "{{count}} on the waiting list",
+      "groups_one": "{{count}} division with its own table",
+      "groups_other": "{{count}} divisions, each with its own table",
+      "noGroups": "The whole season has one table"
+    },
+    "table": {
+      "after_one": "After {{settled}} of {{count}} game",
+      "after_other": "After {{settled}} of {{count}} games",
+      "beforeStart": "Standings",
+      "noTeams": "The table appears once you add teams.",
+      "missing_one": "{{count}} game waits for a score or a confirmation",
+      "missing_other": "{{count}} games wait for a score or a confirmation",
+      "fill": "Fill in",
+      "tellOthers": "Let the others know",
+      "unsent_one": "{{count}} result has not been sent yet",
+      "unsent_other": "{{count}} results have not been sent yet",
+      "allSent": "All results have been sent",
+      "emailHint": "Everyone in the season gets an email with the results, the table and the top scorers. You can share the same as a picture.",
+      "pickAndSend": "Pick and send",
+      "openEmail": "Sent emails",
+      "rules": "Rules and numbers",
+      "playersHint": "On the public season page",
+      "rank": "Rank",
+      "played": "Games played",
+      "recordShort": "W-D-L",
+      "record": "Wins, draws, losses",
+      "score": "Score",
+      "sets": "Sets",
+      "points": "Points",
+      "volleyballRecord": "W3 {{v3}} · W2 {{v2}} · L1 {{p1}} · L0 {{p0}}"
+    },
+    "settings": {
+      "whoSees": "Who can see the season",
+      "autoConfirm": "Confirm matching scores",
+      "web": "On the web",
+      "publicPageHint": "How others see the season",
+      "guideHint": "A guide for the season manager",
+      "end": "End of the season",
+      "lifecycle": {
+        "DRAFT": "The season is being set up",
+        "DRAFTHint": "Start it once play begins.",
+        "ACTIVE": "The season is running",
+        "ACTIVEHint": "Once finished, the results are final.",
+        "COMPLETED": "The season is finished",
+        "COMPLETEDHint": "The results are final."
+      },
+      "gamesLeft_one": "{{count}} game is left.",
+      "gamesLeft_other": "{{count}} games are left.",
+      "start": "Start",
+      "finish": "Finish",
+      "finishTitle": "Finish the season?",
+      "finishText": "The results become final and the season cannot be started again."
+    },
+    "start": {
+      "intro": "The season starts and Home begins to show what its games need. Decide now who can see it.",
+      "pickFirst": "First pick who can see it",
+      "action": "Start the season",
+      "note": "You can no longer generate a new schedule after that. Dates and games can still change.",
+      "done": "The season is running."
     }
   }
 }

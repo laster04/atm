@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { Banknote, ClipboardList, MessageCircle, Plus, Send, UserPlus, Users, type LucideIcon } from 'lucide-react';
+import { Banknote, ClipboardList, MessageCircle, Plus, Send, UserPlus, Users } from 'lucide-react';
 import TeamCrest from '@components/public/TeamCrest';
 import { AttendanceStatus } from '@types';
 import { APP_TIME_ZONE, formatDateShort, formatGameDateTime, formatGameTime, getLocale, zonedDaysUntil } from '@/utils/date';
@@ -11,12 +11,10 @@ import PlayerLinksSheet from './PlayerLinksSheet';
 import ProgramRow from './ProgramRow';
 import Shell, { HomeHeader, tabPath } from './Shell';
 import TeamChecklist from './TeamChecklist';
-import { AnswerBar, AnswerCounts, card, Empty, mainButton, rows, Section } from './ui';
+import { AnswerBar, AnswerCounts, card, Empty, mainButton, quickIcon, quickLink, rows, Section, TaskList, type Task } from './ui';
 
 /** Whether the silent players of a match are worth chasing yet. */
 const REMIND_DAYS = 14;
-
-type Tone = 'urgent' | 'normal';
 
 /** What to do now, the next match and the things done most often. */
 export default function HomeTab() {
@@ -60,7 +58,7 @@ export default function HomeTab() {
 		].filter(Boolean).join(' · ');
 	};
 
-	const tasks: { id: string; icon: LucideIcon; tone: Tone; title: string; text: string; action: string; to?: string; run?: () => void }[] = [
+	const tasks: Task[] = [
 		...missing.map((item) => ({
 			id: item.key,
 			icon: ClipboardList,
@@ -91,8 +89,6 @@ export default function HomeTab() {
 	];
 
 	const checklist = isOwn && <TeamChecklist onSendLinks={() => setSheet('links')} />;
-	const quick = `${card} flex min-h-[60px] items-center gap-2.5 px-3 py-2.5 text-left text-[14.5px] font-semibold leading-tight`;
-	const quickIcon = 'size-[22px] shrink-0 text-[color:var(--team-text)]';
 
 	return (
 		<Shell tab="home" replace wide header={<HomeHeader />}>
@@ -106,28 +102,7 @@ export default function HomeTab() {
 							{tasks.length === 0 ? (
 								<p className={`${card} px-3.5 py-4 text-subtle-foreground`}>{t('teamHub.home.allDone')}</p>
 							) : (
-								<div className={rows}>
-									{tasks.map((task) => {
-										const content = (
-											<>
-												<span className={`flex size-11 shrink-0 items-center justify-center rounded-lg ${
-													task.tone === 'urgent' ? 'bg-destructive-soft text-destructive-strong' : 'bg-warning-soft text-warning-strong'
-												}`}>
-													<task.icon className="size-[22px]" aria-hidden />
-												</span>
-												<span className="flex min-w-0 flex-1 flex-col">
-													<span className="font-bold leading-snug">{task.title}</span>
-													<span className="text-sm text-subtle-foreground">{task.text}</span>
-												</span>
-												<span className="shrink-0 text-sm font-bold text-[color:var(--team-text)]">{task.action}</span>
-											</>
-										);
-										const row = 'flex min-h-[72px] w-full items-center gap-3 px-3.5 py-3 text-left';
-										return task.to
-											? <Link key={task.id} to={task.to} className={row}>{content}</Link>
-											: <button key={task.id} type="button" onClick={task.run} className={row}>{content}</button>;
-									})}
-								</div>
+								<TaskList tasks={tasks} />
 							)}
 						</Section>
 					)}
@@ -163,25 +138,25 @@ export default function HomeTab() {
 				<div className="flex flex-col gap-[22px] lg:gap-7">
 					<Section title={t('teamHub.home.quick')}>
 						<div className="grid grid-cols-2 gap-2.5">
-							<Link to={tabPath(team.id, 'program', 'add=1')} className={quick}>
+							<Link to={tabPath(team.id, 'program', 'add=1')} className={quickLink}>
 								<Plus className={quickIcon} aria-hidden />
 								{t('teamHub.home.addTraining')}
 							</Link>
-							<Link to={`/team-management/${team.id}/player/new`} className={quick}>
+							<Link to={`/team-management/${team.id}/player/new`} className={quickLink}>
 								<UserPlus className={quickIcon} aria-hidden />
 								{t('teamManagement.pwa.addPlayer')}
 							</Link>
-							<button type="button" onClick={() => setSheet('links')} className={quick}>
+							<button type="button" onClick={() => setSheet('links')} className={quickLink}>
 								<Send className={quickIcon} aria-hidden />
 								{t('teamHub.home.sendLinks')}
 							</button>
 							{team.chatUrl ? (
-								<a href={team.chatUrl} target="_blank" rel="noreferrer" className={quick}>
+								<a href={team.chatUrl} target="_blank" rel="noreferrer" className={quickLink}>
 									<MessageCircle className={quickIcon} aria-hidden />
 									{t('teamHub.home.openChat')}
 								</a>
 							) : (
-								<Link to={tabPath(team.id, 'team', 'view=chat')} className={quick}>
+								<Link to={tabPath(team.id, 'team', 'view=chat')} className={quickLink}>
 									<MessageCircle className={quickIcon} aria-hidden />
 									{t('teamHub.home.connectChat')}
 								</Link>

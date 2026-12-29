@@ -279,6 +279,13 @@ export const updateGame = async (req: AuthRequest, res: Response): Promise<void>
       });
     }
 
+    // The calendars follow a new place too, except where a team corrected its own copy.
+    if (game.location !== existingGame.location) {
+      await prisma.teamEvent.updateMany({
+        where: { gameId: id, location: existingGame.location },
+        data: { location: game.location },
+      });
+    }
     // Rescheduling, postponing or calling a game off all change whether - and
     // when - the two teams are expected somewhere.
     await syncFixtureEvents(game.id);
