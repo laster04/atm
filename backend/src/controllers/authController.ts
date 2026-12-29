@@ -162,6 +162,9 @@ export const login = async (req: AuthRequest, res: Response): Promise<void> => {
   }
 };
 
+/** The hash of a password nobody has been told; "forgot password" replaces it. */
+const unknownPassword = (): Promise<string> => bcrypt.hash(crypto.randomBytes(32).toString('hex'), 10);
+
 /** Tells the app whether to offer "Continue with Google", and for which client id. */
 export const getGoogleConfig = (_req: AuthRequest, res: Response): void => {
   res.json({ clientId: googleClientId() });
@@ -171,6 +174,10 @@ export const getGoogleConfig = (_req: AuthRequest, res: Response): void => {
  * Signs in, or signs up, with a Google ID token. Google has verified the
  * address, so a new account needs no activation mail, and an existing one with
  * the same address is linked to the Google account (and counts as activated).
+ *
+ * An account nobody activated may have been registered by someone else with
+ * this person's address. Its password goes, or whoever chose it could sign in
+ * next to the owner.
  */
 export const googleSignIn = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
@@ -208,6 +215,7 @@ export const googleSignIn = async (req: AuthRequest, res: Response): Promise<voi
             ...(!existing.emailVerified && {
               emailVerified: true,
               emailVerifiedAt: new Date(),
+              password: await unknownPassword(),
               activationToken: null,
               activationTokenExpiresAt: null,
             }),
@@ -224,7 +232,7 @@ export const googleSignIn = async (req: AuthRequest, res: Response): Promise<voi
         email,
         // Never told to anyone: the account signs in through Google until the
         // user sets a password of their own through "forgot password".
-        password: await bcrypt.hash(crypto.randomBytes(32).toString('hex'), 10),
+        password: await unknownPassword(),
         name: identity.name,
         role: 'USER',
         locale,

@@ -225,6 +225,21 @@ export const updateGame = async (req: AuthRequest, res: Response): Promise<void>
     // A confirmed result that is no longer a played game has nothing left to confirm.
     const unconfirms = correctsConfirmed && (status ?? existingGame.status) !== 'COMPLETED';
 
+    // As on a new game: a changed team has to play in this season. Any other
+    // would get a fixture on its page and in its calendar.
+    const newTeamIds = [homeTeamId, awayTeamId].filter(
+      (teamId): teamId is string => !!teamId && teamId !== existingGame.homeTeamId && teamId !== existingGame.awayTeamId
+    );
+    if (newTeamIds.length > 0) {
+      const inSeason = await prisma.seasonTeam.count({
+        where: { seasonId: existingGame.seasonId, teamId: { in: newTeamIds } }
+      });
+      if (inSeason !== new Set(newTeamIds).size) {
+        res.status(400).json({ error: 'Both teams must be part of this season' });
+        return;
+      }
+    }
+
     if (existingGame.playoffSeriesId) {
       // The bracket decides who plays a play-off game.
       if ((homeTeamId && homeTeamId !== existingGame.homeTeamId) || (awayTeamId && awayTeamId !== existingGame.awayTeamId)) {

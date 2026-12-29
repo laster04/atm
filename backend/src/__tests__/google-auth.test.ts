@@ -96,7 +96,17 @@ describe('sign-in with Google', () => {
     expect(res.body).toMatchObject({ created: false, user: { id: existing.id, name: 'Jana' } });
     expect(await prisma.user.findUniqueOrThrow({ where: { id: existing.id } }))
       .toMatchObject({ googleId, emailVerified: true, activationToken: null });
-    // The password still works alongside Google.
+    // Nobody had proved the address before, so the password may be a stranger's.
+    expect((await request(app).post('/api/auth/login').send({ email, password: 'password123' })).status).toBe(401);
+  });
+
+  it('keeps the password of an account that was already activated', async () => {
+    const { credential, email, googleId } = googleUser('activated');
+    await prisma.user.create({
+      data: { email, password: await bcrypt.hash('password123', 10), name: 'Eva', emailVerified: true },
+    });
+    expect((await request(app).post('/api/auth/google').send({ credential })).status).toBe(200);
+    expect(await prisma.user.findUniqueOrThrow({ where: { email } })).toMatchObject({ googleId });
     expect((await request(app).post('/api/auth/login').send({ email, password: 'password123' })).status).toBe(200);
   });
 

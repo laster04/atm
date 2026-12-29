@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import prisma from '../config/database.js';
-import { canAdministerTeam } from '../services/access.js';
-import { canSeeFullRoster, toPublicManager, toPublicPlayer } from '../services/publicView.js';
+import { addableTeamWhere, canAddTeams, canAdministerTeam, mayNameManager, TEAM_NOT_YOURS } from '../services/access.js';
+import { canSeeFullRoster, publicManagerSelect, toPublicManager, toPublicPlayer } from '../services/publicView.js';
 import { listedSeasonWhere, listedTeamWhere, teamSeasonWhere } from '../services/visibility.js';
 import { teamSports } from '../services/teamSports.js';
 import {
@@ -77,7 +77,7 @@ export const getTeamsBySeasonId = async (req: Request, res: Response): Promise<v
       where: { seasonTeams: { some: { seasonId: seasonId } } },
       include: {
         _count: { select: { players: true } },
-        manager: { select: { id: true, name: true, email: true } }
+        manager: { select: publicManagerSelect }
       },
       orderBy: { name: 'asc' }
     });
@@ -183,6 +183,10 @@ export const createTeam = async (req: AuthRequest, res: Response): Promise<void>
 
     if (!name) {
       res.status(400).json({ error: 'Team name is required' });
+      return;
+    }
+    if (managerId !== undefined && !mayNameManager(req.user!, managerId)) {
+      res.status(403).json({ error: 'Invite the manager instead of naming them' });
       return;
     }
 
@@ -292,9 +296,10 @@ export const updateTeam = async (req: AuthRequest, res: Response): Promise<void>
 
 
     // requireTeamAccess lets the team's own manager edit the team, but handing the
-    // team to a different manager is reserved for the league side.
+    // team to a different manager is reserved for the league side, and goes
+    // through an invitation the new manager accepts.
     if (managerId !== undefined && managerId !== existingTeam.managerId
-        && !(await canAdministerTeam(req.user!, id))) {
+        && !(mayNameManager(req.user!, managerId) && await canAdministerTeam(req.user!, id))) {
       res.status(403).json({ error: 'Not authorized to change the manager of this team' });
       return;
     }
@@ -406,6 +411,11 @@ export const addTeamToSeason = async (req: AuthRequest, res: Response): Promise<
       return;
     }
 
+    if (!(await canAddTeams(req.user!, [id]))) {
+      res.status(403).json(TEAM_NOT_YOURS);
+      return;
+    }
+
     await prisma.$transaction(async (tx) => {
       await assertSeasonTeamSlot(tx, seasonId);
       await tx.seasonTeam.create({ data: { seasonId, teamId: id } });
@@ -481,7 +491,7 @@ export const removeTeamFromSeason = async (req: AuthRequest, res: Response): Pro
   }
 };
 
-export const getTeamsAvailableForSeason = async (req: Request, res: Response): Promise<void> => {
+export const getTeamsAvailableForSeason = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const { seasonId } = req.params;
 
@@ -491,14 +501,14 @@ export const getTeamsAvailableForSeason = async (req: Request, res: Response): P
       return;
     }
 
-    // Get teams that are NOT already in this season
+    // Teams this user may add that are NOT already in this season
     const teams = await prisma.team.findMany({
       where: {
-        seasonTeams: { none: { seasonId: seasonId } }
+        AND: [{ seasonTeams: { none: { seasonId: seasonId } } }, addableTeamWhere(req.user!)]
       },
       include: {
         _count: { select: { players: true } },
-        manager: { select: { id: true, name: true, email: true } }
+        manager: { select: publicManagerSelect }
       },
       orderBy: { name: 'asc' }
     });

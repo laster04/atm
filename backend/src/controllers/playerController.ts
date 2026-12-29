@@ -366,7 +366,8 @@ export const linkPlayerToUser = async (req: AuthRequest, res: Response): Promise
     const updated = await prisma.player.update({
       where: { id },
       data: { userId: user.id },
-      include: { user: { select: { id: true, name: true, email: true } } },
+      // Only what the caller typed: the account holder's name is not theirs to look up.
+      include: { user: { select: { id: true, email: true } } },
     });
 
     res.json(updated);
@@ -531,8 +532,12 @@ export const getPublicPlayers = async (req: AuthRequest, res: Response): Promise
         fouls: t?._sum.fouls ?? 0,
       };
       const profile = profileFor(sportByTeam.get(player.teamId));
+      // The directory answers everyone alike. Birth years, notes and linked
+      // accounts stay on the team's own roster.
       return {
-        ...player,
+        ...toPublicPlayer(player),
+        position: player.position,
+        team: player.team,
         stats: {
           gamesPlayed: t?._count._all ?? 0,
           ...sums,

@@ -12,7 +12,8 @@ import {
 } from '../types/index.js';
 import { Prisma } from '@prisma/client';
 import { toId } from '../utils/ids.js';
-import { canManageLeague, isAdmin } from '../services/access.js';
+import { canAddTeams, canManageLeague, isAdmin, TEAM_NOT_YOURS } from '../services/access.js';
+import { publicManagerSelect } from '../services/publicView.js';
 import {
   assertSeasonTeamSlot,
   seasonCoverage,
@@ -170,7 +171,7 @@ export const getSeasonById = async (req: Request, res: Response): Promise<void> 
             team: {
               include: {
                 _count: { select: { players: true } },
-                manager: { select: { id: true, name: true, email: true } }
+                manager: { select: publicManagerSelect }
               }
             }
           }
@@ -789,6 +790,11 @@ export const copyTeamsToSeason = async (req: AuthRequest, res: Response): Promis
     const existingTeamCount = await prisma.team.count({ where: { id: { in: uniqueTeamIds } } });
     if (existingTeamCount !== uniqueTeamIds.length) {
       res.status(400).json({ error: 'One or more teams not found' });
+      return;
+    }
+
+    if (!(await canAddTeams(req.user!, uniqueTeamIds))) {
+      res.status(403).json(TEAM_NOT_YOURS);
       return;
     }
 

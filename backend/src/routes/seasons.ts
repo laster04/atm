@@ -49,7 +49,7 @@ router.get('/:id/standings/by-group', optionalAuth, requireVisible('season'), ge
 router.get('/:id/standings/:teamId', optionalAuth, requireVisible('season'), getTeamStanding);
 router.get('/:id/archived-standings', optionalAuth, requireVisible('season'), getArchivedStandings);
 router.get('/:id/playoff', optionalAuth, requireVisible('season'), getSeasonPlayoff);
-router.get('/:id/copyable-teams', authenticate, getCopyableTeams);
+router.get('/:id/copyable-teams', authenticate, requireSeasonAccess(), getCopyableTeams);
 
 // createSeason checks access against the target league from the request body.
 router.post('/', authenticate, createSeason);

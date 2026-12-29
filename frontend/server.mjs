@@ -29,11 +29,12 @@ const config = {
 async function dataSitemap(res) {
   try {
     const upstream = await fetch(`${API_URL}/sitemap.xml`)
+    const body = await upstream.text()
     res.writeHead(upstream.status, {
       'Content-Type': upstream.headers.get('content-type') ?? 'application/xml',
       'Cache-Control': upstream.headers.get('cache-control') ?? 'public, max-age=3600',
     })
-    res.end(await upstream.text())
+    res.end(body)
   } catch (error) {
     console.error('Sitemap proxy error:', error)
     res.writeHead(502, { 'Content-Type': 'text/plain' })
@@ -47,10 +48,31 @@ const embedHtml = readFileSync(`${PUBLIC}/embed.html`)
 
 const compress = compression()
 
+function badRequest(res) {
+  if (!res.headersSent) res.writeHead(400, { 'Content-Type': 'text/plain' })
+  res.end('Bad request')
+}
+
+// Null for an address that cannot be read. `new URL` throws on some ("//"), and
+// an error thrown here would stop the server for everyone.
+function pathnameOf(req) {
+  // Several leading slashes would read the first part as a host name.
+  req.url = (req.url ?? '/').replace(/^[/\\]+/, '/')
+  try {
+    return new URL(req.url, 'http://localhost').pathname
+  } catch {
+    return null
+  }
+}
+
 http
   .createServer((req, res) => {
     compress(req, res, () => {
-      const pathname = new URL(req.url ?? '/', 'http://localhost').pathname
+      const pathname = pathnameOf(req)
+      if (pathname === null) {
+        badRequest(res)
+        return
+      }
       if (/^\/embed[/.]/.test(pathname)) {
         res.setHeader('Content-Security-Policy', 'frame-ancestors *')
         if (pathname.startsWith('/embed/')) {
@@ -66,7 +88,10 @@ http
         void dataSitemap(res)
         return
       }
-      void handler(req, res, config)
+      handler(req, res, config).catch((error) => {
+        console.error('Static file error:', error)
+        badRequest(res)
+      })
     })
   })
   .listen(PORT, () => {
