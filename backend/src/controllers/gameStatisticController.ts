@@ -6,6 +6,7 @@ import { STAT_KEYS, type StatKey, checkStats, profileFor } from '../services/spo
 import { toId } from '../utils/ids.js';
 import { isAdmin } from '../services/access.js';
 import { listedGameWhere, teamSeasonWhere } from '../services/visibility.js';
+import { publicPlayerSelect } from '../services/publicView.js';
 
 /**
  * A statistic row belongs to one player on one team in one game, so two people
@@ -28,7 +29,7 @@ export const getStatisticsByGameId = async (req: Request, res: Response): Promis
 			where: { gameId: gameId },
 			include: {
 				player: {
-					include: { team: true }
+					select: { ...publicPlayerSelect, team: true }
 				}
 			},
 			orderBy: [
@@ -77,7 +78,7 @@ export const getStatisticById = async (req: Request, res: Response): Promise<voi
 			where: { id: id },
 			include: {
 				player: {
-					include: { team: true }
+					select: { ...publicPlayerSelect, team: true }
 				},
 				game: {
 					include: {
@@ -200,7 +201,7 @@ export const createStatistic = async (req: AuthRequest, res: Response): Promise<
 			},
 			include: {
 				player: {
-					include: { team: true }
+					select: { ...publicPlayerSelect, team: true }
 				}
 			}
 		});
@@ -261,7 +262,7 @@ export const updateStatistic = async (req: AuthRequest, res: Response): Promise<
 			data: stats.value,
 			include: {
 				player: {
-					include: { team: true }
+					select: { ...publicPlayerSelect, team: true }
 				}
 			}
 		});
@@ -355,7 +356,7 @@ async function aggregatePlayerStats(gameFilter: Prisma.GameWhereInput, options?:
 		where: statisticFilter,
 		include: {
 			player: {
-				include: { team: true }
+				select: { ...publicPlayerSelect, team: true }
 			}
 		}
 	});

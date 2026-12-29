@@ -12,6 +12,7 @@ import { advancePlayoffBracket, resolvePlayoffSeeds } from './tournamentPlayoffC
 import { toId, toNullableId } from '../utils/ids.js';
 import { checkParts, partsWon, profileFor } from '../services/sports/profile.js';
 import { tournamentGameDetail } from '../services/tournaments/gameDetail.js';
+import { publicTournamentPlayerSelect } from '../services/publicView.js';
 
 const gameInclude = {
   homeTeam: { select: { id: true, name: true, logo: true, primaryColor: true, country: true } },
@@ -41,6 +42,25 @@ const keptByLink = async (gameId: string, res: Response): Promise<boolean> => {
   });
   return true;
 };
+
+/**
+ * True when the teams and the group a game names all belong to its tournament.
+ * Without this an organiser could put a game into someone else's group.
+ */
+const inTournament = async (
+  tournamentId: string,
+  teamIds: (string | null | undefined)[],
+  groupId?: string | null,
+): Promise<boolean> => {
+  const named = [...new Set(teamIds.filter((teamId): teamId is string => !!teamId))];
+  const [teams, groups] = await Promise.all([
+    named.length > 0 ? prisma.tournamentTeam.count({ where: { id: { in: named }, tournamentId } }) : 0,
+    groupId ? prisma.tournamentGroup.count({ where: { id: groupId, tournamentId } }) : 1,
+  ]);
+  return teams === named.length && groups === 1;
+};
+
+const NOT_IN_TOURNAMENT = { error: 'The teams and the group must belong to this tournament' };
 
 // ── Games ──────────────────────────────────────────────────
 
@@ -73,7 +93,7 @@ export const getGameById = async (req: Request, res: Response): Promise<void> =>
       include: {
         ...gameInclude,
         statistics: {
-          include: { player: { include: { team: true } } },
+          include: { player: { select: { ...publicTournamentPlayerSelect, team: true } } },
         },
         tournament: { select: { id: true, name: true, seriesId: true } },
       },
@@ -108,6 +128,10 @@ export const createGame = async (req: AuthRequest, res: Response): Promise<void>
     const awayTeamId = toNullableId(req.body.awayTeamId);
 
     if (!phase) { res.status(400).json({ error: 'Phase is required' }); return; }
+    if (!(await inTournament(tournamentId, [homeTeamId, awayTeamId], groupId))) {
+      res.status(400).json(NOT_IN_TOURNAMENT);
+      return;
+    }
 
     const game = await prisma.tournamentGame.create({
       data: {
@@ -144,6 +168,10 @@ export const updateGame = async (req: AuthRequest, res: Response): Promise<void>
       include: { tournament: { select: { series: { select: { sportType: true } } } } },
     });
     if (!existing) { res.status(404).json({ error: 'Game not found' }); return; }
+    if (!(await inTournament(existing.tournamentId, [homeTeamId, awayTeamId]))) {
+      res.status(400).json(NOT_IN_TOURNAMENT);
+      return;
+    }
 
     // Volleyball sets, as on league games: the result is the sets won.
     const profile = profileFor(existing.tournament.series.sportType);
@@ -233,7 +261,7 @@ export const getStatsByGame = async (req: Request, res: Response): Promise<void>
     const { id } = req.params;
     const stats = await prisma.tournamentGameStatistic.findMany({
       where: { gameId: id },
-      include: { player: { include: { team: true } } },
+      include: { player: { select: { ...publicTournamentPlayerSelect, team: true } } },
     });
     res.json(stats);
   } catch (error) {
@@ -249,6 +277,14 @@ export const createStatistic = async (req: AuthRequest, res: Response): Promise<
     const playerId = toId(req.body.playerId);
     if (!playerId) { res.status(400).json({ error: 'playerId is required' }); return; }
     if (await keptByLink(id, res)) return;
+
+    const plays = await prisma.tournamentPlayer.count({
+      where: { id: playerId, team: { OR: [{ homeGames: { some: { id } } }, { awayGames: { some: { id } } }] } },
+    });
+    if (plays === 0) {
+      res.status(400).json({ error: 'Player\'s team is not participating in this game' });
+      return;
+    }
 
     const existing = await prisma.tournamentGameStatistic.findUnique({
       where: { gameId_playerId: { gameId: id, playerId } },
@@ -275,8 +311,9 @@ export const updateStatistic = async (req: AuthRequest, res: Response): Promise<
     const { goals, assists } = req.body as UpdateTournamentGameStatisticRequest;
     if (await keptByLink(id, res)) return;
 
+    // The route checks the game, so the statistic has to be one of its own.
     const stat = await prisma.tournamentGameStatistic.update({
-      where: { id: statId },
+      where: { id: statId, gameId: id },
       data: {
         ...(goals !== undefined && { goals }),
         ...(assists !== undefined && { assists }),
@@ -285,6 +322,10 @@ export const updateStatistic = async (req: AuthRequest, res: Response): Promise<
     });
     res.json(stat);
   } catch (error) {
+    if ((error as Prisma.PrismaClientKnownRequestError).code === 'P2025') {
+      res.status(404).json({ error: 'Statistic not found' });
+      return;
+    }
     console.error('Update tournament statistic error:', error);
     res.status(500).json({ error: 'Failed to update statistic' });
   }
@@ -294,9 +335,13 @@ export const deleteStatistic = async (req: AuthRequest, res: Response): Promise<
   try {
     const { id, statId } = req.params;
     if (await keptByLink(id, res)) return;
-    await prisma.tournamentGameStatistic.delete({ where: { id: statId } });
+    await prisma.tournamentGameStatistic.delete({ where: { id: statId, gameId: id } });
     res.json({ message: 'Statistic deleted' });
   } catch (error) {
+    if ((error as Prisma.PrismaClientKnownRequestError).code === 'P2025') {
+      res.status(404).json({ error: 'Statistic not found' });
+      return;
+    }
     console.error('Delete tournament statistic error:', error);
     res.status(500).json({ error: 'Failed to delete statistic' });
   }
@@ -309,7 +354,7 @@ export const getTopScorersByTournament = async (req: Request, res: Response): Pr
 
     const stats = await prisma.tournamentGameStatistic.findMany({
       where: { game: { tournamentId: tournamentId } },
-      include: { player: { include: { team: true } } },
+      include: { player: { select: { ...publicTournamentPlayerSelect, team: true } } },
     });
 
     const playerMap = new Map<string, { player: any; goals: number; assists: number; points: number; gamesPlayed: number }>();

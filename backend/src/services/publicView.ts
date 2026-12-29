@@ -31,6 +31,9 @@ export const toPublicPlayer = (player: {
   teamId: player.teamId,
 });
 
+/** The same columns, for queries whose answer is public whoever asks. */
+export const publicPlayerSelect = { id: true, name: true, number: true, teamId: true } as const;
+
 /**
  * True when this viewer may see the full roster rather than the public view.
  * A missing user is a logged-out visitor, which is the common case on these
@@ -54,6 +57,9 @@ export const toPublicManager = (
 ): { id: string; name: string } | null =>
   manager ? { id: manager.id, name: manager.name } : null;
 
+/** The same columns, for queries whose answer is public whoever asks. */
+export const publicManagerSelect = { id: true, name: true } as const;
+
 /**
  * A tournament roster as a visitor sees it: the same rule as a league roster,
  * so birth years and notes stay with whoever runs the team or the tournament.
@@ -65,6 +71,9 @@ export const toPublicTournamentPlayer = <T extends { bornYear: number | null; no
   const { bornYear: _bornYear, note: _note, ...rest } = player;
   return rest;
 };
+
+/** The same columns, for queries whose answer is public whoever asks. */
+export const publicTournamentPlayerSelect = { ...publicPlayerSelect, position: true } as const;
 
 /** True when this viewer may see a tournament team's full roster. */
 export const canSeeFullTournamentRoster = async (

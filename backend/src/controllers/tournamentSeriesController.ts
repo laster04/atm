@@ -2,14 +2,15 @@ import { Request, Response } from 'express';
 import prisma from '../config/database.js';
 import { AuthRequest, CreateTournamentSeriesRequest, UpdateTournamentSeriesRequest } from '../types/index.js';
 import { toNullableId } from '../utils/ids.js';
-import { isAdmin } from '../services/access.js';
+import { isAdmin, mayNameManager } from '../services/access.js';
+import { publicManagerSelect } from '../services/publicView.js';
 import { isVisibility, listedSeriesWhere } from '../services/visibility.js';
 import { takesApplications } from '../services/registrationState.js';
 import { prepareLogo, settleLogo } from '../services/storage/logoField.js';
 import { releaseFiles, seriesFileOwners } from '../services/storage/files.js';
 
 const seriesInclude = {
-  manager: { select: { id: true, name: true, email: true } },
+  manager: { select: publicManagerSelect },
   _count: { select: { tournaments: true } },
 };
 
@@ -96,8 +97,12 @@ export const updateSeries = async (req: AuthRequest, res: Response): Promise<voi
     const managerId = toNullableId(req.body.managerId);
     if (visibility !== undefined && !isVisibility(visibility)) { res.status(400).json({ error: 'Invalid visibility' }); return; }
 
-    const current = await prisma.tournamentSeries.findUnique({ where: { id: id }, select: { logo: true } });
+    const current = await prisma.tournamentSeries.findUnique({ where: { id: id }, select: { logo: true, managerId: true } });
     if (!current) { res.status(404).json({ error: 'Tournament series not found' }); return; }
+    if (managerId !== undefined && managerId !== current.managerId && !mayNameManager(req.user!, managerId)) {
+      res.status(403).json({ error: 'Not authorized to change the manager of this series' });
+      return;
+    }
     const storedLogo = await prepareLogo(logo, current.logo, req.user!.id);
 
     const series = await prisma.tournamentSeries.update({

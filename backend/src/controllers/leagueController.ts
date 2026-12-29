@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import prisma from '../config/database.js';
 import { toNullableId } from '../utils/ids.js';
 import { isAdmin } from '../services/access.js';
+import { publicManagerSelect } from '../services/publicView.js';
 import { isVisibility, listedLeagueWhere, listedSeasonInLeagueWhere } from '../services/visibility.js';
 import {
   AuthRequest,
@@ -19,7 +20,7 @@ export const getAllLeagues = async (req: AuthRequest, res: Response): Promise<vo
       include: {
         // A count of hidden seasons would still say a hidden season exists.
         _count: { select: { seasons: { where: listedSeasonInLeagueWhere(req.user) } } },
-        manager: { select: { id: true, name: true, email: true } }
+        manager: { select: publicManagerSelect }
       },
       orderBy: { name: 'asc' }
     });
@@ -60,7 +61,7 @@ export const getLeagueById = async (req: AuthRequest, res: Response): Promise<vo
           },
           orderBy: { startDate: 'desc' }
         },
-        manager: { select: { id: true, name: true, email: true } }
+        manager: { select: publicManagerSelect }
       }
     });
 

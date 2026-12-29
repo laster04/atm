@@ -145,6 +145,9 @@ export interface ResultsEmailCandidates {
   recipientCount: number;
 }
 
+/** Who runs something. The address comes only to those who work with them. */
+export type ManagerRef = Pick<User, 'id' | 'name'> & { email?: string };
+
 export interface League {
   id: string;
   name: string;
@@ -157,7 +160,7 @@ export interface League {
   createdAt: string;
   updatedAt: string;
   managerId?: string | null;
-  manager?: Pick<User, 'id' | 'name' | 'email'> | null;
+  manager?: ManagerRef | null;
   seasons?: Season[];
   _count?: {
     seasons: number;
@@ -220,7 +223,7 @@ export interface Team {
   seasonTeams?: { id: string; seasonId: string; teamId: string; season: Season }[];
   /** Sports of every season the team is in, listed or not; from GET /teams/:id and GET /players/:id. */
   sportTypes?: SportType[];
-  manager?: Pick<User, 'id' | 'name' | 'email'> | null;
+  manager?: ManagerRef | null;
   players?: Player[];
   homeGames?: Game[];
   awayGames?: Game[];
@@ -902,7 +905,7 @@ export interface TournamentSeries {
   description?: string | null;
   visibility?: Visibility;
   managerId?: string | null;
-  manager?: Pick<User, 'id' | 'name' | 'email'> | null;
+  manager?: ManagerRef | null;
   tournaments?: Tournament[];
   _count?: { tournaments: number };
   /** In public lists: one of its tournaments takes team applications right now. */

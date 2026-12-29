@@ -62,7 +62,7 @@ export const createGroup = async (req: AuthRequest, res: Response): Promise<void
 
 export const updateGroup = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    const { id } = req.params;
+    const { seasonId, id } = req.params;
     const { name, position } = req.body as { name?: string; position?: number };
 
     if (name !== undefined && !name.trim()) {
@@ -70,8 +70,9 @@ export const updateGroup = async (req: AuthRequest, res: Response): Promise<void
       return;
     }
 
+    // The route checks the season, so the group has to be one of its own.
     const group = await prisma.seasonGroup.update({
-      where: { id },
+      where: { id, seasonId },
       data: {
         ...(name !== undefined && { name: name.trim() }),
         ...(Number.isInteger(position) && { position: position as number }),
@@ -102,8 +103,8 @@ export const updateGroup = async (req: AuthRequest, res: Response): Promise<void
  */
 export const deleteGroup = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    const { id } = req.params;
-    await prisma.seasonGroup.delete({ where: { id } });
+    const { seasonId, id } = req.params;
+    await prisma.seasonGroup.delete({ where: { id, seasonId } });
     res.json({ message: 'Group deleted' });
   } catch (error) {
     if ((error as Prisma.PrismaClientKnownRequestError).code === 'P2025') {

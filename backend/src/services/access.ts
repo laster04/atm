@@ -1,3 +1,4 @@
+import { Prisma } from '@prisma/client';
 import prisma from '../config/database.js';
 import { AuthUser } from '../types/index.js';
 
@@ -79,6 +80,44 @@ export const canAdministerTeam = async (user: AuthUser, teamId: string): Promise
   if (!team) return false;
   return team.seasonTeams.some(st => st.season.league.managerId === user.id);
 };
+
+/**
+ * Teams this user may put into a season they run: the ones they manage, and the
+ * ones that play or played in a league of theirs.
+ *
+ * Playing in a season hands a team to the league's manager (canManageTeam and
+ * canAdministerTeam above), and anyone can start a league. Taking in any team
+ * would therefore mean taking any team over, so everyone else's joins by
+ * registering, which its own manager does.
+ */
+export const addableTeamWhere = (user: AuthUser): Prisma.TeamWhereInput =>
+  isAdmin(user)
+    ? {}
+    : {
+        OR: [
+          { managerId: user.id },
+          { seasonTeams: { some: { season: { league: { managerId: user.id } } } } },
+          { archivedStandings: { some: { season: { league: { managerId: user.id } } } } },
+        ],
+      };
+
+/** True when every one of these teams may be added; give each id once. */
+export const canAddTeams = async (user: AuthUser, teamIds: string[]): Promise<boolean> =>
+  (await prisma.team.count({ where: { AND: [{ id: { in: teamIds } }, addableTeamWhere(user)] } })) === teamIds.length;
+
+export const TEAM_NOT_YOURS = {
+  error: 'You can add only teams you manage or that have played in your leagues. Other teams join by registering.',
+  code: 'TEAM_NOT_YOURS',
+};
+
+/**
+ * Who may be named directly as the manager of a team or a series. Another
+ * person takes one over by accepting an invitation; only an admin decides for
+ * them. Naming anyone by id would also hand out their name and address, because
+ * the answer carries the new manager.
+ */
+export const mayNameManager = (user: AuthUser, managerId: string | null): boolean =>
+  isAdmin(user) || managerId === null || managerId === user.id;
 
 export const canManagePlayer = async (user: AuthUser, playerId: string): Promise<boolean> => {
   if (isAdmin(user)) return true;
