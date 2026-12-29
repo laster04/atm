@@ -228,6 +228,27 @@ describe('a season play-off', () => {
 });
 
 describe('creating and removing a play-off', () => {
+  it('keeps the games of a series in order even when they are made in the same millisecond', async () => {
+    const built = await buildSeason('order', 4);
+    const now = Date.now;
+    const frozen = now();
+    Date.now = () => frozen;
+    try {
+      const res = await createPlayoff(built.seasonId, { qualifiers: 4, bestOf: { SEMI_FINAL: 7, FINAL: 1 }, bronze: false });
+      expect(res.status).toBe(201);
+    } finally {
+      Date.now = now;
+    }
+
+    const semis = (await seriesOf(built.seasonId)).filter(s => s.round === 'SEMI_FINAL');
+    expect(semis).toHaveLength(2);
+    for (const s of semis) {
+      expect(s.games.map(g => g.createdAt.getTime() - frozen)).toEqual([0, 1, 2, 3]);
+      // The better seed hosts games 1 and 3.
+      expect(s.games.map(g => g.homeTeamId)).toEqual([s.homeTeamId, s.awayTeamId, s.homeTeamId, s.awayTeamId]);
+    }
+  });
+
   it('starts at once when the regular season is over, and can be deleted before a result', async () => {
     const built = await buildSeason('done', 4);
     const res = await createPlayoff(built.seasonId, { qualifiers: 4, bronze: false });
