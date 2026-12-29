@@ -855,6 +855,7 @@
         "CONFIRM": "Report confirmed",
         "REOPEN": "Report reopened",
         "AUTO_CONFIRM": "Confirmed by both teams",
+        "DEADLINE_CONFIRM": "Confirmed after a day, only one team sent a score",
         "SCORER_LINK_CREATE": "Scorer link created",
         "SCORER_LINK_REVOKE": "Scorer link cancelled",
         "unknownActor": "Removed account"
@@ -2971,6 +2972,7 @@
         "CONFIRM": "Confirmed",
         "REOPEN": "Reopened",
         "AUTO_CONFIRM": "Confirmed by teams",
+        "DEADLINE_CONFIRM": "Confirmed after a day",
         "SCORER_LINK_CREATE": "Scorer link created",
         "SCORER_LINK_REVOKE": "Scorer link cancelled"
       },
@@ -3572,7 +3574,12 @@
     "sent": "Score sent",
     "sendError": "Failed to send the score",
     "waitingThem": "Score sent. Waiting for {{team}} to send theirs.",
+    "waitingThemUntil": "Score sent. If {{team}} does not send theirs by {{until}}, yours counts.",
     "opponentSent": "{{team}} has sent its score. Send yours to compare.",
+    "opponentSentUntil": "{{team}} has sent its score. Send yours by {{until}}, otherwise theirs counts.",
+    "sendBy": "send the score by {{until}}",
+    "countsYours": "{{team}} sent no score within a day, so yours counts.",
+    "countsTheirs": "You sent no score within a day, so the one from {{team}} counts. If it is wrong, tell the season manager.",
     "theirScore": "{{team}} reports {{score}}",
     "goalsMismatch": "Your players' goals add up to {{sum}}, but your score is {{score}}.",
     "awaitingResult": "Awaiting result",
@@ -3593,7 +3600,7 @@
     },
     "setting": {
       "title": "Results from teams",
-      "on": "When both teams send the same score, the game is confirmed automatically",
+      "on": "When both teams send the same score, the game is confirmed automatically. If only one team sends it, it counts after a day.",
       "off": "Teams send their scores; you confirm every game",
       "saveError": "Failed to save the setting"
     }
@@ -4099,7 +4106,7 @@
       "nilNil": "It ended 0:0",
       "send": "Send score {{score}}",
       "resend": "Send corrected score {{score}}",
-      "sendHint": "When {{team}} sends the same score, the game is confirmed.",
+      "sendHint": "When {{team}} sends the same score, the game is confirmed. If they send none within a day, yours counts.",
       "saveOnly": "Only save the line-up, send the score later",
       "saveLineup": "Save line-up",
       "lineupSaved": "Line-up saved",
@@ -4254,6 +4261,7 @@
       "AGREED": "Both teams sent {{score}}",
       "CONFIRM": "The score {{score}} waits for confirmation",
       "WAITING": "Only {{team}} sent the score",
+      "WAITING_UNTIL": "Only {{team}} sent the score, it counts from {{until}}",
       "MISSING": "The score is missing"
     },
     "tasks": {
@@ -4311,7 +4319,8 @@
       "claims": {
         "different": "The teams sent different scores",
         "same": "The teams sent the score",
-        "one": "One team sent the score"
+        "one": "One team sent the score",
+        "counts": "If the other team sends nothing by {{until}}, this score counts. You can also confirm it now."
       },
       "pickClaim": "Tap to use it, or set the score below.",
       "conflict": "The game has a different score recorded.",
@@ -4341,8 +4350,10 @@
         "send": "Both teams send the score.",
         "agree": "If they agree, the game confirms itself and the table updates.",
         "agreeManual": "If they agree, you only confirm the score.",
+        "alone": "If only one team sends it, it counts after a day.",
         "disagree": "If they disagree, you find the game on Home under Waiting for you.",
         "enter": "You enter the score on this page.",
+        "enterOrOne": "If {{team}} sends it, it counts after a day.",
         "table": "The game closes and the table updates straight away."
       },
       "willNotPlay": "The game will not be played",
@@ -4414,7 +4425,7 @@
     },
     "settings": {
       "whoSees": "Who can see the season",
-      "autoConfirm": "Confirm matching scores",
+      "autoConfirm": "Confirm scores automatically",
       "web": "On the web",
       "publicPageHint": "How others see the season",
       "guideHint": "A guide for the season manager",

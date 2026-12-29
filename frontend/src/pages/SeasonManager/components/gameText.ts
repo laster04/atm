@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { GameStatus, type Game } from '@types';
-import { formatDateRange, formatGameTime } from '@/utils/date';
+import { formatDateRange, formatGameDateTime, formatGameTime } from '@/utils/date';
 import { teamsAgree, type Need, type RoundGroup } from '../seasonGames';
 import { useSeason } from '../workspace';
 
@@ -30,8 +30,10 @@ export function useGameText() {
 
 	const need = (game: Game, what: Need) => {
 		const sender = claims[game.id]?.claims[0]?.teamId;
-		return t(`seasonHub.needs.${what}`, {
+		const until = what === 'WAITING' ? formatGameDateTime(claims[game.id]?.deadline, i18n.language) : null;
+		return t(`seasonHub.needs.${until ? 'WAITING_UNTIL' : what}`, {
 			score: score(game),
+			until,
 			team: sender === game.awayTeamId ? game.awayTeam?.name : game.homeTeam?.name,
 		});
 	};

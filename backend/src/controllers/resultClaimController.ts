@@ -2,23 +2,30 @@ import { Response } from 'express';
 import prisma from '../config/database.js';
 import { AuthRequest } from '../types/index.js';
 import { canManageGame, isAdmin } from '../services/access.js';
-import { claimBlock, claimState, seasonClaims, settleClaims } from '../services/games/resultClaims.js';
+import {
+  claimBlock, claimStanding, DEADLINE_FIELDS, lastConfirms, lockGame, loneClaimDeadline, seasonClaims, settleClaims,
+} from '../services/games/resultClaims.js';
 import { syncFixtureEvents } from '../services/teamEvents/mirror.js';
 import { syncPlayoff } from '../services/playoff/sync.js';
 
 /** A score nobody plays to: keeps a typo from becoming a result. */
 const MAX_SCORE = 999;
 
-const loadGame = (id: string) =>
-  prisma.game.findUnique({
+const loadGame = async (id: string) => {
+  const game = await prisma.game.findUnique({
     where: { id },
-    include: {
-      season: { select: { archivedAt: true, autoConfirmAgreed: true, league: { select: { sportType: true } } } },
+    select: {
+      ...DEADLINE_FIELDS,
+      seasonId: true,
       homeTeam: { select: { managerId: true } },
       awayTeam: { select: { managerId: true } },
-      resultClaims: { select: { teamId: true, homeScore: true, awayScore: true, updatedAt: true } },
     },
   });
+  if (!game) return null;
+  // Only a game one team reported on can have been settled without the other.
+  const confirms = game.resultClaims.length === 1 ? await lastConfirms([id]) : null;
+  return { ...game, lastConfirm: confirms?.get(id) };
+};
 
 type LoadedGame = NonNullable<Awaited<ReturnType<typeof loadGame>>>;
 
@@ -41,7 +48,7 @@ const view = (game: LoadedGame, sides: string[], seesAll: boolean) => {
   return {
     block: claimBlock(game),
     autoConfirm: game.season.autoConfirmAgreed,
-    state: claimState(game, game.season.autoConfirmAgreed),
+    ...claimStanding(game, game.lastConfirm),
     teamIds: sides,
     claims: game.resultClaims.map(claim => {
       const visible = seesAll || ownClaimed || sides.includes(claim.teamId);
@@ -112,14 +119,29 @@ export const submitResultClaim = async (req: AuthRequest, res: Response): Promis
       return;
     }
 
+    // The other team's day runs from the first time this score was sent; the
+    // same score sent again does not start it over.
+    const repeated = loneClaimDeadline(game, game.lastConfirm) !== null &&
+      game.resultClaims.some(c => c.teamId === teamId && c.homeScore === homeScore && c.awayScore === awayScore);
+
     const outcome = await prisma.$transaction(async tx => {
-      await tx.gameResultClaim.upsert({
-        where: { gameId_teamId: { gameId: id, teamId } },
-        create: { gameId: id, teamId, homeScore, awayScore, submittedById: user.id },
-        update: { homeScore, awayScore, submittedById: user.id },
-      });
+      await lockGame(tx, id);
+      const { confirmedAt } = await tx.game.findUniqueOrThrow({ where: { id }, select: { confirmedAt: true } });
+      if (confirmedAt) return null;
+      if (!repeated) {
+        await tx.gameResultClaim.upsert({
+          where: { gameId_teamId: { gameId: id, teamId } },
+          create: { gameId: id, teamId, homeScore, awayScore, submittedById: user.id },
+          update: { homeScore, awayScore, submittedById: user.id },
+        });
+      }
       return settleClaims(tx, id, user.id);
     });
+    if (!outcome) {
+      // Confirmed between loading the page and sending the score.
+      res.status(409).json({ error: 'A result cannot be reported for this game (CONFIRMED)', block: 'CONFIRMED' });
+      return;
+    }
 
     if (outcome === 'CONFIRMED') {
       // The game is now played: the calendar and the bracket follow.

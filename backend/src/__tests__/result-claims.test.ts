@@ -2,6 +2,7 @@ import request from 'supertest';
 import bcrypt from 'bcryptjs';
 import app from '../app.js';
 import prisma from '../config/database.js';
+import { settleOverdueClaims } from '../services/games/resultClaims.js';
 
 const stamp = Date.now();
 
@@ -198,5 +199,129 @@ describe('teams reporting the result of a game', () => {
     const res = await claim(gameId, homeTeamId, homeToken, 3, 1);
     expect(res.status).toBe(409);
     expect(res.body.block).toBe('SPORT');
+  });
+});
+
+describe('one team reporting while the other stays silent', () => {
+  const HOUR = 60 * 60 * 1000;
+  const later = (hours: number) => new Date(Date.now() + hours * HOUR);
+  const load = (id: string) => prisma.game.findUniqueOrThrow({ where: { id } });
+  const claims = (gameId: string, token: string) =>
+    request(app).get(`/api/games/${gameId}/result-claims`).set(as(token));
+
+  it('counts the only score after a day, and not before', async () => {
+    const gameId = await newGame();
+    const sent = await claim(gameId, homeTeamId, homeToken, 4, 1);
+    expect(sent.body.outcome).toBe('WAITING');
+
+    // The silent team learns how long it has, still without the score.
+    const peek = await claims(gameId, awayToken);
+    const left = new Date(peek.body.deadline).getTime() - Date.now();
+    expect(left).toBeGreaterThan(23.9 * HOUR);
+    expect(left).toBeLessThanOrEqual(24 * HOUR);
+    expect(peek.body.claims[0].homeScore).toBeNull();
+
+    await settleOverdueClaims(later(23));
+    expect((await load(gameId)).confirmedAt).toBeNull();
+
+    await settleOverdueClaims(later(25));
+    const game = await load(gameId);
+    expect(game).toMatchObject({ homeScore: 4, awayScore: 1, status: 'COMPLETED', confirmedById: null });
+    expect(game.confirmedAt).not.toBeNull();
+
+    const trail = await prisma.auditLog.findMany({ where: { entityType: 'Game', entityId: gameId } });
+    expect(trail.map(entry => entry.action)).toEqual(['DEADLINE_CONFIRM']);
+    const after = await claims(gameId, awayToken);
+    expect(after.body).toMatchObject({ state: 'CONFIRMED_BY_ONE', block: 'CONFIRMED', deadline: null });
+
+    // Too late to answer now.
+    expect((await claim(gameId, awayTeamId, awayToken, 0, 9)).status).toBe(409);
+  });
+
+  it('starts the day over for a corrected score, but not for the same one sent again', async () => {
+    const gameId = await newGame();
+    await claim(gameId, homeTeamId, homeToken, 2, 1);
+    const old = new Date(Date.now() - 20 * HOUR);
+    await prisma.gameResultClaim.updateMany({ where: { gameId }, data: { updatedAt: old } });
+
+    const same = await claim(gameId, homeTeamId, homeToken, 2, 1);
+    expect(new Date(same.body.deadline).getTime()).toBe(old.getTime() + 24 * HOUR);
+
+    const corrected = await claim(gameId, homeTeamId, homeToken, 3, 1);
+    expect(new Date(corrected.body.deadline).getTime()).toBeGreaterThan(Date.now() + 23 * HOUR);
+  });
+
+  it('leaves two different scores to the season manager', async () => {
+    const gameId = await newGame();
+    await claim(gameId, homeTeamId, homeToken, 3, 1);
+    await claim(gameId, awayTeamId, awayToken, 3, 2);
+    await settleOverdueClaims(later(48));
+    expect((await load(gameId)).confirmedAt).toBeNull();
+  });
+
+  it('does not overrule a score already on the game', async () => {
+    const gameId = await newGame();
+    await request(app).put(`/api/games/${gameId}`).set(as(adminToken))
+      .send({ homeScore: 2, awayScore: 2, status: 'COMPLETED' });
+    const sent = await claim(gameId, homeTeamId, homeToken, 5, 2);
+    expect(sent.body.deadline).toBeNull();
+    await settleOverdueClaims(later(48));
+    expect(await load(gameId)).toMatchObject({ homeScore: 2, awayScore: 2, confirmedAt: null });
+  });
+
+  it('leaves a game the season manager reopened alone until a new score is sent', async () => {
+    const gameId = await newGame();
+    await claim(gameId, homeTeamId, homeToken, 4, 0);
+    await settleOverdueClaims(later(25));
+    const reopened = await request(app).post(`/api/games/${gameId}/reopen`).set(as(adminToken))
+      .send({ reason: 'Wrong score' });
+    expect(reopened.status).toBe(200);
+    // The score stays on the game when it is reopened, so clear it as a correction would.
+    await prisma.game.update({ where: { id: gameId }, data: { homeScore: null, awayScore: null, status: 'SCHEDULED' } });
+
+    await settleOverdueClaims(later(48));
+    expect((await load(gameId)).confirmedAt).toBeNull();
+
+    const again = await claim(gameId, homeTeamId, homeToken, 4, 1);
+    expect(again.body.deadline).not.toBeNull();
+  });
+
+  it('forgets a score sent before the game was moved to another day', async () => {
+    const gameId = await newGame();
+    await claim(gameId, homeTeamId, homeToken, 1, 0);
+    await prisma.gameResultClaim.updateMany({ where: { gameId }, data: { updatedAt: new Date('2026-04-01T21:00:00Z') } });
+    await request(app).put(`/api/games/${gameId}`).set(as(adminToken)).send({ date: '2026-04-08T18:00:00.000Z' });
+    await settleOverdueClaims(later(48));
+    expect((await load(gameId)).confirmedAt).toBeNull();
+  });
+
+  it('waits for the season manager when the season confirms by hand or is not paid for', async () => {
+    const gameId = await newGame();
+    await claim(gameId, homeTeamId, homeToken, 2, 0);
+    for (const data of [{ autoConfirmAgreed: false }, { plan: 'UNPAID' as const }]) {
+      await prisma.season.update({ where: { id: seasonId }, data });
+      try {
+        await settleOverdueClaims(later(48));
+        expect((await load(gameId)).confirmedAt).toBeNull();
+        expect((await claims(gameId, awayToken)).body.deadline).toBeNull();
+      } finally {
+        await prisma.season.update({ where: { id: seasonId }, data: { autoConfirmAgreed: true, plan: 'FREE' } });
+      }
+    }
+    await settleOverdueClaims(later(48));
+    expect((await load(gameId)).confirmedAt).not.toBeNull();
+  });
+
+  it('settles a game only once when the second score arrives as the day ends', async () => {
+    const gameId = await newGame();
+    await claim(gameId, homeTeamId, homeToken, 3, 0);
+    const [, answer] = await Promise.all([
+      settleOverdueClaims(later(25)),
+      claim(gameId, awayTeamId, awayToken, 0, 3),
+    ]);
+    const game = await load(gameId);
+    if (answer.status === 409) expect(game).toMatchObject({ homeScore: 3, awayScore: 0, status: 'COMPLETED' });
+    else expect(game.confirmedAt).toBeNull();
+    expect(await prisma.auditLog.count({ where: { entityId: gameId, action: { contains: 'CONFIRM' } } })).toBe(answer.status === 409 ? 1 : 0);
   });
 });

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { GameStatus } from '@types';
-import { APP_TIME_ZONE, formatGameTime, getLocale } from '@/utils/date';
+import { APP_TIME_ZONE, formatGameDateTime, formatGameTime, getLocale } from '@/utils/date';
 import { awaitsResult, itemPath, opponentOf, owesResult, scoreFor, tallyAnswers, type ProgramItem } from '../program';
 import { useWorkspace } from '../workspace';
 import { DayTile } from './ui';
@@ -29,11 +29,14 @@ export default function ProgramRow({ item, withMonth }: {
 	const day = withMonth && item.startsAt && new Date(item.startsAt).toLocaleDateString(getLocale(i18n.language), {
 		timeZone: APP_TIME_ZONE, day: 'numeric', month: 'numeric',
 	});
+	// The other team's score is in: ours counts only if it comes in time.
+	const sendBy = game && owesResult(game, team.id, claims) && formatGameDateTime(claims[game.id].deadline, i18n.language);
 	const text = [
 		game && (home ? t('teamHub.program.homeMatch') : t('teamHub.program.awayMatch')),
 		day,
 		item.startsAt ? formatGameTime(item.startsAt, i18n.language) : t('teamHub.program.noDate'),
 		!game && event?.location,
+		sendBy && t('resultClaim.sendBy', { until: sendBy }),
 	].filter(Boolean).join(' · ');
 
 	const started = item.startsAt != null && new Date(item.startsAt).getTime() <= Date.now();

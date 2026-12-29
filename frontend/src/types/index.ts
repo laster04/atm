@@ -517,14 +517,14 @@ export interface TeamEventInput {
 }
 
 export type AuditAction =
-  | 'CREATE' | 'UPDATE' | 'DELETE' | 'CONFIRM' | 'REOPEN' | 'AUTO_CONFIRM'
+  | 'CREATE' | 'UPDATE' | 'DELETE' | 'CONFIRM' | 'REOPEN' | 'AUTO_CONFIRM' | 'DEADLINE_CONFIRM'
   | 'SCORER_LINK_CREATE' | 'SCORER_LINK_REVOKE';
 
 /** Why a team cannot report a game's result right now. */
 export type ResultClaimBlock = 'SPORT' | 'CONFIRMED' | 'ARCHIVED' | 'NOT_PLAYED_YET' | 'NOT_PLAYED';
 
 /** How the two teams' reported results stand against each other and the game. */
-export type ResultClaimState = 'WAITING' | 'CONFIRMED' | 'AGREED' | 'DISAGREE' | 'CONFLICTS_WITH_GAME' | 'NEEDS_WINNER';
+export type ResultClaimState = 'WAITING' | 'CONFIRMED' | 'CONFIRMED_BY_ONE' | 'AGREED' | 'DISAGREE' | 'CONFLICTS_WITH_GAME' | 'NEEDS_WINNER';
 
 /** One team's reported score. The other side's score stays hidden until a team has sent its own. */
 export interface ResultClaim {
@@ -539,6 +539,8 @@ export interface ResultClaimsView {
   block: ResultClaimBlock | null;
   autoConfirm: boolean;
   state: ResultClaimState | null;
+  /** When the only score sent starts to count; null when that waits for a person. */
+  deadline: string | null;
   /** The teams of this game the viewer reports for. */
   teamIds: string[];
   claims: ResultClaim[];
@@ -550,6 +552,8 @@ export interface ResultClaimsView {
 export interface SeasonResultClaims {
   gameId: string;
   state: ResultClaimState | null;
+  /** When the only score sent starts to count; null when that waits for a person. */
+  deadline: string | null;
   claims: { teamId: string; homeScore: number; awayScore: number; updatedAt: string }[];
 }
 

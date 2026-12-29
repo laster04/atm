@@ -64,7 +64,10 @@ export default function HomeTab() {
 			icon: ClipboardList,
 			tone: 'urgent' as const,
 			title: t('teamHub.home.sendResult'),
-			text: [nameOf(item), formatDateShort(item.startsAt, i18n.language)].join(', '),
+			// The other team's score is in and counts unless ours comes in time.
+			text: item.game && claims[item.game.id]?.deadline
+				? `${nameOf(item)}, ${t('resultClaim.sendBy', { until: formatGameDateTime(claims[item.game.id].deadline, i18n.language) })}`
+				: [nameOf(item), formatDateShort(item.startsAt, i18n.language)].join(', '),
 			action: t('teamHub.home.write'),
 			to: itemPath(team.id, item),
 		})),

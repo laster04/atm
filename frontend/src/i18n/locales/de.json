@@ -855,6 +855,7 @@
         "CONFIRM": "Bericht bestätigt",
         "REOPEN": "Bericht wieder geöffnet",
         "AUTO_CONFIRM": "Von beiden Teams bestätigt",
+        "DEADLINE_CONFIRM": "Nach einem Tag bestätigt, nur ein Team hat ein Ergebnis gesendet",
         "SCORER_LINK_CREATE": "Schreiber-Link erstellt",
         "SCORER_LINK_REVOKE": "Schreiber-Link aufgehoben",
         "unknownActor": "Gelöschtes Konto"
@@ -2971,6 +2972,7 @@
         "CONFIRM": "Bestätigt",
         "REOPEN": "Wieder geöffnet",
         "AUTO_CONFIRM": "Von Teams bestätigt",
+        "DEADLINE_CONFIRM": "Nach einem Tag bestätigt",
         "SCORER_LINK_CREATE": "Schreiber-Link erstellt",
         "SCORER_LINK_REVOKE": "Schreiber-Link aufgehoben"
       },
@@ -3572,7 +3574,12 @@
     "sent": "Ergebnis gesendet",
     "sendError": "Das Ergebnis konnte nicht gesendet werden",
     "waitingThem": "Ergebnis gesendet. {{team}} muss seines noch senden.",
+    "waitingThemUntil": "Ergebnis gesendet. Sendet {{team}} bis {{until}} keines, zählt deines.",
     "opponentSent": "{{team}} hat sein Ergebnis gesendet. Sende deines zum Abgleich.",
+    "opponentSentUntil": "{{team}} hat sein Ergebnis gesendet. Sende deines bis {{until}}, sonst zählt das andere.",
+    "sendBy": "Ergebnis senden bis {{until}}",
+    "countsYours": "{{team}} hat innerhalb eines Tages kein Ergebnis gesendet, deshalb zählt deines.",
+    "countsTheirs": "Du hast innerhalb eines Tages kein Ergebnis gesendet, deshalb zählt das von {{team}}. Wenn es nicht stimmt, schreib dem Saisonmanager.",
     "theirScore": "{{team}} meldet {{score}}",
     "goalsMismatch": "Die Tore deiner Spieler ergeben {{sum}}, dein Ergebnis lautet aber {{score}}.",
     "awaitingResult": "Ergebnis fehlt noch",
@@ -3593,7 +3600,7 @@
     },
     "setting": {
       "title": "Ergebnisse von den Teams",
-      "on": "Wenn beide Teams dasselbe Ergebnis senden, wird das Spiel automatisch bestätigt",
+      "on": "Wenn beide Teams dasselbe Ergebnis senden, wird das Spiel automatisch bestätigt. Sendet nur ein Team eines, zählt es nach einem Tag.",
       "off": "Die Teams senden ihre Ergebnisse; du bestätigst jedes Spiel",
       "saveError": "Die Einstellung konnte nicht gespeichert werden"
     }
@@ -4099,7 +4106,7 @@
       "nilNil": "Es ging 0:0 aus",
       "send": "Ergebnis {{score}} senden",
       "resend": "Korrigiertes Ergebnis {{score}} senden",
-      "sendHint": "Sobald {{team}} dasselbe Ergebnis sendet, ist das Spiel bestätigt.",
+      "sendHint": "Sobald {{team}} dasselbe Ergebnis sendet, ist das Spiel bestätigt. Kommt innerhalb eines Tages keines, zählt deines.",
       "saveOnly": "Nur die Aufstellung speichern, Ergebnis später senden",
       "saveLineup": "Aufstellung speichern",
       "lineupSaved": "Aufstellung gespeichert",
@@ -4254,6 +4261,7 @@
       "AGREED": "Beide Teams haben {{score}} gesendet",
       "CONFIRM": "Das Ergebnis {{score}} wartet auf Bestätigung",
       "WAITING": "Nur {{team}} hat ein Ergebnis gesendet",
+      "WAITING_UNTIL": "Nur {{team}} hat ein Ergebnis gesendet, es zählt ab {{until}}",
       "MISSING": "Das Ergebnis fehlt"
     },
     "tasks": {
@@ -4311,7 +4319,8 @@
       "claims": {
         "different": "Die Teams haben verschiedene Ergebnisse gesendet",
         "same": "Die Teams haben das Ergebnis gesendet",
-        "one": "Ein Team hat das Ergebnis gesendet"
+        "one": "Ein Team hat das Ergebnis gesendet",
+        "counts": "Sendet das andere Team bis {{until}} nichts, zählt dieses Ergebnis. Du kannst es auch sofort bestätigen."
       },
       "pickClaim": "Tippe darauf, um es zu übernehmen, oder stell unten das Ergebnis ein.",
       "conflict": "Beim Spiel ist ein anderes Ergebnis eingetragen.",
@@ -4341,8 +4350,10 @@
         "send": "Beide Teams senden das Ergebnis.",
         "agree": "Stimmen sie überein, bestätigt sich das Spiel von selbst und die Tabelle wird aktualisiert.",
         "agreeManual": "Stimmen sie überein, bestätigst du nur noch das Ergebnis.",
+        "alone": "Sendet es nur ein Team, zählt es nach einem Tag.",
         "disagree": "Stimmen sie nicht überein, findest du das Spiel auf der Startseite unter „Wartet auf dich“.",
         "enter": "Du trägst das Ergebnis auf dieser Seite ein.",
+        "enterOrOne": "Sendet {{team}} es, zählt es nach einem Tag.",
         "table": "Das Spiel wird abgeschlossen und die Tabelle sofort aktualisiert."
       },
       "willNotPlay": "Das Spiel findet nicht statt",
@@ -4414,7 +4425,7 @@
     },
     "settings": {
       "whoSees": "Wer die Saison sehen kann",
-      "autoConfirm": "Übereinstimmende Ergebnisse bestätigen",
+      "autoConfirm": "Ergebnisse automatisch bestätigen",
       "web": "Im Web",
       "publicPageHint": "So sehen andere die Saison",
       "guideHint": "Eine Anleitung für Saisonmanager",

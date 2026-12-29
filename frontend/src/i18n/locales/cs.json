@@ -870,6 +870,7 @@
         "CONFIRM": "Zápis potvrzen",
         "REOPEN": "Zápis znovu otevřen",
         "AUTO_CONFIRM": "Potvrzeno shodou týmů",
+        "DEADLINE_CONFIRM": "Potvrzeno po jednom dni, výsledek poslal jen jeden tým",
         "SCORER_LINK_CREATE": "Vytvořen odkaz pro zapisovatele",
         "SCORER_LINK_REVOKE": "Zrušen odkaz pro zapisovatele",
         "unknownActor": "Smazaný účet"
@@ -3036,6 +3037,7 @@
         "CONFIRM": "Potvrzeno",
         "REOPEN": "Znovu otevřeno",
         "AUTO_CONFIRM": "Potvrzeno týmy",
+        "DEADLINE_CONFIRM": "Potvrzeno po jednom dni",
         "SCORER_LINK_CREATE": "Odkaz pro zapisovatele",
         "SCORER_LINK_REVOKE": "Zrušen odkaz pro zapisovatele"
       },
@@ -3656,7 +3658,12 @@
     "sent": "Výsledek odeslán",
     "sendError": "Výsledek se nepodařilo odeslat",
     "waitingThem": "Výsledek odeslán. Čeká se, až ho pošle {{team}}.",
+    "waitingThemUntil": "Výsledek odeslán. Když ho {{team}} nepošle do {{until}}, bude platit váš.",
     "opponentSent": "{{team}} už výsledek poslal. Pošlete svůj pro porovnání.",
+    "opponentSentUntil": "{{team}} už výsledek poslal. Pošlete svůj do {{until}}, jinak bude platit jejich.",
+    "sendBy": "výsledek pošlete do {{until}}",
+    "countsYours": "Soupeř ({{team}}) do jednoho dne výsledek neposlal, platí proto váš.",
+    "countsTheirs": "Do jednoho dne jste výsledek neposlali, platí proto ten, který poslal {{team}}. Pokud nesedí, napište správci sezóny.",
     "theirScore": "{{team}} hlásí {{score}}",
     "goalsMismatch": "Góly vašich hráčů dávají dohromady {{sum}}, ale váš výsledek je {{score}}.",
     "awaitingResult": "Čeká na výsledek",
@@ -3677,7 +3684,7 @@
     },
     "setting": {
       "title": "Výsledky od týmů",
-      "on": "Když oba týmy pošlou stejný výsledek, zápas se potvrdí sám",
+      "on": "Když oba týmy pošlou stejný výsledek, zápas se potvrdí sám. Když ho pošle jen jeden, začne platit po jednom dni.",
       "off": "Týmy výsledky posílají, každý zápas potvrzujete vy",
       "saveError": "Nastavení se nepodařilo uložit"
     }
@@ -4201,7 +4208,7 @@
       "nilNil": "Skončilo to 0:0",
       "send": "Poslat výsledek {{score}}",
       "resend": "Poslat opravený výsledek {{score}}",
-      "sendHint": "Až {{team}} pošle stejný, zápas se potvrdí.",
+      "sendHint": "Až {{team}} pošle stejný, zápas se potvrdí. Když do jednoho dne nepošle žádný, bude platit váš.",
       "saveOnly": "Jen uložit sestavu, výsledek poslat později",
       "saveLineup": "Uložit sestavu",
       "lineupSaved": "Sestava uložena",
@@ -4376,6 +4383,7 @@
       "AGREED": "Oba týmy poslaly {{score}}",
       "CONFIRM": "Výsledek {{score}} čeká na potvrzení",
       "WAITING": "Výsledek poslal jen tým {{team}}",
+      "WAITING_UNTIL": "Výsledek poslal jen tým {{team}}, začne platit {{until}}",
       "MISSING": "Chybí výsledek"
     },
     "tasks": {
@@ -4437,7 +4445,8 @@
       "claims": {
         "different": "Týmy poslaly různé výsledky",
         "same": "Týmy poslaly výsledek",
-        "one": "Výsledek poslal jeden tým"
+        "one": "Výsledek poslal jeden tým",
+        "counts": "Když druhý tým nic nepošle do {{until}}, bude platit tento výsledek. Potvrdit ho můžete i hned."
       },
       "pickClaim": "Ťuknutím ho převezmete, nebo skóre nastavte níž.",
       "conflict": "U zápasu je zapsané jiné skóre.",
@@ -4467,8 +4476,10 @@
         "send": "Oba týmy pošlou výsledek.",
         "agree": "Když se shodnou, zápas se potvrdí sám a tabulka se přepočítá.",
         "agreeManual": "Když se shodnou, stačí výsledek potvrdit.",
+        "alone": "Když ho pošle jen jeden tým, začne platit po jednom dni.",
         "disagree": "Když se neshodnou, najdete zápas na Domů v části Čeká na vás.",
         "enter": "Výsledek zapíšete na této stránce.",
+        "enterOrOne": "Když ho pošle {{team}}, začne platit po jednom dni.",
         "table": "Zápas se uzavře a tabulka se hned přepočítá."
       },
       "willNotPlay": "Zápas se nebude hrát",
@@ -4546,7 +4557,7 @@
     },
     "settings": {
       "whoSees": "Kdo sezónu vidí",
-      "autoConfirm": "Potvrzovat shodné výsledky",
+      "autoConfirm": "Potvrzovat výsledky automaticky",
       "web": "Na webu",
       "publicPageHint": "Jak sezónu vidí ostatní",
       "guideHint": "Průvodce pro manažera sezóny",
