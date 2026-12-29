@@ -32,7 +32,8 @@ const app = express();
 
 // Behind a reverse proxy, req.ip is the proxy's address unless Express is told
 // to trust it - and the contact form's rate limit would then lump every visitor
-// together. TRUST_PROXY takes Express's own values: "true", a hop count, or a
+// together. On Railway leave it unset: utils/clientIp reads X-Real-IP there.
+// TRUST_PROXY takes Express's own values: "true", a hop count, or a
 // list of addresses.
 if (process.env.TRUST_PROXY) {
   const value = process.env.TRUST_PROXY;

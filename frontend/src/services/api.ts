@@ -46,10 +46,11 @@ api.interceptors.request.use((config) => {
 const AUTH_ENDPOINTS = ['/auth/login', '/auth/register', '/auth/google', '/invites/token/'];
 
 /**
- * League plan refusals come with a code; the screens show `error` as it is, so
- * it is swapped here for the text in the reader's language.
+ * Refusals that come with a code; the screens show `error` as it is, so it is
+ * swapped here for the text in the reader's language.
  */
-const PLAN_ERRORS: Record<string, (data: Record<string, unknown>) => string> = {
+const CODED_ERRORS: Record<string, (data: Record<string, unknown>) => string> = {
+  TOO_MANY_ATTEMPTS: (data) => i18next.t('auth.tooManyAttempts', { minutes: data.minutes }),
   PLAN_REQUIRED: () => i18next.t('leaguePlan.errors.required'),
   TRIAL_TOO_LONG: (data) => i18next.t('leaguePlan.errors.trialTooLong', {
     date: typeof data.latestEnd === 'string' ? new Date(data.latestEnd).toLocaleDateString(i18next.language) : '',
@@ -61,7 +62,7 @@ api.interceptors.response.use(
   (error) => {
     const data = error.response?.data as Record<string, unknown> | undefined;
     const code = typeof data?.code === 'string' ? data.code : '';
-    if (data && PLAN_ERRORS[code]) data.error = PLAN_ERRORS[code](data);
+    if (data && CODED_ERRORS[code]) data.error = CODED_ERRORS[code](data);
     // A season's team limit; a tournament's PLAN_LIMIT keeps its own handling.
     if (data && code === 'PLAN_LIMIT' && data.plan === 'LEAGUE_SMALL') {
       data.error = i18next.t('leaguePlan.errors.limit', { limit: data.limit });
@@ -116,8 +117,9 @@ export const authApi = {
   completeOnboarding: () => api.post<{ user: User }>('/auth/complete-onboarding'),
   completeTeamTour: () => api.post<{ user: User }>('/auth/complete-team-tour'),
   markUpdatesSeen: () => api.post<{ updatesSeenAt: string }>('/auth/updates-seen'),
-  updateProfile: (data: { name?: string; password?: string; emailDigest?: boolean; locale?: string }) =>
-    api.put<{ user: User }>('/auth/profile', data),
+  // A new password needs the current one, and answers with this device's new token.
+  updateProfile: (data: { name?: string; password?: string; currentPassword?: string; emailDigest?: boolean; locale?: string }) =>
+    api.put<{ user: User; token?: string }>('/auth/profile', data),
   getUsers: (filters?: { role?: string; name?: string; active?: boolean }) =>
     api.get<User[]>('/auth/users', { params: filters }),
   createUser: (data: { email: string; password: string; name: string; role?: string; active?: boolean; sendActivationEmail?: boolean }) =>

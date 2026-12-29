@@ -172,6 +172,7 @@
     }
   },
   "auth": {
+    "tooManyAttempts": "Zbyt wiele prób. Spróbuj ponownie za {{minutes}} minut.",
     "login": {
       "title": "Logowanie",
       "description": "Zaloguj się, aby zarządzać swoim sezonem sportowym",

@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import prisma from '../config/database.js';
+import { clientIp } from '../utils/clientIp.js';
 import { AuthRequest } from '../types/index.js';
 import {
   competitionTeams,
@@ -68,7 +69,7 @@ type View = 'standings' | 'games' | 'teams';
 
 const handler = (view: View) => async (req: Request, res: Response): Promise<void> => {
   try {
-    if (limited(req.ip ?? '')) { res.status(429).json({ error: 'Too many requests' }); return; }
+    if (limited(clientIp(req))) { res.status(429).json({ error: 'Too many requests' }); return; }
     const kind = kindOf(req.params.kind);
     if (!kind) { res.status(404).json({ error: 'Not available', code: 'UNAVAILABLE' }); return; }
     const { id } = req.params;

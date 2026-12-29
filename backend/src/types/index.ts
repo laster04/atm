@@ -25,6 +25,8 @@ export interface AuthRequest extends Request {
 
 export interface JwtPayload {
   userId: string;
+  /** User.sessionVersion at sign-in; tokens from before it existed carry none and count as 0. */
+  v?: number;
 }
 
 // ============================================================================
@@ -97,6 +99,8 @@ export interface LoginRequest {
 export interface UpdateProfileRequest {
   name?: string;
   password?: string;
+  /** Asked for with a new password. */
+  currentPassword?: string;
 }
 
 export interface CreateUserRequest {

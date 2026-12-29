@@ -1,6 +1,7 @@
 import { Response } from 'express';
 import bcrypt from 'bcryptjs';
 import prisma from '../config/database.js';
+import { isAcceptablePassword, WEAK_PASSWORD } from '../utils/password.js';
 import { canAdministerTeam, canManagePlayer, isAdmin } from '../services/access.js';
 import {
   acceptInvite,
@@ -19,7 +20,6 @@ import {
 import { startSession } from './authController.js';
 import { AuthRequest, AuthUser, InviteManagerRequest } from '../types/index.js';
 
-const MIN_PASSWORD_LENGTH = 6;
 
 const readInviteBody = (req: AuthRequest, res: Response): InviteManagerRequest | null => {
   const { email, name, locale } = req.body as InviteManagerRequest;
@@ -281,8 +281,8 @@ export const accept = async (req: AuthRequest, res: Response): Promise<void> => 
     }
 
     const { name, password } = req.body as { name?: string; password?: string };
-    if (!password || password.length < MIN_PASSWORD_LENGTH) {
-      res.status(400).json({ error: `Password must be at least ${MIN_PASSWORD_LENGTH} characters`, code: 'WEAK_PASSWORD' });
+    if (!isAcceptablePassword(password)) {
+      res.status(400).json(WEAK_PASSWORD);
       return;
     }
     const hashedPassword = await bcrypt.hash(password, 10);

@@ -2,10 +2,14 @@ import { Response } from 'express';
 import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import type { Prisma } from '@prisma/client';
 import prisma from '../config/database.js';
 import emailService from '../services/emailService.js';
 import { isLocale, localeOf, type Locale } from '../i18n/index.js';
 import { normalizeEmail } from '../utils/email.js';
+import { clientIp } from '../utils/clientIp.js';
+import { isAcceptablePassword, WEAK_PASSWORD } from '../utils/password.js';
+import { createLimiter } from '../services/rateLimit.js';
 import { getManagedCounts } from '../services/access.js';
 import { auditSnapshot, recordAudit } from '../services/audit/record.js';
 import { googleClientId, verifyGoogleCredential } from '../services/googleAuth.js';
@@ -21,6 +25,42 @@ import {
   Role,
 } from '../types/index.js';
 
+// ------------------------------------------------------------------- limits
+
+const MINUTE = 60_000;
+
+/**
+ * Wrong passwords. The narrow limit is per visitor and account, so a stranger
+ * guessing does not keep the owner out. The other two stop one visitor trying
+ * many accounts, and many visitors trying one.
+ */
+const loginByVisitor = createLimiter(10, 15 * MINUTE);
+const loginByAddress = createLimiter(50, 15 * MINUTE);
+const loginByAccount = createLimiter(200, 60 * MINUTE);
+
+/** Mail anyone can have sent: activation and password reset. */
+const mailByAccount = createLimiter(5, 60 * MINUTE);
+const mailByAddress = createLimiter(30, 60 * MINUTE);
+
+/** For tests: forget every try. */
+export const resetAuthLimits = (): void =>
+  [loginByVisitor, loginByAddress, loginByAccount, mailByAccount, mailByAddress].forEach((limiter) => limiter.reset());
+
+const tooMany = (minutes: number) => ({
+  error: `Too many attempts. Please try again in ${minutes} minutes.`,
+  code: 'TOO_MANY_ATTEMPTS',
+  minutes,
+});
+
+const signToken = (user: { id: string; sessionVersion: number }): string =>
+  jwt.sign({ userId: user.id, v: user.sessionVersion }, process.env.JWT_SECRET!, { expiresIn: '7d' });
+
+/** What setting a new password writes: the hash, and an end to earlier sign-ins. */
+const newPassword = async (password: string) => ({
+  password: await bcrypt.hash(password, 10),
+  sessionVersion: { increment: 1 },
+});
+
 /**
  * Signs the user in: the JWT plus the user payload every sign-in answers with.
  * Shared by login and by accepting an invitation, which signs the invitee in.
@@ -30,7 +70,7 @@ export const startSession = async (userId: string) => {
     where: { id: userId },
     data: { lastLoggedInAt: new Date() },
   });
-  const token = jwt.sign({ userId: user.id }, process.env.JWT_SECRET!, { expiresIn: '7d' });
+  const token = signToken(user);
   return {
     user: {
       id: user.id,
@@ -73,6 +113,14 @@ export const register = async (req: AuthRequest, res: Response): Promise<void> =
 
     if (!rawEmail || !password || !name) {
       res.status(400).json({ error: 'Email, password, and name are required' });
+      return;
+    }
+    if (!isAcceptablePassword(password)) {
+      res.status(400).json(WEAK_PASSWORD);
+      return;
+    }
+    if (!mailByAddress.take(clientIp(req))) {
+      res.status(429).json(tooMany(mailByAddress.minutes));
       return;
     }
 
@@ -133,6 +181,17 @@ export const login = async (req: AuthRequest, res: Response): Promise<void> => {
 
     const email = normalizeEmail(rawEmail);
 
+    // Counted before the password is checked, so tries sent all at once cannot
+    // slip past; a right password takes its own back.
+    const address = clientIp(req);
+    const visitor = `${address} ${email}`;
+    for (const [limiter, key] of [[loginByVisitor, visitor], [loginByAddress, address], [loginByAccount, email]] as const) {
+      if (!limiter.take(key)) {
+        res.status(429).json(tooMany(limiter.minutes));
+        return;
+      }
+    }
+
     const user = await prisma.user.findUnique({ where: { email } });
     if (!user) {
       res.status(401).json({ error: 'Invalid credentials' });
@@ -144,6 +203,9 @@ export const login = async (req: AuthRequest, res: Response): Promise<void> => {
       res.status(401).json({ error: 'Invalid credentials' });
       return;
     }
+    loginByVisitor.forget(visitor);
+    loginByAddress.giveBack(address);
+    loginByAccount.giveBack(email);
 
     if (!user.emailVerified) {
       res.status(403).json({ error: 'Please verify your email before logging in' });
@@ -216,6 +278,7 @@ export const googleSignIn = async (req: AuthRequest, res: Response): Promise<voi
               emailVerified: true,
               emailVerifiedAt: new Date(),
               password: await unknownPassword(),
+              sessionVersion: { increment: 1 },
               activationToken: null,
               activationTokenExpiresAt: null,
             }),
@@ -315,6 +378,11 @@ export const resendActivationEmail = async (req: AuthRequest, res: Response): Pr
 
     const email = normalizeEmail(rawEmail);
 
+    if (!mailByAddress.take(clientIp(req)) || !mailByAccount.take(`activation ${email}`)) {
+      res.status(429).json(tooMany(mailByAccount.minutes));
+      return;
+    }
+
     const user = await prisma.user.findUnique({ where: { email } });
 
     if (!user) {
@@ -368,6 +436,11 @@ export const requestPasswordReset = async (req: AuthRequest, res: Response): Pro
 
     const email = normalizeEmail(rawEmail);
 
+    if (!mailByAddress.take(clientIp(req)) || !mailByAccount.take(`reset ${email}`)) {
+      res.status(429).json(tooMany(mailByAccount.minutes));
+      return;
+    }
+
     const user = await prisma.user.findUnique({ where: { email } });
 
     // Always return success to prevent email enumeration
@@ -411,8 +484,8 @@ export const resetPassword = async (req: AuthRequest, res: Response): Promise<vo
       return;
     }
 
-    if (password.length < 6) {
-      res.status(400).json({ error: 'Password must be at least 6 characters' });
+    if (!isAcceptablePassword(password)) {
+      res.status(400).json(WEAK_PASSWORD);
       return;
     }
 
@@ -430,16 +503,17 @@ export const resetPassword = async (req: AuthRequest, res: Response): Promise<vo
       return;
     }
 
-    const hashedPassword = await bcrypt.hash(password, 10);
-
     await prisma.user.update({
       where: { id: user.id },
       data: {
-        password: hashedPassword,
+        ...(await newPassword(password)),
         passwordResetToken: null,
         passwordResetTokenExpiresAt: null,
       }
     });
+    // Tries at the old password no longer stand in the owner's way.
+    loginByAccount.forget(user.email);
+    loginByVisitor.forget(`${clientIp(req)} ${user.email}`);
 
     // Send confirmation email
     emailService.sendPasswordChangedEmail(user.email, user.name, localeOf(user.locale)).catch((err) => {
@@ -504,27 +578,54 @@ export const completeTeamTour = async (req: AuthRequest, res: Response): Promise
 
 export const updateProfile = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    const { name, password, emailDigest, locale } = req.body as UpdateProfileRequest & {
+    const { name, password, currentPassword, emailDigest, locale } = req.body as UpdateProfileRequest & {
       emailDigest?: boolean;
       locale?: string;
     };
-    const updateData: { name?: string; password?: string; emailDigest?: boolean; locale?: Locale } = {};
+    const updateData: Prisma.UserUpdateInput & { locale?: Locale } = {};
 
     if (name) updateData.name = name;
-    if (password) updateData.password = await bcrypt.hash(password, 10);
+    if (password) {
+      if (!isAcceptablePassword(password)) {
+        res.status(400).json(WEAK_PASSWORD);
+        return;
+      }
+      // A phone left signed in must not be enough to take the account over.
+      // Accounts made through Google set a password through "forgot password".
+      const visitor = `${clientIp(req)} ${req.user!.email}`;
+      if (!loginByVisitor.take(visitor)) {
+        res.status(429).json(tooMany(loginByVisitor.minutes));
+        return;
+      }
+      const { password: current } = await prisma.user.findUniqueOrThrow({
+        where: { id: req.user!.id },
+        select: { password: true },
+      });
+      if (typeof currentPassword !== 'string' || !(await bcrypt.compare(currentPassword, current))) {
+        // Not a 401: that would sign the app out.
+        res.status(400).json({ error: 'The current password is not right', code: 'WRONG_PASSWORD' });
+        return;
+      }
+      loginByVisitor.forget(visitor);
+      Object.assign(updateData, await newPassword(password));
+    }
     // Turning the round summary off is a plain false, so it cannot be tested for
     // truthiness the way the others are.
     if (typeof emailDigest === 'boolean') updateData.emailDigest = emailDigest;
     // The app sends the language the user switched to; an unknown one is ignored.
     if (typeof locale === 'string' && isLocale(locale)) updateData.locale = locale;
 
-    const user = await prisma.user.update({
+    const { sessionVersion, ...user } = await prisma.user.update({
       where: { id: req.user!.id },
       data: updateData,
-      select: { id: true, email: true, name: true, role: true, emailDigest: true, locale: true }
+      select: { id: true, email: true, name: true, role: true, emailDigest: true, locale: true, sessionVersion: true }
     });
 
-    res.json({ user: { ...user, manages: await getManagedCounts(user.id) } });
+    res.json({
+      user: { ...user, manages: await getManagedCounts(user.id) },
+      // The device that changed the password stays signed in.
+      ...(password && { token: signToken({ id: user.id, sessionVersion }) }),
+    });
   } catch (error) {
     console.error('Update profile error:', error);
     res.status(500).json({ error: 'Profile update failed' });
@@ -568,6 +669,10 @@ export const createUser = async (req: AuthRequest, res: Response): Promise<void>
 
     if (!rawEmail || !password || !name) {
       res.status(400).json({ error: 'Email, password, and name are required' });
+      return;
+    }
+    if (!isAcceptablePassword(password)) {
+      res.status(400).json(WEAK_PASSWORD);
       return;
     }
 
@@ -631,6 +736,10 @@ export const updateUser = async (req: AuthRequest, res: Response): Promise<void>
       res.status(404).json({ error: 'User not found' });
       return;
     }
+    if (password && !isAcceptablePassword(password)) {
+      res.status(400).json(WEAK_PASSWORD);
+      return;
+    }
 
     // Check if email is being changed and if it's already taken
     if (email && email !== existingUser.email) {
@@ -641,12 +750,12 @@ export const updateUser = async (req: AuthRequest, res: Response): Promise<void>
       }
     }
 
-    const updateData: { email?: string; password?: string; name?: string; role?: UpdateUserRequest['role']; active?: boolean } = {};
+    const updateData: Prisma.UserUpdateInput = {};
     if (email) updateData.email = email;
     if (name) updateData.name = name;
     if (role) updateData.role = role;
     if (typeof active === 'boolean') updateData.active = active;
-    if (password) updateData.password = await bcrypt.hash(password, 10);
+    if (password) Object.assign(updateData, await newPassword(password));
 
     const user = await prisma.user.update({
       where: { id: id },

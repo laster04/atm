@@ -22,7 +22,7 @@ import {
 
 // The public site, not this API's host: the frontend proxies this document
 // from its own domain, and every URL in it has to be on that domain.
-const siteUrl = (): string => (process.env.SITE_URL || 'https://www.atm-online.cz').replace(/\/+$/, '');
+const siteUrl = (): string => (process.env.SITE_URL || 'https://atm-online.cz').replace(/\/+$/, '');
 
 const escapeXml = (value: string): string =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
