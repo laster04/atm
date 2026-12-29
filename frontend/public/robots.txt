@@ -9,4 +9,4 @@ Disallow: /reset-password/
 Disallow: /invite/
 Disallow: /dochazka/
 
-Sitemap: https://www.atm-online.cz/sitemap.xml
+Sitemap: https://atm-online.cz/sitemap.xml

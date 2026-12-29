@@ -36,7 +36,7 @@ export const authenticate = async (
 
     const user = await prisma.user.findUnique({
       where: { id: decoded.userId },
-      select: { id: true, email: true, name: true, role: true, active: true, onboardingCompletedAt: true, teamTourCompletedAt: true, updatesSeenAt: true, locale: true }
+      select: { id: true, email: true, name: true, role: true, active: true, onboardingCompletedAt: true, teamTourCompletedAt: true, updatesSeenAt: true, locale: true, sessionVersion: true }
     });
 
     if (!user) {
@@ -49,7 +49,13 @@ export const authenticate = async (
       return;
     }
 
-    const { active: _active, ...authUser } = user;
+    // The password changed since this sign-in.
+    if ((decoded.v ?? 0) !== user.sessionVersion) {
+      res.status(401).json({ error: 'Session has ended. Please sign in again.' });
+      return;
+    }
+
+    const { active: _active, sessionVersion: _sessionVersion, ...authUser } = user;
     req.user = authUser;
     next();
   } catch (error) {
@@ -89,12 +95,13 @@ export const optionalAuth = async (
 
       const user = await prisma.user.findUnique({
         where: { id: decoded.userId },
-        select: { id: true, email: true, name: true, role: true, active: true }
+        select: { id: true, email: true, name: true, role: true, active: true, sessionVersion: true }
       });
 
-      // A deactivated account browses as a visitor.
-      if (user?.active) {
-        const { active: _active, ...authUser } = user;
+      // A deactivated account, or a sign-in from before a password change,
+      // browses as a visitor.
+      if (user?.active && (decoded.v ?? 0) === user.sessionVersion) {
+        const { active: _active, sessionVersion: _sessionVersion, ...authUser } = user;
         req.user = authUser;
       }
     }

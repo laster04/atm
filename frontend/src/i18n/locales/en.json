@@ -172,6 +172,7 @@
     }
   },
   "auth": {
+    "tooManyAttempts": "Too many attempts. Please try again in {{minutes}} minutes.",
     "login": {
       "title": "Login",
       "description": "Sign in to manage your sports season",

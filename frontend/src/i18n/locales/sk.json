@@ -172,6 +172,7 @@
     }
   },
   "auth": {
+    "tooManyAttempts": "Príliš veľa pokusov. Skúste to znova o {{minutes}} minút.",
     "login": {
       "title": "Prihlásenie",
       "description": "Prihláste sa a spravujte svoju športovú sezónu",

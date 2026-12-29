@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { Prisma, SupportCategory, SupportTicketStatus } from '@prisma/client';
 import prisma from '../config/database.js';
+import { clientIp } from '../utils/clientIp.js';
 import emailService from '../services/emailService.js';
 import { recordAudit } from '../services/audit/record.js';
 import { AuthRequest } from '../types/index.js';
@@ -114,7 +115,7 @@ export const createTicket = async (req: AuthRequest, res: Response): Promise<voi
       return;
     }
 
-    if (overRateLimit(req.ip ?? 'unknown')) {
+    if (overRateLimit(clientIp(req))) {
       res.status(429).json({ error: 'Too many messages. Please try again later.' });
       return;
     }

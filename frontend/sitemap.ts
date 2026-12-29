@@ -12,7 +12,7 @@ import { PUBLISHED } from './src/content/docs/index'
  *                      /api/sitemap.xml so it is served from this domain
  */
 
-const SITE_URL = (process.env.SITE_URL || 'https://www.atm-online.cz').replace(/\/+$/, '')
+const SITE_URL = (process.env.SITE_URL || 'https://atm-online.cz').replace(/\/+$/, '')
 
 // Public pages only. The record pages (/teams/:id, ...) come from the backend;
 // /docs is left out because it shows the same article as /docs/<first slug>.

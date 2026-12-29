@@ -172,6 +172,7 @@
     }
   },
   "auth": {
+    "tooManyAttempts": "Příliš mnoho pokusů. Zkuste to znovu za {{minutes}} minut.",
     "login": {
       "title": "Prihlaseni",
       "description": "Přihlaste se pro správu vaší sportovní sezóny",

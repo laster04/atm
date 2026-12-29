@@ -93,6 +93,9 @@ model User {
   activationTokenExpiresAt    DateTime? @map("activation_token_expires_at")
   passwordResetToken          String?   @unique @map("password_reset_token")
   passwordResetTokenExpiresAt DateTime? @map("password_reset_token_expires_at")
+  // Carried by every sign-in token and raised when the password changes, which
+  // ends the sign-ins from before.
+  sessionVersion              Int       @default(0) @map("session_version")
   // Opt-out for the round summary. Transactional mail (activation, password
   // reset, invitations) ignores it - that is post the account asked for.
   emailDigest                 Boolean   @default(true) @map("email_digest")

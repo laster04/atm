@@ -172,6 +172,7 @@
     }
   },
   "auth": {
+    "tooManyAttempts": "Zu viele Versuche. Versuch es in {{minutes}} Minuten noch einmal.",
     "login": {
       "title": "Einloggen",
       "description": "Logg dich ein, um deine Saison zu verwalten",

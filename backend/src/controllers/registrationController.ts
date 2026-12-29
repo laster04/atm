@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import { Response } from 'express';
 import { Prisma, Registration, RegistrationStatus } from '@prisma/client';
 import prisma from '../config/database.js';
+import { clientIp } from '../utils/clientIp.js';
 import { AuthRequest } from '../types/index.js';
 import { canManageSeason, canManageTournament } from '../services/access.js';
 import emailService, { type EmailBrand } from '../services/emailService.js';
@@ -413,7 +414,7 @@ export const submit = async (req: AuthRequest, res: Response): Promise<void> => 
       return;
     }
 
-    if (kind === 'tournament' && overRateLimit(req.ip ?? 'unknown')) {
+    if (kind === 'tournament' && overRateLimit(clientIp(req))) {
       res.status(429).json({ error: 'Too many applications. Please try again later.' });
       return;
     }
@@ -582,7 +583,7 @@ export const withdraw = async (req: AuthRequest, res: Response): Promise<void> =
 
 /** The application a status link points to, or null once it answered for it. */
 async function byStatusToken(req: AuthRequest, res: Response) {
-  if (overRateLimit(`status:${req.ip ?? 'unknown'}`, STATUS_RATE_LIMIT)) {
+  if (overRateLimit(`status:${clientIp(req)}`, STATUS_RATE_LIMIT)) {
     res.status(429).json({ error: 'Too many requests. Please try again later.' });
     return null;
   }

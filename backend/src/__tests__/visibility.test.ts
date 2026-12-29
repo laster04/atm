@@ -515,7 +515,8 @@ describe('the sitemap', () => {
     await setSeason('PUBLIC');
     await setSeries('PUBLIC');
     const xml = await sitemap();
-    expect(xml).toContain(`/leagues/${leagueId}</loc>`);
+    // Without www: that name has no DNS record.
+    expect(xml).toContain(`<loc>https://atm-online.cz/leagues/${leagueId}</loc>`);
     expect(xml).toContain(`/season-detail/${seasonId}</loc>`);
     expect(xml).toContain(`/teams/${teamId}</loc>`);
     expect(xml).toContain(`/players/${playerId}</loc>`);

@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { Prisma } from '@prisma/client';
 import prisma from '../config/database.js';
+import { clientIp } from '../utils/clientIp.js';
 import { AuthRequest } from '../types/index.js';
 
 /** Plans that are shown on the price list before they are on sale. */
@@ -89,7 +90,7 @@ export const registerPlanInterest = async (req: AuthRequest, res: Response): Pro
       return;
     }
 
-    if (overRateLimit(req.ip ?? 'unknown')) {
+    if (overRateLimit(clientIp(req))) {
       res.status(429).json({ error: 'Too many requests. Please try again later.' });
       return;
     }
