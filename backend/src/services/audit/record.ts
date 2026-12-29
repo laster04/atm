@@ -9,6 +9,8 @@ export type AuditAction =
   | 'REOPEN'
   // A game the two teams' matching results confirmed, without a person doing it.
   | 'AUTO_CONFIRM'
+  // A game confirmed with one team's result, because the other sent none within a day.
+  | 'DEADLINE_CONFIRM'
   // A scorer link for the game was handed out, or cancelled.
   | 'SCORER_LINK_CREATE'
   | 'SCORER_LINK_REVOKE';

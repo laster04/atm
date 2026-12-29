@@ -2,6 +2,7 @@ import dotenv from 'dotenv';
 import app from './app.js';
 import { startVatCheckRetry } from './jobs/vatCheckRetry.js';
 import { startFileSweep } from './jobs/fileSweep.js';
+import { startClaimDeadline } from './jobs/claimDeadline.js';
 
 dotenv.config();
 
@@ -13,3 +14,4 @@ app.listen(PORT, () => {
 });
 
 startFileSweep();
+startClaimDeadline();

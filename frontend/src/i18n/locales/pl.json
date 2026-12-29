@@ -883,6 +883,7 @@
         "CONFIRM": "Protokół zatwierdzony",
         "REOPEN": "Protokół ponownie otwarty",
         "AUTO_CONFIRM": "Zatwierdzono zgodnością drużyn",
+        "DEADLINE_CONFIRM": "Zatwierdzono po jednym dniu, wynik wysłała tylko jedna drużyna",
         "SCORER_LINK_CREATE": "Utworzono link dla protokolanta",
         "SCORER_LINK_REVOKE": "Anulowano link dla protokolanta",
         "unknownActor": "Usunięte konto"
@@ -3085,6 +3086,7 @@
         "CONFIRM": "Zatwierdzono",
         "REOPEN": "Ponownie otwarto",
         "AUTO_CONFIRM": "Zatwierdzone przez drużyny",
+        "DEADLINE_CONFIRM": "Zatwierdzone po jednym dniu",
         "SCORER_LINK_CREATE": "Link dla protokolanta",
         "SCORER_LINK_REVOKE": "Anulowano link dla protokolanta"
       },
@@ -3715,7 +3717,12 @@
     "sent": "Wynik wysłany",
     "sendError": "Nie udało się wysłać wyniku",
     "waitingThem": "Wynik wysłany. Czekamy, aż wyśle go {{team}}.",
+    "waitingThemUntil": "Wynik wysłany. Jeśli {{team}} nie wyśle swojego do {{until}}, liczy się twój.",
     "opponentSent": "{{team}} już wysłała wynik. Wyślij swój do porównania.",
+    "opponentSentUntil": "{{team}} już wysłała wynik. Wyślij swój do {{until}}, w przeciwnym razie liczy się ich wynik.",
+    "sendBy": "wyślij wynik do {{until}}",
+    "countsYours": "{{team}} nie wysłała wyniku w ciągu jednego dnia, więc liczy się twój.",
+    "countsTheirs": "W ciągu jednego dnia nie wysłano od was wyniku, więc liczy się ten, który wysłała {{team}}. Jeśli się nie zgadza, napisz do menedżera sezonu.",
     "theirScore": "{{team}} zgłasza {{score}}",
     "goalsMismatch": "Gole twoich zawodników dają razem {{sum}}, a twój wynik to {{score}}.",
     "awaitingResult": "Czeka na wynik",
@@ -3736,7 +3743,7 @@
     },
     "setting": {
       "title": "Wyniki od drużyn",
-      "on": "Gdy obie drużyny wyślą taki sam wynik, mecz zatwierdzi się sam",
+      "on": "Gdy obie drużyny wyślą taki sam wynik, mecz zatwierdzi się sam. Jeśli wyśle go tylko jedna, zacznie się liczyć po jednym dniu.",
       "off": "Drużyny wysyłają wyniki, każdy mecz zatwierdzasz ty",
       "saveError": "Nie udało się zapisać ustawienia"
     }
@@ -4299,7 +4306,7 @@
       "nilNil": "Skończyło się 0:0",
       "send": "Wyślij wynik {{score}}",
       "resend": "Wyślij poprawiony wynik {{score}}",
-      "sendHint": "Gdy {{team}} wyśle taki sam, mecz zostanie zatwierdzony.",
+      "sendHint": "Gdy {{team}} wyśle taki sam, mecz zostanie zatwierdzony. Jeśli przez jeden dzień nie wyśle żadnego, liczy się twój.",
       "saveOnly": "Tylko zapisz skład, wynik wyślij później",
       "saveLineup": "Zapisz skład",
       "lineupSaved": "Skład zapisany",
@@ -4494,6 +4501,7 @@
       "AGREED": "Obie drużyny wysłały {{score}}",
       "CONFIRM": "Wynik {{score}} czeka na zatwierdzenie",
       "WAITING": "Wynik wysłała tylko drużyna {{team}}",
+      "WAITING_UNTIL": "Wynik wysłała tylko drużyna {{team}}, liczy się od {{until}}",
       "MISSING": "Brakuje wyniku"
     },
     "tasks": {
@@ -4559,7 +4567,8 @@
       "claims": {
         "different": "Drużyny wysłały różne wyniki",
         "same": "Drużyny wysłały wynik",
-        "one": "Wynik wysłała jedna drużyna"
+        "one": "Wynik wysłała jedna drużyna",
+        "counts": "Jeśli druga drużyna nic nie wyśle do {{until}}, liczy się ten wynik. Możesz go też zatwierdzić od razu."
       },
       "pickClaim": "Dotknij, aby go użyć, albo ustaw wynik niżej.",
       "conflict": "Przy meczu wpisany jest inny wynik.",
@@ -4589,8 +4598,10 @@
         "send": "Obie drużyny wyślą wynik.",
         "agree": "Jeśli się zgadzają, mecz zatwierdzi się sam, a tabela się przeliczy.",
         "agreeManual": "Jeśli się zgadzają, wystarczy zatwierdzić wynik.",
+        "alone": "Jeśli wyśle go tylko jedna drużyna, zacznie się liczyć po jednym dniu.",
         "disagree": "Jeśli się nie zgadzają, mecz znajdziesz na ekranie Start w części Czeka na ciebie.",
         "enter": "Wynik wpiszesz na tej stronie.",
+        "enterOrOne": "Jeśli wyśle go {{team}}, zacznie się liczyć po jednym dniu.",
         "table": "Mecz się zamknie, a tabela od razu się przeliczy."
       },
       "willNotPlay": "Mecz się nie odbędzie",
@@ -4674,7 +4685,7 @@
     },
     "settings": {
       "whoSees": "Kto widzi sezon",
-      "autoConfirm": "Zatwierdzaj zgodne wyniki",
+      "autoConfirm": "Zatwierdzaj wyniki automatycznie",
       "web": "W sieci",
       "publicPageHint": "Jak sezon widzą inni",
       "guideHint": "Przewodnik dla menedżera sezonu",

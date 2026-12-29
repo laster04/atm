@@ -11,7 +11,7 @@ import PartScoresEditor, { initialParts, toPartScores, type PartDraft } from '@/
 import { card, DayTile, IconRow, lineButton, mainButton, rows, Section, softButton } from '@/components/manager/ui';
 import { useGoBack } from '@/hooks';
 import ConfirmDialog from '@/pages/Admin/components/list/ConfirmDialog';
-import { formatGameTime, formatDateShort } from '@/utils/date';
+import { formatDateShort, formatGameDateTime, formatGameTime } from '@/utils/date';
 import { formatParts, partsWon, profileFor } from '@/utils/sportProfiles';
 import { hasStarted, isPlayed, teamsAgree, teamsReport } from '../seasonGames';
 import { useSeason } from '../workspace';
@@ -180,6 +180,7 @@ function Match({ game, onBack }: { game: Game; onBack: () => void }) {
 	const teamClaims = entering && !profile.scoreIsPartsWon && reported && reported.claims.length > 0 && (
 		<Section title={t(`seasonHub.match.claims.${reported.state === 'WAITING' ? 'one' : reported.state === 'DISAGREE' ? 'different' : 'same'}`)}>
 			{!derived && <p className="text-sm text-subtle-foreground">{t('seasonHub.match.pickClaim')}</p>}
+			{reported.deadline && <p className="text-sm text-subtle-foreground">{t('seasonHub.match.claims.counts', { until: formatGameDateTime(reported.deadline, i18n.language) })}</p>}
 			{reported.state === 'CONFLICTS_WITH_GAME' && <p className="text-sm text-subtle-foreground">{t('seasonHub.match.conflict')}</p>}
 			{[game.homeTeam, game.awayTeam].map((team) => {
 				const claim = team && claimOf(team.id);
@@ -314,11 +315,22 @@ function Match({ game, onBack }: { game: Game; onBack: () => void }) {
 	);
 
 	// Two managers have to be there to agree on a score.
-	const bothSend = teamsReport(sport) && [game.homeTeamId, game.awayTeamId]
-		.every((id) => teams.find((team) => team.id === id)?.managerId);
-	const afterwards = bothSend
-		? [t('seasonHub.match.after.send'), t(season.autoConfirmAgreed !== false ? 'seasonHub.match.after.agree' : 'seasonHub.match.after.agreeManual'), t('seasonHub.match.after.disagree')]
-		: [t('seasonHub.match.after.enter'), t('seasonHub.match.after.table')];
+	const reporting = teamsReport(sport)
+		? [game.homeTeamId, game.awayTeamId].flatMap((id) => teams.find((team) => team.id === id && team.managerId) ?? [])
+		: [];
+	const autoConfirm = season.autoConfirmAgreed !== false;
+	const afterwards = reporting.length === 2
+		? [
+			t('seasonHub.match.after.send'),
+			t(autoConfirm ? 'seasonHub.match.after.agree' : 'seasonHub.match.after.agreeManual'),
+			...(autoConfirm ? [t('seasonHub.match.after.alone')] : []),
+			t('seasonHub.match.after.disagree'),
+		]
+		: [
+			t('seasonHub.match.after.enter'),
+			...(autoConfirm && reporting.length === 1 ? [t('seasonHub.match.after.enterOrOne', { team: reporting[0].name })] : []),
+			t('seasonHub.match.after.table'),
+		];
 
 	const callOff = !archived && !confirmed && !cancelled && (
 		<div className={rows}>

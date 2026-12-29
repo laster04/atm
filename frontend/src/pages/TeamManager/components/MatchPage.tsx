@@ -157,14 +157,14 @@ export default function MatchPage() {
 	const claimStatus = (() => {
 		if (!claims) return '';
 		if (claims.block === 'CONFIRMED') {
+			if (claims.state === 'CONFIRMED_BY_ONE') return t(ownClaim ? 'resultClaim.countsYours' : 'resultClaim.countsTheirs', { team: opponentName });
 			return claims.state === 'CONFIRMED' ? t('resultClaim.state.CONFIRMED') : t('resultClaim.block.CONFIRMED');
 		}
 		if (claims.block) return t(`resultClaim.block.${claims.block}`);
 		if (!claims.state) return claims.autoConfirm ? t('teamHub.match.sendHint', { team: opponentName }) : t('resultClaim.hintManual');
 		if (claims.state === 'WAITING') {
-			return ownClaim
-				? t('resultClaim.waitingThem', { team: opponentName })
-				: t('resultClaim.opponentSent', { team: opponentName });
+			const until = formatGameDateTime(claims.deadline, i18n.language);
+			return t(`resultClaim.${ownClaim ? 'waitingThem' : 'opponentSent'}${until ? 'Until' : ''}`, { team: opponentName, until });
 		}
 		return t(`resultClaim.state.${claims.state}`);
 	})();

@@ -39,6 +39,34 @@ export const updatesLocale = (language: string | undefined): UpdatesLocale =>
 
 export const RELEASES: ReleaseNote[] = [
 	{
+		slug: 'vysledek-od-jednoho-tymu',
+		releasedAt: '2026-12-30',
+		areas: ['league', 'team'],
+		docs: ['sprava-sezony'],
+		content: {
+			cs: {
+				title: 'Výsledek od jednoho týmu platí po jednom dni',
+				summary: 'Když druhý tým výsledek nepošle, zápas už nezůstane viset bez výsledku.',
+				items: [
+					'Jakmile jeden tým pošle výsledek, druhý má na svůj jeden den. Když ho nepošle, platí ten první a tabulka se přepočítá.',
+					'Oba týmy i správce sezóny u zápasu vidí, do kdy se čeká.',
+					'Když se výsledky liší, rozhoduje dál správce sezóny. Potvrzený zápas může znovu otevřít a opravit.',
+					'Platí to v sezónách, kde se výsledky potvrzují samy. Vypnete to v nastavení sezóny.',
+				],
+			},
+			en: {
+				title: 'A score from one team counts after a day',
+				summary: 'When the other team sends nothing, the game no longer stays without a result.',
+				items: [
+					'Once one team sends a score, the other has one day to send its own. If it does not, the first one counts and the table updates.',
+					'Both teams and the season manager see on the game how long there is left.',
+					'When the scores differ, the season manager still decides, and can reopen and correct a confirmed game.',
+					'This applies in seasons that confirm results automatically. You can turn it off in the season settings.',
+				],
+			},
+		},
+	},
+	{
 		slug: 'nova-sprava-sezony',
 		releasedAt: '2026-12-29',
 		areas: ['league', 'fixes'],
