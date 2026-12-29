@@ -33,11 +33,39 @@ export interface RoadmapItem {
 	content: Record<UpdatesLocale, { title: string; summary: string }>;
 }
 
-/** Release notes exist in Czech and English; a Slovak reader gets the Czech ones. */
+/** Release notes exist in Czech and English; a Slovak reader gets the Czech ones, a German reader the English ones. */
 export const updatesLocale = (language: string | undefined): UpdatesLocale =>
 	languageOf(language)?.content ?? 'en';
 
 export const RELEASES: ReleaseNote[] = [
+	{
+		slug: 'nemcina',
+		releasedAt: '2026-12-30',
+		areas: ['league', 'team', 'tournaments', 'public'],
+		docs: [],
+		content: {
+			cs: {
+				title: 'ATM v němčině',
+				summary: 'Celou aplikaci teď můžete používat německy, včetně e-mailů.',
+				items: [
+					'Deutsch v nabídce jazyků v záhlaví i v patičce.',
+					'Pozvánku pro správce můžete poslat německy.',
+					'Widget s tabulkou a zápasy pro web ligy nebo klubu umí i německy.',
+					'Nápovědu a novinky zatím čtenáři v němčině dostanou anglicky.',
+				],
+			},
+			en: {
+				title: 'ATM in German',
+				summary: 'You can now use the whole app in German, e-mails included.',
+				items: [
+					'Deutsch in the language menu in the header and footer.',
+					'You can send a manager invitation in German.',
+					'The standings and games widget for a league or club website can show German too.',
+					'German readers get help articles and release notes in English for now.',
+				],
+			},
+		},
+	},
 	{
 		slug: 'vysledek-od-jednoho-tymu',
 		releasedAt: '2026-12-30',
@@ -675,8 +703,8 @@ export const ROADMAP: RoadmapItem[] = [
 		status: 'IN_DEVELOPMENT',
 		areas: ['league', 'team', 'tournaments', 'public'],
 		content: {
-			cs: { title: 'Polština a němčina', summary: 'Aplikace a e-maily v dalších dvou jazycích.' },
-			en: { title: 'Polish and German', summary: 'The app and its e-mails in two more languages.' },
+			cs: { title: 'Polština', summary: 'Aplikace a e-maily v dalším jazyce.' },
+			en: { title: 'Polish', summary: 'The app and its e-mails in one more language.' },
 		},
 	},
 	{

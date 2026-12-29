@@ -13,7 +13,7 @@ Registered in `src/i18n/languages.ts`. Each entry has a `live` flag:
 | English  | `en.json` | live, bundled                              |
 | Slovak   | `sk.json` | live since 9 Nov 2026                      |
 | Polish   | `pl.json` | translated, waiting for the owner's check  |
-| German   | `de.json` | translated, waiting for the owner's check  |
+| German   | `de.json` | live since 30 Dec 2026                     |
 
 Languages other than Czech and English load on demand (`LOADERS` in
 `src/i18n/index.ts`). A missing key falls back along the entry's `fallback`
