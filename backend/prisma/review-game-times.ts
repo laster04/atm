@@ -15,10 +15,8 @@
  *
  *   npx tsx prisma/review-game-times.ts
  */
-import { PrismaClient } from '@prisma/client';
+import prisma from '../src/config/database.js';
 import { APP_TIME_ZONE } from '../src/utils/time.js';
-
-const prisma = new PrismaClient();
 
 const asInstant = new Intl.DateTimeFormat('cs-CZ', {
   timeZone: APP_TIME_ZONE,

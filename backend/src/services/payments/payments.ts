@@ -31,6 +31,7 @@ import {
   PRODUCT_BAND,
   runningLeaguePlan,
 } from '../plans/leaguePlan.js';
+import { inBackground } from '../../utils/background.js';
 
 /**
  * Buying a plan for a tournament (celek B3): the organiser picks a plan, ATM
@@ -540,7 +541,7 @@ export async function leaguePlanView(leagueId: string, viewerLocale?: string) {
  * their language, naming the QR format their country most likely uses.
  */
 export function sendPaymentInstructions(payment: PaymentWithRelations): void {
-  void (async () => {
+  inBackground((async () => {
     if (!payment.payerId) return;
     const payer = await prisma.user.findUnique({ where: { id: payment.payerId }, select: { email: true, name: true, locale: true } });
     const view = paymentView(payment);
@@ -567,5 +568,5 @@ export function sendPaymentInstructions(payment: PaymentWithRelations): void {
       method,
       path,
     });
-  })().catch((error) => console.error('Payment instructions email error:', error));
+  })(), 'Payment instructions email error');
 }

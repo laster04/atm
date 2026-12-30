@@ -5,6 +5,7 @@ import { clientIp } from '../utils/clientIp.js';
 import emailService from '../services/emailService.js';
 import { recordAudit } from '../services/audit/record.js';
 import { AuthRequest } from '../types/index.js';
+import { inBackground } from '../utils/background.js';
 
 const CATEGORIES = Object.values(SupportCategory);
 const STATUSES = Object.values(SupportTicketStatus);
@@ -144,14 +145,14 @@ export const createTicket = async (req: AuthRequest, res: Response): Promise<voi
       throw error;
     }
 
-    notify({
+    inBackground(notify({
       id: ticket.id,
       category: ticket.category,
       subject: ticket.subject,
       message: ticket.message,
       email: ticket.email,
       senderName: req.user?.name ?? null,
-    }).catch((error) => console.error('Support notification error:', error));
+    }), 'Support notification error');
 
     res.status(201).json({ received: true, id: ticket.id });
   } catch (error) {

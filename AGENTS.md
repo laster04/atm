@@ -16,7 +16,7 @@ Sport Season Scheduling app — manage sports seasons, teams, players, games, an
 Backend (from `backend/`):
 ```bash
 npm run dev          # dev server, tsx watch, port 3001
-npm run build        # tsc + prisma generate + prisma migrate deploy
+npm run build        # prisma generate + tsc + prisma migrate deploy
 npm start             # run compiled dist/
 npm test              # jest (backend/src/__tests__/*.test.ts)
 npm run db:migrate    # prisma migrate dev

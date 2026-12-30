@@ -4,6 +4,7 @@ import prisma from '../config/database.js';
 import emailService from './emailService.js';
 import { normalizeEmail } from '../utils/email.js';
 import { localeOf } from '../i18n/index.js';
+import { inBackground } from '../utils/background.js';
 
 /**
  * Inviting someone to manage a team or a league, or a player to take their
@@ -160,7 +161,7 @@ export const createInvite = async (params: {
   });
 
   const invite = (await findInvite({ id: created.id }))!;
-  sendInviteEmail(invite, token).catch((err) => console.error('Failed to send invitation:', err));
+  inBackground(sendInviteEmail(invite, token), 'Failed to send invitation');
   return { invite: toInviteSummary(invite), link: inviteLink(token) };
 };
 
@@ -179,7 +180,7 @@ export const resendInvite = async (id: string) => {
     data: { tokenHash, expiresAt: expiryFromNow(), sentAt: new Date() },
   });
   const invite = (await findInvite({ id }))!;
-  sendInviteEmail(invite, token).catch((err) => console.error('Failed to resend invitation:', err));
+  inBackground(sendInviteEmail(invite, token), 'Failed to resend invitation');
   return { invite: toInviteSummary(invite), link: inviteLink(token) };
 };
 

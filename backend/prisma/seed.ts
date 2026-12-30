@@ -1,7 +1,5 @@
-import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
-
-const prisma = new PrismaClient();
+import prisma from '../src/config/database.js';
 
 async function main() {
   const password = await bcrypt.hash('password123', 10);
@@ -23,8 +21,7 @@ async function main() {
     create: {
       email: 'seasonmanager@example.com',
       password,
-      name: 'Season Manager',
-      role: 'SEASON_MANAGER'
+      name: 'Season Manager'
     }
   });
 
@@ -34,8 +31,7 @@ async function main() {
     create: {
       email: 'teammanager@example.com',
       password,
-      name: 'Team Manager',
-      role: 'TEAM_MANAGER'
+      name: 'Team Manager'
     }
   });
 

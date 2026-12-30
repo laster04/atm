@@ -18,6 +18,7 @@ import {
   type TeamAllowance,
 } from '../services/plans/tournamentPlan.js';
 import { assertSeasonTeamSlot, SeasonTeamLimitError, seasonTeamLimitBody } from '../services/plans/leaguePlan.js';
+import { inBackground } from '../utils/background.js';
 
 type Kind = 'season' | 'tournament';
 
@@ -474,7 +475,7 @@ export const submit = async (req: AuthRequest, res: Response): Promise<void> => 
         brand: competition.brand,
       })
       .catch((error) => console.error('Registration receipt email error:', error));
-    void Promise.all([managersOrAdmins(competition), capacityOf(competition)])
+    inBackground(Promise.all([managersOrAdmins(competition), capacityOf(competition)])
       .then(([recipients, capacity]) => Promise.all(recipients.map(({ email: to, locale: managerLocale }) => emailService.sendRegistrationNoticeEmail({
         to,
         locale: managerLocale,
@@ -486,8 +487,7 @@ export const submit = async (req: AuthRequest, res: Response): Promise<void> => 
         waitlisted,
         capacity,
         link: inboxLink(competition),
-      }))))
-      .catch((error) => console.error('Registration notice email error:', error));
+      })))), 'Registration notice email error');
 
     res.status(201).json({ ...view(registration), statusLink: link });
   } catch (error) {
@@ -545,7 +545,7 @@ async function withdrawRegistration(registration: Registration, res: Response): 
   });
 
   if (registration.status === 'PENDING') {
-    void (async () => {
+    inBackground((async () => {
       const competition = await competitionOfWindow(registration.windowId);
       if (!competition) return;
       const capacity = await capacityOf(competition);
@@ -560,7 +560,7 @@ async function withdrawRegistration(registration: Registration, res: Response): 
         capacity,
         link: inboxLink(competition),
       })));
-    })().catch((error) => console.error('Registration withdrawn email error:', error));
+    })(), 'Registration withdrawn email error');
   }
 
   res.json(view(updated));
