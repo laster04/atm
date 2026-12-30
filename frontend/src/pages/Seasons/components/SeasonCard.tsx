@@ -6,6 +6,7 @@ import { SeasonStatus, type Season } from '@types';
 import { SeasonStatusBadge, VisibilityBadge } from '@/components/public';
 import { seasonGameCount } from '@/utils/season';
 import { strictest } from '@/utils/visibility';
+import LeagueLogo from '@/components/LeagueLogo';
 import ApplicationsOpenBadge from '@/components/registrations/ApplicationsOpenBadge';
 
 /** The accent stripe reads status at a glance across a grid of cards. */
@@ -38,9 +39,12 @@ export default function SeasonCard({ season }: { season: Season }) {
 			/>
 
 			<div className="relative flex items-start justify-between gap-3">
-				<div className="flex flex-col gap-1">
-					<h2 className="text-2xl font-extrabold leading-tight tracking-tight">{season.league?.name ?? season.name}</h2>
-					{season.league && <p className="text-sm text-subtle-foreground">{season.name}</p>}
+				<div className="flex min-w-0 items-center gap-3 sm:gap-3.5">
+					<LeagueLogo name={season.league?.name ?? season.name} logo={season.league?.logo} />
+					<div className="flex min-w-0 flex-col gap-1">
+						<h2 className="text-xl font-extrabold leading-tight tracking-tight sm:text-2xl">{season.league?.name ?? season.name}</h2>
+						{season.league && <p className="text-sm text-subtle-foreground">{season.name}</p>}
+					</div>
 				</div>
 				<div className="flex shrink-0 flex-col items-end gap-1.5">
 					<SeasonStatusBadge status={season.status} archived={!!season.archivedAt} />

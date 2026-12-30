@@ -42,7 +42,11 @@ export const getSitemap = async (_req: Request, res: Response): Promise<void> =>
   try {
     const [leagues, seasons, teams, players, series, tournaments] = await Promise.all([
       prisma.league.findMany({ where: listedLeagueWhere(undefined), select }),
-      prisma.season.findMany({ where: listedSeasonWhere(undefined), select }),
+      prisma.season.findMany({
+        where: listedSeasonWhere(undefined),
+        // A result changes the season's page, not the season itself.
+        select: { ...select, games: { select: { updatedAt: true }, orderBy: { updatedAt: 'desc' }, take: 1 } },
+      }),
       prisma.team.findMany({ where: listedTeamWhere(undefined), select }),
       prisma.player.findMany({ where: listedPlayerWhere(undefined), select }),
       prisma.tournamentSeries.findMany({ where: listedSeriesWhere(undefined), select }),
@@ -51,7 +55,10 @@ export const getSitemap = async (_req: Request, res: Response): Promise<void> =>
 
     const entries: Entry[] = [
       ...leagues.map(r => ({ path: `/leagues/${r.id}`, updatedAt: r.updatedAt })),
-      ...seasons.map(r => ({ path: `/season-detail/${r.id}`, updatedAt: r.updatedAt })),
+      ...seasons.map(r => ({
+        path: `/season-detail/${r.id}`,
+        updatedAt: r.games[0] && r.games[0].updatedAt > r.updatedAt ? r.games[0].updatedAt : r.updatedAt,
+      })),
       ...teams.map(r => ({ path: `/teams/${r.id}`, updatedAt: r.updatedAt })),
       ...players.map(r => ({ path: `/players/${r.id}`, updatedAt: r.updatedAt })),
       ...series.map(r => ({ path: `/tournaments/${r.id}`, updatedAt: r.updatedAt })),

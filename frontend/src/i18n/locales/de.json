@@ -291,6 +291,11 @@
     "archived": "Archiviert"
   },
   "seasonDetail": {
+    "seo": {
+      "title": "{{name}} – Tabelle, Ergebnisse und Spielplan",
+      "description": "{{name}}: aktuelle Tabelle, Ergebnisse und Spielplan.",
+      "playing": "Es spielen: {{teams}}."
+    },
     "loading": "Saison wird geladen…",
     "notFound": "Saison nicht gefunden.",
     "backToSeasons": "Zurück zu den Saisons",

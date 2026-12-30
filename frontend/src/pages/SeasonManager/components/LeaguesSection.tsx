@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { AxiosError } from 'axios';
 import { leagueApi } from '@/services/api';
 import type { League, Season } from '@types';
+import LeagueLogo from '@/components/LeagueLogo';
 import { VisibilityBadge } from '@/components/public';
 import LeagueFormModal, { type LeagueFormData } from '@/pages/Admin/components/leagues/LeagueFormModal';
 import { SEASON_ACCENT } from './util';
@@ -79,6 +80,7 @@ export default function LeaguesSection({ leagues, seasons, onChange }: LeaguesSe
 						const count = seasonCount(league);
 						return (
 							<div key={league.id} className="flex items-center gap-3 px-3 py-2.5">
+								<LeagueLogo name={league.name} logo={league.logo} className="size-9 rounded-lg text-sm" />
 								<span className="flex min-w-0 flex-1 flex-col gap-0.5">
 									<span className="flex items-center gap-2">
 										<span className="truncate text-[14.5px] font-semibold">{league.name}</span>

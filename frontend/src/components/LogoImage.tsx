@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 
 interface LogoImageProps {
 	src: string | null | undefined;
@@ -6,10 +6,11 @@ interface LogoImageProps {
 	fallback: ReactNode;
 	alt?: string;
 	className?: string;
+	style?: CSSProperties;
 }
 
-export default function LogoImage({ src, fallback, alt = '', className }: LogoImageProps) {
+export default function LogoImage({ src, fallback, alt = '', className, style }: LogoImageProps) {
 	const [failed, setFailed] = useState<string | null>(null);
 	if (!src || src === failed) return <>{fallback}</>;
-	return <img src={src} alt={alt} className={className} onError={() => setFailed(src)} />;
+	return <img src={src} alt={alt} className={className} style={style} onError={() => setFailed(src)} />;
 }

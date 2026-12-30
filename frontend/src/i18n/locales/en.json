@@ -291,6 +291,11 @@
     "archived": "Archived"
   },
   "seasonDetail": {
+    "seo": {
+      "title": "{{name}} – standings, results and schedule",
+      "description": "{{name}}: current standings, results and schedule.",
+      "playing": "Teams: {{teams}}."
+    },
     "loading": "Loading season...",
     "notFound": "Season not found.",
     "backToSeasons": "Back to Seasons",

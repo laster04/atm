@@ -291,6 +291,11 @@
     "archived": "Zarchiwizowany"
   },
   "seasonDetail": {
+    "seo": {
+      "title": "{{name}} – tabela, wyniki i terminarz",
+      "description": "{{name}}: aktualna tabela, wyniki i terminarz meczów.",
+      "playing": "Grają: {{teams}}."
+    },
     "loading": "Ładowanie sezonu...",
     "notFound": "Nie znaleziono sezonu.",
     "backToSeasons": "Wróć do sezonów",

@@ -53,6 +53,7 @@ export default function LeagueDetailScreen() {
         title={league.name}
         subtitle={league.description || undefined}
         sport={league.sportType}
+        logo={league.logo}
         crumbs={[
           { label: t('public.nav.home'), to: '/' },
           { label: t('public.nav.leagues'), to: '/leagues' },

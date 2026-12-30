@@ -2,12 +2,14 @@ import http from 'node:http'
 import { readFileSync } from 'node:fs'
 import compression from 'compression'
 import handler from 'serve-handler'
+import { seasonPages } from './seo.mjs'
 
 /**
  * Serves the built app the way `serve -s dist` did - same serve-handler, same
  * dist/serve.json, every unknown path falling back to index.html - plus one
  * route `serve` cannot do: /sitemap-data.xml, fetched from the backend so the
- * data sitemap lives on this domain, as Search Console requires.
+ * data sitemap lives on this domain, as Search Console requires. Season pages
+ * are sent with the season written into them, see seo.mjs.
  *
  * Only the embedded widget (/embed/...) may be shown inside other websites;
  * every other page refuses to be framed, so no one can lay the app under a
@@ -46,6 +48,14 @@ async function dataSitemap(res) {
 // to the '**' fallback as well, so widget paths are answered here directly.
 const embedHtml = readFileSync(`${PUBLIC}/embed.html`)
 
+// Season pages go out with their own title, description and picture.
+const seasonPage = seasonPages({
+  html: readFileSync(`${PUBLIC}/index.html`, 'utf8'),
+  texts: JSON.parse(readFileSync(`${PUBLIC}/seo.json`, 'utf8')),
+  api: API_URL,
+  site: (process.env.SITE_URL || 'https://atm-online.cz').replace(/\/+$/, ''),
+})
+
 const compress = compression()
 
 function badRequest(res) {
@@ -67,7 +77,7 @@ function pathnameOf(req) {
 
 http
   .createServer((req, res) => {
-    compress(req, res, () => {
+    compress(req, res, async () => {
       const pathname = pathnameOf(req)
       if (pathname === null) {
         badRequest(res)
@@ -86,6 +96,12 @@ http
       }
       if (pathname === '/sitemap-data.xml') {
         void dataSitemap(res)
+        return
+      }
+      const page = await seasonPage(pathname, req)
+      if (page !== null) {
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', Vary: 'Accept-Language' })
+        res.end(page)
         return
       }
       handler(req, res, config).catch((error) => {
