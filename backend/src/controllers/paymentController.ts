@@ -17,6 +17,7 @@ import {
   type OfferPlan,
   type PaymentWithRelations,
 } from '../services/payments/payments.js';
+import { inBackground } from '../utils/background.js';
 
 /** The organiser's side of buying a plan. Tournament access is checked by the routes. */
 
@@ -58,7 +59,7 @@ export const getOffers = async (req: AuthRequest, res: Response): Promise<void> 
 
 /** Tells every active admin a transfer is coming, so they watch the account for it. */
 const notifyAdmins = (payment: PaymentWithRelations): void => {
-  void (async () => {
+  inBackground((async () => {
     const admins = await prisma.user.findMany({ where: { role: 'ADMIN', active: true }, select: { email: true } });
     const view = paymentView(payment);
     await Promise.all(admins.map((admin) => emailService.sendPaymentNoticeEmail({
@@ -70,7 +71,7 @@ const notifyAdmins = (payment: PaymentWithRelations): void => {
       amount: view.amount,
       currency: view.currency,
     })));
-  })().catch((error) => console.error('Payment notice email error:', error));
+  })(), 'Payment notice email error');
 };
 
 /** POST /api/tournaments/:id/payments { plan, currency, immediateStart } */

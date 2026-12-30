@@ -6,6 +6,7 @@ import request from 'supertest';
 import bcrypt from 'bcryptjs';
 import app from '../app.js';
 import prisma from '../config/database.js';
+import { backgroundDone } from '../utils/background.js';
 import emailService from '../services/emailService.js';
 import { resetRegistrationRateLimit } from '../controllers/registrationController.js';
 import { czechIban, czechLocal, normaliseBic, normaliseIban, spdString, suggestedMethod, transferMessage, type PaymentAccount } from '../services/payments/account.js';
@@ -236,7 +237,7 @@ describe('paying for a plan', () => {
     expect(paid.body.variableSymbol).toBeGreaterThanOrEqual(2026000001);
     expect(paid.body.qr.SPD).toContain(`X-VS:${paid.body.variableSymbol}`);
     expect(paid.body.transfer).toMatchObject({ amount: '690.00', currency: 'CZK', iban: TEST_ACCOUNTS.CZK.iban, variableSymbol: paid.body.variableSymbol });
-    await new Promise((resolve) => setTimeout(resolve, 100));
+    await backgroundDone();
     expect(notices).toHaveBeenCalledWith(expect.objectContaining({ to: admin.email, variableSymbol: paid.body.variableSymbol }));
     expect(instructions).toHaveBeenCalledWith(expect.objectContaining({
       to: organiser.email, method: 'SPD', currency: 'CZK', amount: '690.00', variableSymbol: paid.body.variableSymbol,

@@ -11,6 +11,7 @@ import {
   PaymentError,
   type PaymentWithRelations,
 } from '../services/payments/payments.js';
+import { inBackground } from '../utils/background.js';
 
 const SORTABLE = ['createdAt', 'variableSymbol', 'amount'] as const;
 const STATUSES = Object.values(PaymentStatus);
@@ -122,7 +123,7 @@ const decide = (action: 'confirm' | 'cancel') => async (req: AuthRequest, res: R
   // Each confirmed payment's document goes to its payer once the confirmation is committed.
   if (action === 'confirm') {
     for (const id of done) {
-      void deliverTaxDocument(id).catch((error) => console.error('Tax document delivery error:', error));
+      inBackground(deliverTaxDocument(id), 'Tax document delivery error');
     }
   }
   res.json({ done, skipped });

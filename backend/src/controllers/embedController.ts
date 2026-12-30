@@ -11,6 +11,7 @@ import {
   tournamentTables,
   type EmbedKind,
 } from '../services/embed/data.js';
+import { inBackground } from '../utils/background.js';
 
 /**
  * The embedded widget's data (celek I): read-only, no account, no cookies.
@@ -79,7 +80,7 @@ const handler = (view: View) => async (req: Request<PathParams>, res: Response):
     const results = req.query.results === '1';
 
     // The widget asks to be counted once per page load, telling which site it sits on.
-    if (req.query.count === '1') void countView(kind, id, siteOf(req.query.site));
+    if (req.query.count === '1') inBackground(countView(kind, id, siteOf(req.query.site)), 'Embed view count error');
 
     const key = JSON.stringify([view, kind, id, team, group, limit, results]);
     const hit = cache.get(key);

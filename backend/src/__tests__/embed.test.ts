@@ -2,6 +2,7 @@ import request from 'supertest';
 import bcrypt from 'bcryptjs';
 import app from '../app.js';
 import prisma from '../config/database.js';
+import { backgroundDone } from '../utils/background.js';
 import { resetEmbedState, siteOf } from '../controllers/embedController.js';
 
 const stamp = Date.now();
@@ -152,7 +153,7 @@ describe('counting views', () => {
     expect(first.headers['set-cookie']).toBeUndefined();
     await load('www.hc-example.cz');
     await load('liga.example.com');
-    await new Promise((resolve) => setTimeout(resolve, 200));
+    await backgroundDone();
 
     const rows = await prisma.embedView.findMany({ where: { competitionId: id }, orderBy: { site: 'asc' } });
     expect(rows.map((row) => [row.site, row.views])).toEqual([['liga.example.com', 1], ['www.hc-example.cz', 2]]);

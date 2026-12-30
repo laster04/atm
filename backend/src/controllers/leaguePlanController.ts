@@ -15,6 +15,7 @@ import {
   type LeagueOfferKind,
   type PaymentWithRelations,
 } from '../services/payments/payments.js';
+import { inBackground } from '../utils/background.js';
 
 /**
  * The League plan: the league manager's view and payment (league access is
@@ -45,7 +46,7 @@ export const getLeaguePlan = async (req: AuthRequest, res: Response): Promise<vo
 };
 
 const notifyAdmins = (payment: PaymentWithRelations): void => {
-  void (async () => {
+  inBackground((async () => {
     const admins = await prisma.user.findMany({ where: { role: 'ADMIN', active: true }, select: { email: true } });
     const view = paymentView(payment);
     await Promise.all(admins.map((admin) => emailService.sendPaymentNoticeEmail({
@@ -58,7 +59,7 @@ const notifyAdmins = (payment: PaymentWithRelations): void => {
       amount: view.amount,
       currency: view.currency,
     })));
-  })().catch((error) => console.error('Payment notice email error:', error));
+  })(), 'Payment notice email error');
 };
 
 /** POST /api/leagues/:id/payments { band, kind, currency, immediateStart } */
