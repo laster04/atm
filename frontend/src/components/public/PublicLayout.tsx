@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import PublicHeader from './PublicHeader';
 import PublicFooter from './PublicFooter';
 import ErrorBoundary from '../ErrorBoundary';
+import PageLoading from '../PageLoading';
 import { LightChromeContext, PoweredByAtm } from './chrome';
 
 /**
@@ -19,7 +20,9 @@ export default function PublicLayout() {
 				{!light && <PublicHeader />}
 				<main className="flex-1">
 					<ErrorBoundary>
-						<Outlet />
+						<Suspense fallback={<PageLoading />}>
+							<Outlet />
+						</Suspense>
 					</ErrorBoundary>
 				</main>
 				{light ? (

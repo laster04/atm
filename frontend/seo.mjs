@@ -84,6 +84,7 @@ function written(html, head, { path, language, text, site, negotiated }) {
   ].filter(Boolean)
   const meta = (attribute, key, value) => `<meta ${attribute}="${key}" content="${escapeHtml(value)}" data-seo />`
   const tags = [
+    ...(text.file ? [`<link rel="modulepreload" crossorigin href="/${text.file}" />`] : []),
     meta('name', 'description', head.description),
     ...(head.indexed === false ? [NOINDEX] : []),
     `<link rel="canonical" href="${escapeHtml(address)}" data-seo />`,

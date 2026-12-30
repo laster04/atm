@@ -1,14 +1,14 @@
 import i18n, { type LanguageDetectorModule } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
-import en from './locales/en.json';
-import cs from './locales/cs.json';
 import { DEFAULT_LANGUAGE, LANGUAGES, languageOf } from './languages';
 
 const STORAGE_KEY = 'i18nextLng';
 
-/** Languages beyond Czech and English are loaded only when someone uses them. */
+/** A visitor downloads only the languages they use. */
 const LOADERS: Record<string, () => Promise<{ default: Record<string, unknown> }>> = {
+	cs: () => import('./locales/cs.json'),
+	en: () => import('./locales/en.json'),
 	sk: () => import('./locales/sk.json'),
 	pl: () => import('./locales/pl.json'),
 	de: () => import('./locales/de.json'),
@@ -54,7 +54,7 @@ const detector: LanguageDetectorModule = {
 };
 
 /** Loads a language's texts the first time it is needed. */
-export async function loadLanguage(lng: string): Promise<void> {
+async function loadLanguage(lng: string): Promise<void> {
 	const code = languageOf(lng)?.code;
 	if (!code || i18n.hasResourceBundle(code, 'translation')) return;
 	const loader = LOADERS[code];
@@ -67,11 +67,8 @@ i18n
   .use(detector)
   .use(initReactI18next)
   .init({
-    resources: {
-      en: { translation: en },
-      cs: { translation: cs }
-    },
-    // Languages that are not bundled are added on demand by loadLanguage.
+    // Every language is added on demand by loadLanguage.
+    resources: {},
     partialBundledLanguages: true,
     supportedLngs: LANGUAGES.map((language) => language.code),
     fallbackLng: Object.fromEntries([
@@ -85,7 +82,26 @@ i18n
     react: { bindI18nStore: 'added' },
   });
 
-void loadLanguage(i18n.language);
+/**
+ * Loads a language for use, and then, without waiting, the ones its missing
+ * texts are looked up in.
+ */
+async function prepare(lng: string): Promise<void> {
+  try {
+    await loadLanguage(lng);
+  } finally {
+    languageOf(lng)?.fallback.forEach((code) => void loadLanguage(code).catch(() => undefined));
+  }
+}
+
+/** Settled once the app can be shown in the visitor's language. */
+export const languageReady = prepare(i18n.language);
+
+/** Switches the app over once the new texts are here, so no one sees the names of the texts instead. */
+export async function changeLanguage(lng: string): Promise<void> {
+  await prepare(lng);
+  await i18n.changeLanguage(lng);
+}
 
 // ?lang= has done its job once the choice is remembered; leaving it in the
 // address would undo a later pick from the menu on the next reload.
@@ -96,7 +112,6 @@ if (params.has('lang')) {
   window.history.replaceState(window.history.state, '', `${window.location.pathname}${search ? `?${search}` : ''}${window.location.hash}`);
 }
 i18n.on('languageChanged', (lng) => {
-  void loadLanguage(lng);
   document.documentElement.lang = lng;
 });
 document.documentElement.lang = i18n.language;
