@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import prisma from '../config/database.js';
-import { AuthRequest } from '../types/index.js';
+import { AuthRequest, PathParams } from '../types/index.js';
 import { Prisma, SportType } from '@prisma/client';
 import { STAT_KEYS, type StatKey, checkStats, profileFor } from '../services/sports/profile.js';
 import { toId } from '../utils/ids.js';
@@ -22,7 +22,7 @@ const mayRecord = (
 	leagueManagerId === req.user!.id ||
 	teamManagerId === req.user!.id;
 
-export const getStatisticsByGameId = async (req: Request, res: Response): Promise<void> => {
+export const getStatisticsByGameId = async (req: Request<PathParams>, res: Response): Promise<void> => {
 	try {
 		const { gameId } = req.params;
 		const statistics = await prisma.playerGameStatistic.findMany({
@@ -71,7 +71,7 @@ export const getStatisticsByPlayerId = async (req: AuthRequest, res: Response): 
 	}
 };
 
-export const getStatisticById = async (req: Request, res: Response): Promise<void> => {
+export const getStatisticById = async (req: Request<PathParams>, res: Response): Promise<void> => {
 	try {
 		const { id } = req.params;
 		const statistic = await prisma.playerGameStatistic.findUnique({
@@ -389,7 +389,7 @@ async function aggregatePlayerStats(gameFilter: Prisma.GameWhereInput, options?:
 	return options?.limit ? sorted.slice(0, options.limit) : sorted;
 }
 
-export const getTopScorersBySeason = async (req: Request, res: Response): Promise<void> => {
+export const getTopScorersBySeason = async (req: Request<PathParams>, res: Response): Promise<void> => {
 	try {
 		const { seasonId } = req.params;
 		const limit = parseInt(req.query.limit as string) || 10;
@@ -405,7 +405,7 @@ export const getTopScorersBySeason = async (req: Request, res: Response): Promis
 	}
 };
 
-export const getScorersBySeasonAndTeam = async (req: Request, res: Response): Promise<void> => {
+export const getScorersBySeasonAndTeam = async (req: Request<PathParams>, res: Response): Promise<void> => {
 	try {
 		const { seasonId, teamId } = req.params;
 
@@ -423,7 +423,7 @@ export const getScorersBySeasonAndTeam = async (req: Request, res: Response): Pr
 	}
 };
 
-export const getArchivedPlayerStats = async (req: Request, res: Response): Promise<void> => {
+export const getArchivedPlayerStats = async (req: Request<PathParams>, res: Response): Promise<void> => {
 	try {
 		const { seasonId } = req.params;
 		const teamId = req.query.teamId ? req.query.teamId as string : undefined;

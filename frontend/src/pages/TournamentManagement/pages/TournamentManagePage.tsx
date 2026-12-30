@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, useSearchParams, Link } from 'react-router-dom';
 import RegistrationsPanel from '@/components/registrations/RegistrationsPanel';
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import {
   tournamentApi, tournamentTeamApi, tournamentPlayerApi,
@@ -64,7 +65,7 @@ function formatGameDateTime(date: string | null | undefined, locale: string): st
 
 // Before the group stage finishes, a playoff slot may only carry a seed
 // number (e.g. "1st place") rather than a resolved team.
-function playoffSideLabel(team: { name: string } | null | undefined, seed: number | null | undefined, t: (key: string, opts?: Record<string, unknown>) => string): string {
+function playoffSideLabel(team: { name: string } | null | undefined, seed: number | null | undefined, t: TFunction): string {
   if (team) return team.name;
   if (seed != null) return t('tm.common.seed', { n: seed });
   return t('tm.common.tbd');

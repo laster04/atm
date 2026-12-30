@@ -82,7 +82,8 @@ export const serveLocalUploads = (req: Request, res: Response): void => {
 /** A private file of the local driver, behind a link signed by LocalDriver.signedUrl. */
 export const getSignedLocalFile = (req: Request, res: Response): void => {
   const driver = storage();
-  const key = (req.params as Record<string, string>)[0] ?? '';
+  // A wildcard comes as its path segments.
+  const key = ([] as string[]).concat(req.params.key ?? []).join('/');
   const exp = Number(req.query.exp);
   const sig = typeof req.query.sig === 'string' ? req.query.sig : '';
   if (!(driver instanceof LocalDriver) || !verifyLocalSignature(key, exp, sig)) {

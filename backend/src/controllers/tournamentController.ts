@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import prisma from '../config/database.js';
-import { AuthRequest, CreateTournamentRequest, UpdateTournamentRequest } from '../types/index.js';
+import { AuthRequest, CreateTournamentRequest, UpdateTournamentRequest, PathParams } from '../types/index.js';
 import { Prisma, TournamentStatus } from '@prisma/client';
 import { computeGroupStandings } from '../utils/tournamentStandings.js';
 import { releaseFiles, tournamentFileOwners } from '../services/storage/files.js';
@@ -13,7 +13,7 @@ const tournamentInclude = {
   _count: { select: { teams: true, groups: true, games: true } },
 };
 
-export const getTournamentsBySeriesId = async (req: Request, res: Response): Promise<void> => {
+export const getTournamentsBySeriesId = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const { seriesId } = req.params;
     const tournaments = await prisma.tournament.findMany({
@@ -28,7 +28,7 @@ export const getTournamentsBySeriesId = async (req: Request, res: Response): Pro
   }
 };
 
-export const getTournamentById = async (req: Request, res: Response): Promise<void> => {
+export const getTournamentById = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
     const tournament = await prisma.tournament.findUnique({
@@ -135,7 +135,7 @@ export const deleteTournament = async (req: AuthRequest, res: Response): Promise
   }
 };
 
-export const getTournamentStandings = async (req: Request, res: Response): Promise<void> => {
+export const getTournamentStandings = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
     const { groupId } = req.query;

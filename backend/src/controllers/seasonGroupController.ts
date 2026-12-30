@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { Prisma } from '@prisma/client';
 import prisma from '../config/database.js';
-import { AuthRequest, Standing } from '../types/index.js';
+import { AuthRequest, Standing, PathParams } from '../types/index.js';
 import { computeStandings } from './seasonController.js';
 import { policyFromRows } from '../services/scoring/resolve.js';
 import { COUNTS_TOWARD_TABLE, PENDING_RESULTS } from '../services/standings/filters.js';
@@ -12,7 +12,7 @@ const groupInclude = {
   },
 } satisfies Prisma.SeasonGroupInclude;
 
-export const getGroupsBySeason = async (req: Request, res: Response): Promise<void> => {
+export const getGroupsBySeason = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const { seasonId } = req.params;
     const groups = await prisma.seasonGroup.findMany({
@@ -177,7 +177,7 @@ export interface GroupTable {
  * with no divisions returns a single table covering all of it, so a caller can
  * render this shape whether or not the season is split.
  */
-export const getStandingsByGroup = async (req: Request, res: Response): Promise<void> => {
+export const getStandingsByGroup = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const { id: seasonId } = req.params;
 

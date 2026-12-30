@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import prisma from '../config/database.js';
-import { AuthRequest, CreateTournamentSeriesRequest, UpdateTournamentSeriesRequest } from '../types/index.js';
+import { AuthRequest, CreateTournamentSeriesRequest, UpdateTournamentSeriesRequest, PathParams } from '../types/index.js';
 import { toNullableId } from '../utils/ids.js';
 import { isAdmin, mayNameManager } from '../services/access.js';
 import { publicManagerSelect } from '../services/publicView.js';
@@ -35,7 +35,7 @@ export const getAllSeries = async (req: AuthRequest, res: Response): Promise<voi
   }
 };
 
-export const getSeriesById = async (req: Request, res: Response): Promise<void> => {
+export const getSeriesById = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
     const series = await prisma.tournamentSeries.findUnique({

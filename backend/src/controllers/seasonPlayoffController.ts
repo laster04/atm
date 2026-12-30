@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import prisma from '../config/database.js';
-import { AuthRequest } from '../types/index.js';
+import { AuthRequest, PathParams } from '../types/index.js';
 import {
   MAX_QUALIFIERS,
   MIN_QUALIFIERS,
@@ -79,7 +79,7 @@ async function loadPlayoff(seasonId: string) {
   };
 }
 
-export const getSeasonPlayoff = async (req: Request, res: Response): Promise<void> => {
+export const getSeasonPlayoff = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     res.json(await loadPlayoff(req.params.id));
   } catch (error) {

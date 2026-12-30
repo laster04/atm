@@ -9,6 +9,7 @@ import {
   Standing,
   TeamStanding,
   StandingTeamRef,
+  PathParams,
 } from '../types/index.js';
 import { Prisma } from '@prisma/client';
 import { toId } from '../utils/ids.js';
@@ -159,7 +160,7 @@ export const getMySeasons = async (req: AuthRequest, res: Response): Promise<voi
   }
 };
 
-export const getSeasonById = async (req: Request, res: Response): Promise<void> => {
+export const getSeasonById = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
     const season = await prisma.season.findUnique({
@@ -381,7 +382,7 @@ export const deleteSeason = async (req: AuthRequest, res: Response): Promise<voi
   }
 };
 
-export const getSeasonStandings = async (req: Request, res: Response): Promise<void> => {
+export const getSeasonStandings = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
     const seasonId = id;
@@ -420,7 +421,7 @@ export const getSeasonStandings = async (req: Request, res: Response): Promise<v
   }
 };
 
-export const getTeamStanding = async (req: Request, res: Response): Promise<void> => {
+export const getTeamStanding = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const { id, teamId } = req.params;
     const seasonId = id;
@@ -662,7 +663,7 @@ export const archiveSeason = async (req: AuthRequest, res: Response): Promise<vo
   }
 };
 
-export const getArchivedStandings = async (req: Request, res: Response): Promise<void> => {
+export const getArchivedStandings = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
     const seasonId = id;
@@ -716,7 +717,7 @@ export const getArchivedStandings = async (req: Request, res: Response): Promise
 // Teams that participated in a completed season, usable as a source when setting up a new season.
 // For an archived season the live SeasonTeam rows are gone, so the team list is reconstructed from
 // the archived standings snapshot instead (teams that were later deleted independently are skipped).
-export const getCopyableTeams = async (req: Request, res: Response): Promise<void> => {
+export const getCopyableTeams = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
     const seasonId = id;

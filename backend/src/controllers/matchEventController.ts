@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { CardColor, MatchEventType, Prisma, SportType } from '@prisma/client';
 import prisma from '../config/database.js';
-import { AuthRequest } from '../types/index.js';
+import { AuthRequest, PathParams } from '../types/index.js';
 import { recomputeGameFromEvents } from '../services/matchEvents/derive.js';
 import { recordAudit } from '../services/audit/record.js';
 import { profileFor } from '../services/sports/profile.js';
@@ -163,7 +163,7 @@ export const orderedByClock: Prisma.MatchEventOrderByWithRelationInput[] = [
   { createdAt: 'asc' },
 ];
 
-export const getEventsByGameId = async (req: Request, res: Response): Promise<void> => {
+export const getEventsByGameId = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const { gameId } = req.params;
     const events = await prisma.matchEvent.findMany({

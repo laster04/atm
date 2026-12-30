@@ -19,7 +19,10 @@ export interface AuthUser {
   manages?: { leagues: number; teams: number; series: number };
 }
 
-export interface AuthRequest extends Request {
+/** Our addresses use plain `/:id` parts, so each one is a single text. */
+export type PathParams = Record<string, string>;
+
+export interface AuthRequest extends Request<PathParams> {
   user?: AuthUser;
 }
 

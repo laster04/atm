@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from 'express';
 import multer from 'multer';
 import prisma from '../config/database.js';
-import { AuthRequest } from '../types/index.js';
+import { AuthRequest, PathParams } from '../types/index.js';
 import { isOwnUrl, storage } from '../services/storage/index.js';
 import { attachLogo, DocumentRejectedError, releaseFiles, removeStoredFile, storeDocument } from '../services/storage/files.js';
 import { PlanFeatureError, planFeatureBody, plusAllowance, publicExtras } from '../services/tournaments/plus.js';
@@ -17,7 +17,7 @@ const documentUpload = multer({
   limits: { fileSize: DOCUMENT_HARD_MAX_BYTES, files: 1, fields: 2 },
 }).single('file');
 
-export const parseDocumentUpload = (req: Request, res: Response, next: NextFunction): void => {
+export const parseDocumentUpload = (req: Request<PathParams>, res: Response, next: NextFunction): void => {
   documentUpload(req, res, (err: unknown) => {
     if (!err) {
       next();
@@ -260,7 +260,7 @@ export const deleteDocument = async (req: AuthRequest, res: Response): Promise<v
  * Anyone who may see the tournament (the route checks it) gets a link that
  * works for a few minutes; the file itself is never public.
  */
-export const downloadDocument = async (req: Request, res: Response): Promise<void> => {
+export const downloadDocument = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const { id: tournamentId, documentId } = req.params;
     const document = await prisma.tournamentDocument.findFirst({

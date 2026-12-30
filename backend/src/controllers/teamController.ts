@@ -8,6 +8,7 @@ import {
   AuthRequest,
   CreateTeamRequest,
   UpdateTeamRequest,
+  PathParams,
 } from '../types/index.js';
 import { toNullableId } from '../utils/ids.js';
 import { Prisma } from '@prisma/client';
@@ -70,7 +71,7 @@ export const getMyTeams = async (req: AuthRequest, res: Response): Promise<void>
   }
 };
 
-export const getTeamsBySeasonId = async (req: Request, res: Response): Promise<void> => {
+export const getTeamsBySeasonId = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const { seasonId } = req.params;
     const teams = await prisma.team.findMany({
