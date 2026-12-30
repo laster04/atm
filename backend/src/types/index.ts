@@ -589,6 +589,8 @@ export interface StandingTeamRef {
   name: string;
   logo: string | null;
   primaryColor?: string | null;
+  /** Public address, see services/addresses/sync.ts. */
+  path?: string | null;
 }
 
 export interface Standing {

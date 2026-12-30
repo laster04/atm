@@ -264,6 +264,25 @@ describe('What an address opens', () => {
     await prisma.team.delete({ where: { id: away.id } });
   });
 
+  it('an archived season still names the addresses of its teams', async () => {
+    const parent = await league(`Archiv ${stamp}`);
+    const child = await season(parent.id, 'Loni', { status: 'COMPLETED' });
+    const [home, away] = [await team(`Archivní ${stamp}`, child.id), await team(`Archivní hosté ${stamp}`, child.id)];
+    const scorer = await prisma.player.create({ data: { name: 'Střelec', teamId: home.id } });
+    const game = await prisma.game.create({
+      data: { seasonId: child.id, homeTeamId: home.id, awayTeamId: away.id, status: 'COMPLETED', homeScore: 2, awayScore: 1, date: new Date('2026-10-01'), confirmedAt: new Date() },
+    });
+    await prisma.playerGameStatistic.create({ data: { gameId: game.id, playerId: scorer.id, goals: 2 } });
+    const archived = await request(app).post(`/api/seasons/${child.id}/archive`).set('Authorization', `Bearer ${managerToken}`);
+    expect(archived.status).toBe(200);
+    await syncAddresses();
+
+    const table = await request(app).get(`/api/seasons/${child.id}/archived-standings`);
+    expect(table.body.map((row: { team: { path: string } }) => row.team.path)).toEqual([`/teams/archivni-${stamp}`, `/teams/archivni-hoste-${stamp}`]);
+    const players = await request(app).get(`/api/game-statistics/season/${child.id}/archived`);
+    expect(players.body[0].player.team.path).toBe(`/teams/archivni-${stamp}`);
+  });
+
   it('typed by hand it still works: capitals, accents, a slash at the end', async () => {
     const typed = await team(`Rakeťáci ${stamp}`);
     await syncAddresses();
