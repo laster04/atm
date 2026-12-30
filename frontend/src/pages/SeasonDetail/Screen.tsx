@@ -2,7 +2,7 @@ import { JSX, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { seasonApi, gameApi, gameStatisticApi } from '@/services/api';
-import { useSeasonHead } from '@/hooks/useSeasonHead';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import type { Season, Game, GroupTable, SeasonPlayoff, TopScorer } from '@/types';
 import { mapArchivedPlayerStat } from '@/utils/archivedStats';
 import { LIVE_REFRESH_MS, hasLiveGames } from '@/utils/liveTable';
@@ -49,7 +49,7 @@ export default function SeasonDetailScreen() {
   const [playoff, setPlayoff] = useState<SeasonPlayoff | null>(null);
   const [loading, setLoading] = useState(true);
 
-  useSeasonHead(season);
+  useDocumentTitle([season?.league?.name, season?.name]);
   useOwnAddress(id, season && { id: season.id, path: seasonPath(season) });
 
   // The table shows where teams would finish if the games in progress ended now,

@@ -7,7 +7,7 @@ export function mapArchivedPlayerStat(row: ArchivedPlayerStat): TopScorer {
 			name: row.player.name,
 			number: row.player.number,
 			teamId: row.player.team.id,
-			team: { id: row.player.team.id, name: row.player.team.name }
+			team: row.player.team
 		},
 		goals: row.goals,
 		assists: row.assists,

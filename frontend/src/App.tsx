@@ -1,5 +1,5 @@
-import { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route, Outlet, Navigate } from 'react-router-dom';
+import { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Outlet, Navigate, useLocation } from 'react-router-dom';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 import { store, persistor } from './store';
@@ -29,6 +29,7 @@ import GameDetail from './pages/GameDetail/Screen';
 import TournamentGameDetail from './pages/TournamentGameDetail/Screen';
 import Stats from './pages/Stats';
 import About from './pages/About';
+import NotFound from './pages/NotFound';
 import Updates from './pages/Updates';
 import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
@@ -60,6 +61,7 @@ function DocsFallback() {
 import { Toaster } from "@components/base/toaster.tsx";
 import ErrorBoundary from './components/ErrorBoundary';
 import CookieConsent from './components/CookieConsent';
+import { leaveServedPage } from './utils/servedPage';
 
 /**
  * The account pages — sign-in, registration, activation, invites — keep the
@@ -80,6 +82,9 @@ function AccountShell() {
 }
 
 function AppContent() {
+  const { pathname } = useLocation();
+  useEffect(() => leaveServedPage(pathname), [pathname]);
+
   return (
     <>
       <Toaster />
@@ -127,6 +132,7 @@ function AppContent() {
           <Route path="/tournament/:id" element={<TournamentDetail />} />
           {/* Signed in only; the page sends anyone else to the landing page. */}
           <Route path="/dashboard" element={<Home />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
 
         <Route element={<AccountShell />}>

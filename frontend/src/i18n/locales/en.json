@@ -291,11 +291,6 @@
     "archived": "Archived"
   },
   "seasonDetail": {
-    "seo": {
-      "title": "{{name}} – standings, results and schedule",
-      "description": "{{name}}: current standings, results and schedule.",
-      "playing": "Teams: {{teams}}."
-    },
     "loading": "Loading season...",
     "notFound": "Season not found.",
     "backToSeasons": "Back to Seasons",
@@ -1806,6 +1801,12 @@
     "unsavedChanges_other": "{{count}} unsaved changes"
   },
   "public": {
+    "notFound": {
+      "title": "Page not found",
+      "text": "There is nothing at this address. The link may be old, or the address has a typo.",
+      "home": "To the home page",
+      "leagues": "Browse leagues"
+    },
     "docs": {
       "title": "Help",
       "subtitle": "Guides for running a league, a team, players and games. Pick what you manage and find the steps you need.",

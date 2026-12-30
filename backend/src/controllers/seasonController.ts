@@ -676,6 +676,7 @@ export const getArchivedStandings = async (req: Request<PathParams>, res: Respon
 
     const rows = await prisma.seasonArchiveStanding.findMany({
       where: { seasonId },
+      include: { team: { select: { path: true } } },
       orderBy: { rank: 'asc' }
     });
 
@@ -684,7 +685,8 @@ export const getArchivedStandings = async (req: Request<PathParams>, res: Respon
         id: row.teamId ?? `archived-${row.id}`,
         name: row.teamName,
         logo: row.teamLogo,
-        primaryColor: row.teamPrimaryColor
+        primaryColor: row.teamPrimaryColor,
+        path: row.team?.path ?? null
       },
       played: row.played,
       wins: row.wins,
