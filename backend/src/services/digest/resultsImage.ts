@@ -62,10 +62,13 @@ interface Node {
 }
 type Child = Node | string | null | false;
 
-/** A satori element without JSX, so the backend needs no React tooling. */
+/**
+ * A satori element without JSX, so the backend needs no React tooling. Borders
+ * count into the heights, which add up to the picture's own.
+ */
 const h = (style: Style, ...children: Child[]): Node => ({
   type: 'div',
-  props: { style: { display: 'flex', ...style }, children: children.filter((c) => c !== null && c !== false) },
+  props: { style: { display: 'flex', boxSizing: 'border-box', ...style }, children: children.filter((c) => c !== null && c !== false) },
 });
 
 /** "19. 9." or "19. 9. – 21. 9.", in the app's zone, from the games' dates. */

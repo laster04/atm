@@ -7,6 +7,7 @@ import {
   UpdateTournamentGameRequest,
   CreateTournamentGameStatisticRequest,
   UpdateTournamentGameStatisticRequest,
+  PathParams,
 } from '../types/index.js';
 import { advancePlayoffBracket, resolvePlayoffSeeds } from './tournamentPlayoffController.js';
 import { toId, toNullableId } from '../utils/ids.js';
@@ -64,7 +65,7 @@ const NOT_IN_TOURNAMENT = { error: 'The teams and the group must belong to this 
 
 // ── Games ──────────────────────────────────────────────────
 
-export const getGamesByTournament = async (req: Request, res: Response): Promise<void> => {
+export const getGamesByTournament = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const { tournamentId } = req.params;
     const { phase, groupId } = req.query;
@@ -85,7 +86,7 @@ export const getGamesByTournament = async (req: Request, res: Response): Promise
   }
 };
 
-export const getGameById = async (req: Request, res: Response): Promise<void> => {
+export const getGameById = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
     const game = await prisma.tournamentGame.findUnique({
@@ -107,7 +108,7 @@ export const getGameById = async (req: Request, res: Response): Promise<void> =>
 };
 
 /** The public page of one tournament game. */
-export const getGameDetail = async (req: Request, res: Response): Promise<void> => {
+export const getGameDetail = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const detail = await tournamentGameDetail(req.params.id);
     if (!detail) { res.status(404).json({ error: 'Game not found' }); return; }
@@ -256,7 +257,7 @@ export const deleteGame = async (req: AuthRequest, res: Response): Promise<void>
 
 // ── Statistics ─────────────────────────────────────────────
 
-export const getStatsByGame = async (req: Request, res: Response): Promise<void> => {
+export const getStatsByGame = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
     const stats = await prisma.tournamentGameStatistic.findMany({
@@ -347,7 +348,7 @@ export const deleteStatistic = async (req: AuthRequest, res: Response): Promise<
   }
 };
 
-export const getTopScorersByTournament = async (req: Request, res: Response): Promise<void> => {
+export const getTopScorersByTournament = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const { tournamentId } = req.params;
     const limit = parseInt(req.query.limit as string) || 10;

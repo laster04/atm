@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import prisma from '../config/database.js';
 import { clientIp } from '../utils/clientIp.js';
-import { AuthRequest } from '../types/index.js';
+import { AuthRequest, PathParams } from '../types/index.js';
 import {
   competitionTeams,
   embedCompetition,
@@ -67,7 +67,7 @@ async function countView(kind: EmbedKind, competitionId: string, site: string): 
 
 type View = 'standings' | 'games' | 'teams';
 
-const handler = (view: View) => async (req: Request, res: Response): Promise<void> => {
+const handler = (view: View) => async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     if (limited(clientIp(req))) { res.status(429).json({ error: 'Too many requests' }); return; }
     const kind = kindOf(req.params.kind);

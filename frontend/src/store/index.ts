@@ -9,7 +9,9 @@ import {
   PURGE,
   REGISTER,
 } from 'redux-persist';
-import storage from 'redux-persist/lib/storage';
+// The library's ES build: the CommonJS one hands Vite 8 the module itself, not
+// its storage.
+import storage from 'redux-persist/es/storage';
 
 import playersReducer from './slices/playersSlice';
 import gamesReducer from './slices/gamesSlice';

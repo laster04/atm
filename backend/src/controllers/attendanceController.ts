@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { AttendanceStatus, PlayerPaymentType, Prisma } from '@prisma/client';
 import prisma from '../config/database.js';
-import { AuthRequest } from '../types/index.js';
+import { AuthRequest, PathParams } from '../types/index.js';
 import { canSeeTeamPayments } from '../services/access.js';
 import {
   ensureTeamLinks,
@@ -282,7 +282,7 @@ const linkPage = async (player: NonNullable<Awaited<ReturnType<typeof findPlayer
   };
 };
 
-export const getLinkPage = async (req: Request, res: Response): Promise<void> => {
+export const getLinkPage = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     // The address is the credential; no cache on the way may keep the page.
     res.set('Cache-Control', 'no-store');
@@ -300,7 +300,7 @@ export const getLinkPage = async (req: Request, res: Response): Promise<void> =>
   }
 };
 
-export const answerByLink = async (req: Request, res: Response): Promise<void> => {
+export const answerByLink = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     res.set('Cache-Control', 'no-store');
     const { token, eventId } = req.params;

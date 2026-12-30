@@ -6,6 +6,7 @@ import {
   UpdateTournamentGroupRequest,
   AssignTeamToGroupRequest,
   GenerateTournamentScheduleRequest,
+  PathParams,
 } from '../types/index.js';
 import { toId } from '../utils/ids.js';
 import { parseCalendarDate, zonedDateTime } from '../utils/time.js';
@@ -68,7 +69,7 @@ function scheduleWithRestGap<T extends { homeTeamId: string; awayTeamId: string 
   return scheduled;
 }
 
-export const getGroupsByTournament = async (req: Request, res: Response): Promise<void> => {
+export const getGroupsByTournament = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const { tournamentId } = req.params;
     const groups = await prisma.tournamentGroup.findMany({
@@ -83,7 +84,7 @@ export const getGroupsByTournament = async (req: Request, res: Response): Promis
   }
 };
 
-export const getGroupById = async (req: Request, res: Response): Promise<void> => {
+export const getGroupById = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
     const group = await prisma.tournamentGroup.findUnique({

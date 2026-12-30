@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { Prisma } from '@prisma/client';
 import prisma from '../config/database.js';
-import { AuthRequest } from '../types/index.js';
+import { AuthRequest, PathParams } from '../types/index.js';
 import { teamAllowance } from '../services/plans/tournamentPlan.js';
 import { PlanFeatureError, planFeatureBody } from '../services/tournaments/plus.js';
 import { linkStatus, MAX_LABEL_LENGTH, newToken, toLinkSummary } from '../services/games/scorerLink.js';
@@ -269,7 +269,7 @@ type Resolved = { link: CourtLink; game: CourtGame & { homeTeamId: string; awayT
  * returns null when the link is unknown or dead, the game is on another court,
  * or the game cannot be changed through the link.
  */
-const resolveForWrite = async (req: Request, res: Response): Promise<Resolved | null> => {
+const resolveForWrite = async (req: Request<PathParams>, res: Response): Promise<Resolved | null> => {
   const link = await findCourtLinkByToken(req.params.token);
   if (!link) {
     res.status(404).json({ error: 'This link does not exist' });
@@ -307,7 +307,7 @@ const resettle = async (gameId: string) => {
 };
 
 /** GET /scorer/t/:token?game= */
-export const getCourtPage = async (req: Request, res: Response): Promise<void> => {
+export const getCourtPage = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const link = await findCourtLinkByToken(req.params.token);
     if (!link) {
@@ -323,7 +323,7 @@ export const getCourtPage = async (req: Request, res: Response): Promise<void> =
 };
 
 /** POST /scorer/t/:token/games/:gameId/goals — one goal, with its scorer and assist when known. */
-export const addCourtGoal = async (req: Request, res: Response): Promise<void> => {
+export const addCourtGoal = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const resolved = await resolveForWrite(req, res);
     if (!resolved) return;
@@ -378,7 +378,7 @@ export const addCourtGoal = async (req: Request, res: Response): Promise<void> =
 };
 
 /** DELETE /scorer/t/:token/games/:gameId/goals/:goalId — only a goal this link recorded. */
-export const deleteCourtGoal = async (req: Request, res: Response): Promise<void> => {
+export const deleteCourtGoal = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const resolved = await resolveForWrite(req, res);
     if (!resolved) return;
@@ -410,7 +410,7 @@ export const deleteCourtGoal = async (req: Request, res: Response): Promise<void
 };
 
 /** PUT /scorer/t/:token/games/:gameId/sets — the set scores of a volleyball game. */
-export const setCourtSets = async (req: Request, res: Response): Promise<void> => {
+export const setCourtSets = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const resolved = await resolveForWrite(req, res);
     if (!resolved) return;
@@ -454,7 +454,7 @@ export const setCourtSets = async (req: Request, res: Response): Promise<void> =
  * counts at once: the standings, the play-off seeds and the bracket move on.
  * The scorer may still correct it while the link works.
  */
-export const finishCourtGame = async (req: Request, res: Response): Promise<void> => {
+export const finishCourtGame = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const resolved = await resolveForWrite(req, res);
     if (!resolved) return;

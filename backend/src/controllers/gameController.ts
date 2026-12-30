@@ -10,6 +10,7 @@ import {
   CreateGameRequest,
   UpdateGameRequest,
   GenerateScheduleRequest,
+  PathParams,
 } from '../types/index.js';
 import { Prisma, GameStatus } from '@prisma/client';
 import { toId } from '../utils/ids.js';
@@ -20,7 +21,7 @@ import { gameDetail } from '../services/games/detail.js';
 /** A play-off game must produce a winner; overtime and shootout goals go into the final score. */
 const PLAYOFF_NEEDS_WINNER = 'A play-off game needs a winner (count overtime or shootout goals in the score)';
 
-export const getGamesBySeasonId = async (req: Request, res: Response): Promise<void> => {
+export const getGamesBySeasonId = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const { seasonId } = req.params;
     const games = await prisma.game.findMany({
@@ -41,7 +42,7 @@ export const getGamesBySeasonId = async (req: Request, res: Response): Promise<v
   }
 };
 
-export const getGameById = async (req: Request, res: Response): Promise<void> => {
+export const getGameById = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
     const game = await prisma.game.findUnique({
@@ -69,7 +70,7 @@ export const getGameById = async (req: Request, res: Response): Promise<void> =>
 };
 
 /** The public match page: the game, its report, players, table and meetings. */
-export const getGameDetail = async (req: Request, res: Response): Promise<void> => {
+export const getGameDetail = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const detail = await gameDetail(req.params.id);
     if (!detail) {

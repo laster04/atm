@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { Prisma } from '@prisma/client';
 import prisma from '../config/database.js';
-import { AuthRequest } from '../types/index.js';
+import { AuthRequest, PathParams } from '../types/index.js';
 import { auditSnapshot, recordAudit } from '../services/audit/record.js';
 import { recomputeGameFromEvents } from '../services/matchEvents/derive.js';
 import { settleClaims } from '../services/games/resultClaims.js';
@@ -255,7 +255,7 @@ type Resolved = { link: NonNullable<Awaited<ReturnType<typeof findByToken>>>; ga
  * The link and its game, for a change. Answers for itself and returns null
  * when the link is unknown, no longer works, or the game cannot be changed.
  */
-const resolveForWrite = async (req: Request, res: Response): Promise<Resolved | null> => {
+const resolveForWrite = async (req: Request<PathParams>, res: Response): Promise<Resolved | null> => {
   const link = await findByToken(req.params.token);
   const game = link && (await loadScoredGame(link.gameId));
   if (!link || !game) {
@@ -281,7 +281,7 @@ const respond = async (res: Response, link: Resolved['link'], gameId: string, ex
 };
 
 /** GET /scorer/:token */
-export const getScorerPage = async (req: Request, res: Response): Promise<void> => {
+export const getScorerPage = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const link = await findByToken(req.params.token);
     const game = link && (await loadScoredGame(link.gameId));
@@ -297,7 +297,7 @@ export const getScorerPage = async (req: Request, res: Response): Promise<void> 
 };
 
 /** POST /scorer/:token/goals — one goal, with its scorer and assists when known. */
-export const addScorerGoal = async (req: Request, res: Response): Promise<void> => {
+export const addScorerGoal = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const resolved = await resolveForWrite(req, res);
     if (!resolved) return;
@@ -350,7 +350,7 @@ export const addScorerGoal = async (req: Request, res: Response): Promise<void> 
 };
 
 /** DELETE /scorer/:token/goals/:eventId — only a goal this link recorded. */
-export const deleteScorerGoal = async (req: Request, res: Response): Promise<void> => {
+export const deleteScorerGoal = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const resolved = await resolveForWrite(req, res);
     if (!resolved) return;
@@ -404,7 +404,7 @@ export const deleteScorerGoal = async (req: Request, res: Response): Promise<voi
  * confirmed: the season manager confirms it, or the two teams do by reporting
  * the same score. The scorer may still correct goals until then.
  */
-export const finishScoredGame = async (req: Request, res: Response): Promise<void> => {
+export const finishScoredGame = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const resolved = await resolveForWrite(req, res);
     if (!resolved) return;

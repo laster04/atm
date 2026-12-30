@@ -22,6 +22,12 @@ import { AuthRequest } from '../types/index.js';
 
 const router = Router();
 
+// `:kind` is one of the two; any other word there is a different address.
+router.param('kind', (_req, _res, next, kind) => {
+  if (kind === 'season' || kind === 'tournament') next();
+  else next('route');
+});
+
 // A form only exists for a competition its viewer may see: an unlisted season
 // works through its link, a private one does not.
 const visible = (req: AuthRequest, res: Response, next: NextFunction) =>
@@ -35,9 +41,9 @@ router.get('/status/:token', getStatus);
 router.post('/status/:token/withdraw', withdrawByStatusToken);
 
 // The manager's side; access is checked per competition in the controller.
-router.get('/:kind(season|tournament)/:id/settings', authenticate, getSettings);
-router.put('/:kind(season|tournament)/:id/settings', authenticate, updateSettings);
-router.get('/:kind(season|tournament)/:id/inbox', authenticate, getInbox);
+router.get('/:kind/:id/settings', authenticate, getSettings);
+router.put('/:kind/:id/settings', authenticate, updateSettings);
+router.get('/:kind/:id/inbox', authenticate, getInbox);
 router.post('/:id/approve', authenticate, approve);
 router.post('/:id/reject', authenticate, reject);
 router.post('/:id/waitlist', authenticate, waitlist);
@@ -48,7 +54,7 @@ router.get('/managed', authenticate, listManaged);
 
 // The public form. A season application needs an account (checked in the
 // controller so the form itself can still be read signed out).
-router.get('/:kind(season|tournament)/:id', optionalAuth, visible, getForm);
-router.post('/:kind(season|tournament)/:id', optionalAuth, visible, submit);
+router.get('/:kind/:id', optionalAuth, visible, getForm);
+router.post('/:kind/:id', optionalAuth, visible, submit);
 
 export default router;

@@ -138,7 +138,7 @@ beforeAll(async () => {
     '/api/game-statistics/player/:playerId': `/api/game-statistics/player/${player.id}`,
     '/api/game-statistics/:id': `/api/game-statistics/${statistic.id}`,
     '/api/search/': `/api/search?q=${TAG}`,
-    '/api/registrations/:kind(season|tournament)/:id': `/api/registrations/season/${season.id}`,
+    '/api/registrations/:kind/:id': `/api/registrations/season/${season.id}`,
     [`${U}/series`]: `${U}/series`,
     [`${U}/series/:id`]: `${U}/series/${series.id}`,
     [`${U}/series/:seriesId/tournaments`]: `${U}/series/${series.id}/tournaments`,

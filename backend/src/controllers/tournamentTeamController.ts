@@ -7,6 +7,7 @@ import {
   UpdateTournamentTeamRequest,
   CreateTournamentPlayerRequest,
   UpdateTournamentPlayerRequest,
+  PathParams,
 } from '../types/index.js';
 import { checkPosition } from '../utils/playerPositions.js';
 import { prepareLogo, settleLogo } from '../services/storage/logoField.js';
@@ -16,7 +17,7 @@ import { canSeeFullTournamentRoster, toPublicTournamentPlayer } from '../service
 
 // ── Teams ──────────────────────────────────────────────────
 
-export const getTeamsByTournament = async (req: Request, res: Response): Promise<void> => {
+export const getTeamsByTournament = async (req: Request<PathParams>, res: Response): Promise<void> => {
   try {
     const { tournamentId } = req.params;
     const teams = await prisma.tournamentTeam.findMany({

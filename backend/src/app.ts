@@ -68,6 +68,12 @@ app.use(cors({
   credentials: true,
 }));
 app.use(express.json());
+// A request without a body has none at all since Express 5; the controllers
+// read their fields from it and answer what is missing.
+app.use((req: Request, _res: Response, next: NextFunction) => {
+  req.body ??= {};
+  next();
+});
 
 app.use('/api/auth', authRoutes);
 app.use('/api/leagues', leagueRoutes);
