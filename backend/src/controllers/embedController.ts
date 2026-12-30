@@ -139,17 +139,18 @@ export const getEmbedUsage = async (_req: AuthRequest, res: Response): Promise<v
     const [seasons, tournaments] = await Promise.all([
       prisma.season.findMany({
         where: { id: { in: entries.filter((e) => e.kind === 'SEASON').map((e) => e.id) } },
-        select: { id: true, name: true, league: { select: { name: true } } },
+        select: { id: true, name: true, path: true, league: { select: { name: true } } },
       }),
       prisma.tournament.findMany({
         where: { id: { in: entries.filter((e) => e.kind === 'TOURNAMENT').map((e) => e.id) } },
-        select: { id: true, name: true, series: { select: { name: true } } },
+        select: { id: true, name: true, path: true, series: { select: { name: true } } },
       }),
     ]);
     const names = new Map<string, string>([
       ...seasons.map((s) => [s.id, `${s.league.name} – ${s.name}`] as [string, string]),
       ...tournaments.map((t) => [t.id, `${t.series.name} – ${t.name}`] as [string, string]),
     ]);
+    const paths = new Map([...seasons, ...tournaments].map((competition) => [competition.id, competition.path]));
     const allSites = new Set(entries.flatMap((entry) => [...entry.sites]));
     res.json({
       sites: allSites.size,
@@ -158,6 +159,7 @@ export const getEmbedUsage = async (_req: AuthRequest, res: Response): Promise<v
         .map((entry) => ({
           kind: entry.kind === 'SEASON' ? 'season' : 'tournament',
           id: entry.id,
+          path: paths.get(entry.id) ?? null,
           name: names.get(entry.id) ?? entry.id,
           sites: [...entry.sites].sort(),
           views: entry.views,

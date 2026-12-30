@@ -1,23 +1,26 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { playerApi, gameStatisticApi } from '@/services/api';
 import type { Player, PlayerGameStatistic } from '@types';
 import { PlayerHeroBand } from '@/components/public';
+import { nameForTitle } from '@/components/CookieConsent';
 import PlayerInfo from './components/PlayerInfo';
 import PlayerStatistics from './components/PlayerStatistics';
 import PlayerTeam from './components/PlayerTeam';
+import { playerPath, teamPath } from '@/utils/addresses';
+import { useOwnAddress, useRecordId } from '@/hooks/useRecordAddress';
 
 export default function PlayerDetailScreen() {
-  const { id } = useParams<{ id: string }>();
+  const { id, missing } = useRecordId();
   const { t } = useTranslation();
 
   const [player, setPlayer] = useState<Player | null>(null);
   const [statistics, setStatistics] = useState<PlayerGameStatistic[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
-  useDocumentTitle([player?.name, player?.team?.name]);
+  useDocumentTitle([nameForTitle(player?.name), player?.team?.name]);
+  useOwnAddress(id, player && { id: player.id, path: playerPath(player, player.team) });
 
   useEffect(() => {
     if (!id) return;
@@ -31,7 +34,7 @@ export default function PlayerDetailScreen() {
       .finally(() => setLoading(false));
   }, [id]);
 
-  if (loading && !player) {
+  if (loading && !player && !missing) {
     return (
       <div className="mx-auto max-w-[1600px] px-4 py-16 text-center text-muted-foreground sm:px-8">
         {t('playerDetail.loading')}
@@ -39,7 +42,7 @@ export default function PlayerDetailScreen() {
     );
   }
 
-  if (!player) {
+  if (!player || missing) {
     return (
       <div className="mx-auto max-w-[1600px] px-4 py-16 text-center text-muted-foreground sm:px-8">
         {t('playerDetail.notFound')}
@@ -54,7 +57,7 @@ export default function PlayerDetailScreen() {
         crumbs={[
           { label: t('public.nav.home'), to: '/' },
           { label: t('public.players.title'), to: '/players' },
-          ...(player.team ? [{ label: player.team.name, to: `/teams/${player.team.id}` }] : []),
+          ...(player.team ? [{ label: player.team.name, to: teamPath(player.team) }] : []),
           { label: player.name },
         ]}
       />

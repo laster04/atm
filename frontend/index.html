@@ -17,9 +17,10 @@
       });
       window.atmLoadGoogleTag = function () {
         if (window.atmGoogleTagLoaded) return;
-        // The tag reports the page's address, and here the address is a
-        // player's personal key. Never loaded on their page, consent or not.
-        if (location.pathname.indexOf('/dochazka/') === 0) return;
+        // The tag reports the page's address and title. On these pages they
+        // hold a personal key or a player's name, so it is never loaded there,
+        // consent or not; CookieConsent.tsx tries again on the next page.
+        if (/^\/(dochazka|zapis|invite|activate|reset-password|prihlaska\/stav|players)\/./i.test(location.pathname)) return;
         window.atmGoogleTagLoaded = true;
         gtag('consent', 'update', {
           ad_storage: 'granted',

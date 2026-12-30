@@ -19,6 +19,7 @@ import {
 } from '../services/plans/tournamentPlan.js';
 import { assertSeasonTeamSlot, SeasonTeamLimitError, seasonTeamLimitBody } from '../services/plans/leaguePlan.js';
 import { inBackground } from '../utils/background.js';
+import { seasonPath, tournamentPath } from '../services/addresses/paths.js';
 
 type Kind = 'season' | 'tournament';
 
@@ -67,6 +68,8 @@ const recipient = (user: { email: string; locale: string }): Recipient => ({ ema
 interface Competition {
   kind: Kind;
   id: string;
+  /** Its public address. */
+  path: string;
   name: string;
   /** League or series, for the heading of the form. */
   parentName: string;
@@ -98,6 +101,7 @@ async function loadCompetition(kind: Kind, id: string): Promise<Competition | nu
     return {
       kind,
       id,
+      path: seasonPath(season),
       name: `${season.league.name} – ${season.name}`,
       parentName: season.league.name,
       sport: season.league.sportType,
@@ -122,6 +126,7 @@ async function loadCompetition(kind: Kind, id: string): Promise<Competition | nu
   return {
     kind,
     id,
+    path: tournamentPath(tournament),
     name: tournament.name,
     parentName: tournament.series.name,
     sport: tournament.series.sportType,
@@ -209,7 +214,7 @@ const lifecycleOf = (competition: Competition, capacity: Capacity): Lifecycle =>
 const appUrl = (): string => process.env.APP_URL || 'http://localhost:5173';
 
 const competitionLink = (competition: Competition): string =>
-  competition.kind === 'season' ? `${appUrl()}/season-detail/${competition.id}` : `${appUrl()}/tournament/${competition.id}`;
+  `${appUrl()}${competition.path}`;
 
 // ---------------------------------------------------------------- status link
 
@@ -272,6 +277,7 @@ export const getForm = async (req: AuthRequest, res: Response): Promise<void> =>
     res.json({
       kind,
       id: competition.id,
+      path: competition.path,
       name: competition.name,
       parentName: competition.parentName,
       sport: competition.sport,
@@ -510,8 +516,8 @@ export const listMine = async (req: AuthRequest, res: Response): Promise<void> =
       include: {
         window: {
           select: {
-            season: { select: { id: true, name: true, league: { select: { name: true } } } },
-            tournament: { select: { id: true, name: true } },
+            season: { select: { id: true, name: true, path: true, league: { select: { name: true } } } },
+            tournament: { select: { id: true, name: true, path: true } },
           },
         },
       },
@@ -520,8 +526,8 @@ export const listMine = async (req: AuthRequest, res: Response): Promise<void> =
     res.json(rows.map(({ window, ...row }) => ({
       ...view(row),
       competition: window.season
-        ? { kind: 'season', id: window.season.id, name: `${window.season.league.name} – ${window.season.name}` }
-        : { kind: 'tournament', id: window.tournament!.id, name: window.tournament!.name },
+        ? { kind: 'season', id: window.season.id, path: window.season.path, name: `${window.season.league.name} – ${window.season.name}` }
+        : { kind: 'tournament', id: window.tournament!.id, path: window.tournament!.path, name: window.tournament!.name },
     })));
   } catch (error) {
     console.error('List my registrations error:', error);
@@ -636,7 +642,7 @@ export const getStatus = async (req: AuthRequest, res: Response): Promise<void> 
       decidedAt: registration.decidedAt,
       withdrawnAt: registration.withdrawnAt,
       waitlistPosition,
-      competition: { kind: competition.kind, id: competition.id, name: competition.name, branding: brandingFor(competition.allowance?.plan) },
+      competition: { kind: competition.kind, id: competition.id, path: competition.path, name: competition.name, branding: brandingFor(competition.allowance?.plan) },
     });
   } catch (error) {
     console.error('Get registration status error:', error);
@@ -1124,6 +1130,7 @@ export const listManaged = async (req: AuthRequest, res: Response): Promise<void
       ...seasons.map((season): Competition => ({
         kind: 'season',
         id: season.id,
+        path: seasonPath(season),
         name: season.name,
         parentName: season.league.name,
         sport: '',
@@ -1137,6 +1144,7 @@ export const listManaged = async (req: AuthRequest, res: Response): Promise<void
       ...(await Promise.all(tournaments.map(async (tournament): Promise<Competition> => ({
         kind: 'tournament',
         id: tournament.id,
+        path: tournamentPath(tournament),
         name: tournament.name,
         parentName: tournament.series.name,
         sport: '',

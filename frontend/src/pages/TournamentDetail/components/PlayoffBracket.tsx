@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import type { TournamentGame, TournamentGamePhase } from '@types';
+import type { Tournament, TournamentGame, TournamentGamePhase } from '@types';
 import { EmptyState, KnockoutBracket, Panel } from '@/components/public';
 import type { KnockoutCard, KnockoutRound } from '@/components/public';
 import { isPlayed } from './shared';
@@ -9,14 +9,14 @@ import { tournamentGamePage } from '@/utils/gameLink';
 const ROUNDS: KnockoutRound[] = ['ROUND_OF_16', 'QUARTER_FINAL', 'SEMI_FINAL', 'FINAL'];
 
 interface PlayoffBracketProps {
-	games: TournamentGame[];
+	tournament: Tournament;
 	/** "A1"-style labels by team id, from the group tables. */
 	seeds: Map<string, string>;
 }
 
-export default function PlayoffBracket({ games, seeds }: PlayoffBracketProps) {
+export default function PlayoffBracket({ tournament, seeds }: PlayoffBracketProps) {
 	const { t } = useTranslation();
-	const knockout = games.filter((game) => game.phase !== 'GROUP');
+	const knockout = (tournament.games ?? []).filter((game) => game.phase !== 'GROUP');
 
 	if (knockout.length === 0) {
 		return <EmptyState title={t('tournamentDetail.playoff.empty')} />;
@@ -45,7 +45,7 @@ export default function PlayoffBracket({ games, seeds }: PlayoffBracketProps) {
 			round: game.phase as Exclude<TournamentGamePhase, 'GROUP'>,
 			slot: game.bracketSlot ?? 0,
 			decided: played,
-			href: tournamentGamePage(game),
+			href: tournamentGamePage(game, tournament),
 			home: side(game.homeTeam, game.homeSeed, game.homeScore, played && game.homeScore! > game.awayScore!),
 			away: side(game.awayTeam, game.awaySeed, game.awayScore, played && game.awayScore! > game.homeScore!),
 		};

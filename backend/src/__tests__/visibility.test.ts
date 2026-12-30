@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import { Visibility } from '@prisma/client';
 import app from '../app.js';
 import prisma from '../config/database.js';
+import { syncAddresses } from '../services/addresses/sync.js';
 
 const stamp = Date.now();
 
@@ -526,14 +527,15 @@ describe('the sitemap', () => {
     await setLeague('PUBLIC');
     await setSeason('PUBLIC');
     await setSeries('PUBLIC');
+    await syncAddresses();
     const xml = await sitemap();
     // Without www: that name has no DNS record.
-    expect(xml).toContain(`<loc>https://atm-online.cz/leagues/${leagueId}</loc>`);
-    expect(xml).toContain(`/season-detail/${seasonId}</loc>`);
-    expect(xml).toContain(`/teams/${teamId}</loc>`);
-    expect(xml).toContain(`/players/${playerId}</loc>`);
-    expect(xml).toContain(`/tournaments/${seriesId}</loc>`);
-    expect(xml).toContain(`/tournament/${tournamentId}</loc>`);
+    expect(xml).toContain(`<loc>https://atm-online.cz/leagues/hidden-league-${stamp}</loc>`);
+    expect(xml).toContain(`/leagues/hidden-league-${stamp}/hidden-season-${stamp}</loc>`);
+    expect(xml).toContain(`/teams/hidden-team-${stamp}</loc>`);
+    expect(xml).toContain(`/players/${playerId.slice(0, 8)}</loc>`);
+    expect(xml).toContain(`/tournaments/hidden-cup-${stamp}</loc>`);
+    expect(xml).toContain(`/tournaments/hidden-cup-${stamp}/hidden-cup-${stamp}-2026</loc>`);
   });
 
   it('dates a season by its latest result, which changes its page', async () => {
@@ -541,7 +543,7 @@ describe('the sitemap', () => {
     await setSeason('PUBLIC');
     const played = new Date(Date.now() + 60_000);
     await prisma.game.update({ where: { id: gameId }, data: { updatedAt: played } });
-    expect(await sitemap()).toContain(`/season-detail/${seasonId}</loc><lastmod>${played.toISOString()}</lastmod>`);
+    expect(await sitemap()).toContain(`/hidden-season-${stamp}</loc><lastmod>${played.toISOString()}</lastmod>`);
   });
 
   it('leaves out what is only reachable by link, and what is private', async () => {
@@ -549,6 +551,9 @@ describe('the sitemap', () => {
       await setLeague(level);
       await setSeries(level);
       const xml = await sitemap();
+      // Every name here carries the stamp, so every readable address would too.
+      expect(xml).not.toContain(String(stamp));
+      expect(xml).not.toContain(playerId.slice(0, 8));
       expect(xml).not.toContain(leagueId);
       expect(xml).not.toContain(seasonId);
       expect(xml).not.toContain(teamId);

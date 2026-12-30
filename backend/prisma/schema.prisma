@@ -157,6 +157,9 @@ model League {
   // sport default in services/scoring/policy.ts. A season may override again.
   scoring     Json?
   visibility  Visibility @default(PUBLIC)
+  /// Public address, e.g. "/leagues/ahs". Null while the public cannot find it in a
+  /// list; it is then reached by its id. Kept by services/addresses/sync.ts.
+  path        String?
   // Seasons created before this moment need no League plan. Leagues that
   // existed when the plan launched get the end of 31 Aug 2027; an admin sets
   // it for a waiver or a founding deal.
@@ -201,6 +204,9 @@ model Season {
   // Replaces the old rule that hid DRAFT seasons from lists; status now only
   // says where the season is in its life, not who may see it.
   visibility        Visibility   @default(UNLISTED)
+  /// Public address, e.g. "/leagues/ahs/2026-2027". Null while the public cannot find it in a
+  /// list; it is then reached by its id. Kept by services/addresses/sync.ts.
+  path        String?
   // When both teams' managers report the same final score, the game is
   // completed and confirmed without waiting for the season manager.
   autoConfirmAgreed Boolean      @default(true) @map("auto_confirm_agreed")
@@ -252,6 +258,30 @@ model SeasonGroup {
   @@map("season_groups")
 }
 
+/// Every readable address given out, so an old one keeps leading to its record
+/// after a rename and is never handed to another. One row per name a record had.
+model Address {
+  id        String      @id @default(uuid())
+  kind      AddressKind
+  /// The league of a season, the series of a tournament; empty for the rest.
+  parentId  String      @default("") @map("parent_id")
+  slug      String
+  targetId  String      @map("target_id")
+  createdAt DateTime    @default(now()) @map("created_at")
+
+  @@unique([kind, parentId, slug])
+  @@index([kind, targetId])
+  @@map("addresses")
+}
+
+enum AddressKind {
+  LEAGUE
+  SEASON
+  TEAM
+  SERIES
+  TOURNAMENT
+}
+
 model SeasonTeam {
   id        String   @id @default(uuid())
   seasonId  String   @map("season_id")
@@ -281,6 +311,9 @@ model Team {
   /// holding it can join the group, so the client omits it everywhere
   /// (config/database.ts) and only the team's people are handed it.
   chatUrl      String?  @map("chat_url")
+  /// Public address, e.g. "/teams/raketaci". Null while the public cannot find it in a
+  /// list; it is then reached by its id. Kept by services/addresses/sync.ts.
+  path        String?
   createdAt    DateTime @default(now()) @map("created_at")
   updatedAt    DateTime @updatedAt @map("updated_at")
 
@@ -870,6 +903,9 @@ model TournamentSeries {
   scoring     Json?
   // Carried by the series, like its manager: every edition inherits it.
   visibility  Visibility @default(PUBLIC)
+  /// Public address, e.g. "/tournaments/letni-pohar". Null while the public cannot find it in a
+  /// list; it is then reached by its id. Kept by services/addresses/sync.ts.
+  path        String?
   createdAt   DateTime   @default(now()) @map("created_at")
   updatedAt   DateTime   @updatedAt @map("updated_at")
 
@@ -891,6 +927,9 @@ model Tournament {
   startDate DateTime?        @map("start_date")
   endDate   DateTime?        @map("end_date")
   location  String?
+  /// Public address, e.g. "/tournaments/letni-pohar/2026". Null while the public cannot find it in a
+  /// list; it is then reached by its id. Kept by services/addresses/sync.ts.
+  path        String?
   createdAt DateTime         @default(now()) @map("created_at")
   updatedAt DateTime         @updatedAt @map("updated_at")
 

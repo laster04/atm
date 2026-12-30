@@ -7,6 +7,7 @@ declare global {
 		gtag?: (...args: unknown[]) => void;
 		/** Defined in index.html: downloads gtag.js once consent is given. */
 		atmLoadGoogleTag?: () => void;
+		atmGoogleTagLoaded?: boolean;
 	}
 }
 
@@ -30,6 +31,9 @@ const stored = (): Choice | null => {
 /** True only after the visitor accepted the banner: ad events may be sent. */
 export const hasAdConsent = () => stored() === 'granted';
 
+/** A person's name for the page's title; left out where the Google tag, which reports titles, is running. */
+export const nameForTitle = (name: string | undefined) => window.atmGoogleTagLoaded ? undefined : name;
+
 export function openCookieSettings() {
 	window.dispatchEvent(new Event(COOKIE_SETTINGS_EVENT));
 }
@@ -49,6 +53,12 @@ export default function CookieConsent() {
 		window.addEventListener(COOKIE_SETTINGS_EVENT, reopen);
 		return () => window.removeEventListener(COOKIE_SETTINGS_EVENT, reopen);
 	}, []);
+
+	// The tag skips some pages (index.html); an earlier "accept" counts again on
+	// the next one.
+	useEffect(() => {
+		if (hasAdConsent()) window.atmLoadGoogleTag?.();
+	}, [pathname]);
 
 	const choose = (choice: Choice) => {
 		try {

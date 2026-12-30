@@ -1,5 +1,5 @@
 import { JSX, useEffect, useState } from 'react';
-import { useParams, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { seasonApi, gameApi, gameStatisticApi } from '@/services/api';
 import { useSeasonHead } from '@/hooks/useSeasonHead';
@@ -21,6 +21,8 @@ import { strictest } from '@/utils/visibility';
 import { StatsOverview } from "@/pages/SeasonDetail/components/StatsOverview.tsx";
 import PlayersStatsTable from "@/pages/SeasonDetail/components/PlayersStatsTable.tsx";
 import { profileFor } from "@/utils/sportProfiles";
+import { leaguePath, seasonPath } from '@/utils/addresses';
+import { useOwnAddress, useRecordId } from '@/hooks/useRecordAddress';
 
 export enum TabSeasonDetailType {
   OVERVIEW = 'overview',
@@ -32,7 +34,7 @@ export enum TabSeasonDetailType {
 }
 
 export default function SeasonDetailScreen() {
-  const { id } = useParams<{ id: string }>();
+  const { id, missing } = useRecordId();
   const { t, i18n } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const activeTab = searchParams.get('tab') || TabSeasonDetailType.OVERVIEW;
@@ -48,6 +50,7 @@ export default function SeasonDetailScreen() {
   const [loading, setLoading] = useState(true);
 
   useSeasonHead(season);
+  useOwnAddress(id, season && { id: season.id, path: seasonPath(season) });
 
   // The table shows where teams would finish if the games in progress ended now,
   // so while any are running it re-reads itself. A settled season polls nothing.
@@ -96,7 +99,8 @@ export default function SeasonDetailScreen() {
             gameStatisticApi.getTopScorersBySeason(id, 20),
             seasonApi.getPlayoff(id)
           ]);
-          setGames(gamesRes.data);
+          // The links to the games are made from their season.
+          setGames(gamesRes.data.map((game) => ({ ...game, season: seasonRes.data })));
           setTables(standingsRes.data);
           setTopScorers(topScorersRes.data);
           setPlayoff(playoffRes.data);
@@ -111,7 +115,7 @@ export default function SeasonDetailScreen() {
     fetchData();
   }, [id]);
 
-  if (loading && !season) {
+  if (loading && !season && !missing) {
     return (
       <div className="mx-auto max-w-[1600px] px-4 py-16 text-center text-muted-foreground sm:px-8">
         {t('seasonDetail.loading')}
@@ -119,7 +123,7 @@ export default function SeasonDetailScreen() {
     );
   }
 
-  if (!season) {
+  if (!season || missing) {
     return (
       <div className="mx-auto max-w-[1600px] px-4 py-16 text-center text-muted-foreground sm:px-8">
         {t('seasonDetail.notFound')}
@@ -165,7 +169,7 @@ export default function SeasonDetailScreen() {
         crumbs={[
           { label: t('public.nav.home'), to: '/' },
           { label: t('public.seasons.title'), to: '/seasons' },
-          ...(season.league ? [{ label: season.league.name, to: `/leagues/${season.leagueId}` }] : []),
+          ...(season.league ? [{ label: season.league.name, to: leaguePath(season.league) }] : []),
           { label: season.name },
         ]}
         meta={

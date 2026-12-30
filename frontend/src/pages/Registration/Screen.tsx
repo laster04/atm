@@ -10,6 +10,7 @@ import { PublicHero, useLightChrome } from '@/components/public';
 import type { Registration, RegistrationForm, RegistrationKind, RosterEntry, Team } from '@types';
 import { formatDeadline } from '@/utils/date';
 import { serverLocale } from '@/i18n/languages';
+import { seasonPath, tournamentPath } from '@/utils/addresses';
 
 const newToken = () =>
 	typeof crypto !== 'undefined' && 'randomUUID' in crypto
@@ -93,7 +94,7 @@ export default function RegistrationScreen() {
 
 	const single = form.sport === 'TENNIS';
 	const teamLabel = single ? t('registration.playerName') : t('registration.teamName');
-	const competitionPath = kind === 'season' ? `/season-detail/${form.id}` : `/tournament/${form.id}`;
+	const competitionPath = kind === 'season' ? seasonPath(form) : tournamentPath(form);
 	const nextPath = `/prihlaska/${slug}/${form.id}`;
 
 	const validate = () => {

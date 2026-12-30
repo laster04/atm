@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { useAuth } from '@/context/AuthContext';
@@ -9,6 +9,8 @@ import { Panel } from '@/components/public';
 import TeamHeroBand from '@/components/public/TeamHeroBand';
 import RosterTable from './components/RosterTable';
 import GamesList, { resultOf } from './components/GamesList';
+import { seasonPath, teamPath } from '@/utils/addresses';
+import { useOwnAddress, useRecordId } from '@/hooks/useRecordAddress';
 
 const FORM_TONE: Record<string, string> = {
   W: 'bg-success-soft text-success-strong',
@@ -17,7 +19,7 @@ const FORM_TONE: Record<string, string> = {
 };
 
 export default function TeamDetailScreen() {
-  const { id } = useParams<{ id: string }>();
+  const { id, missing } = useRecordId();
   const { t } = useTranslation();
   const { canManageTeam } = useAuth();
 
@@ -25,9 +27,10 @@ export default function TeamDetailScreen() {
   const [players, setPlayers] = useState<Player[]>([]);
   const [topScorers, setTopScorers] = useState<TopScorer[]>([]);
   const [standing, setStanding] = useState<Standing | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useDocumentTitle([team?.season?.league?.name, team?.season?.name, team?.name]);
+  useOwnAddress(id, team && { id: team.id, path: teamPath(team) });
 
   useEffect(() => {
     if (!id) return;
@@ -53,7 +56,7 @@ export default function TeamDetailScreen() {
       .catch((error) => console.error(error));
   }, [team]);
 
-  if (loading && !team) {
+  if (loading && !team && !missing) {
     return (
       <div className="mx-auto max-w-[1600px] px-4 py-16 text-center text-muted-foreground sm:px-8">
         {t('teamDetail.loading')}
@@ -61,7 +64,7 @@ export default function TeamDetailScreen() {
     );
   }
 
-  if (!team) {
+  if (!team || missing) {
     return (
       <div className="mx-auto max-w-[1600px] px-4 py-16 text-center text-muted-foreground sm:px-8">
         {t('teamDetail.notFound')}
@@ -92,7 +95,7 @@ export default function TeamDetailScreen() {
           ...(team.season
             ? [
                 { label: t('public.seasons.title'), to: '/seasons' },
-                { label: team.season.name, to: `/season-detail/${team.season.id}` },
+                { label: team.season.name, to: seasonPath(team.season) },
               ]
             : [{ label: t('public.teams.title'), to: '/teams' }]),
           { label: team.name },
@@ -155,7 +158,7 @@ export default function TeamDetailScreen() {
             )}
           </Panel>
 
-          <GamesList games={games} teamId={team.id} seasonId={team.season?.id} />
+          <GamesList games={games} teamId={team.id} season={team.season} />
         </div>
 
         <RosterTable

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
 import type { Player } from '@types';
 import { Panel, TeamCrest } from '@/components/public';
+import { teamPath } from '@/utils/addresses';
 
 export default function PlayerTeam({ player }: { player: Player }) {
 	const { t } = useTranslation();
@@ -12,7 +13,7 @@ export default function PlayerTeam({ player }: { player: Player }) {
 	return (
 		<Panel title={t('playerDetail.team.title')}>
 			<Link
-				to={`/teams/${player.team.id}`}
+				to={teamPath(player.team)}
 				className="group flex items-center gap-3.5 rounded-xl border border-border p-4 transition-colors hover:bg-muted/50"
 			>
 				<TeamCrest team={player.team} size={44} />

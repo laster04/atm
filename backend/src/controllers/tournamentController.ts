@@ -9,7 +9,7 @@ import { teamAllowance } from '../services/plans/tournamentPlan.js';
 import { publicExtras } from '../services/tournaments/plus.js';
 
 const tournamentInclude = {
-  series: { select: { id: true, name: true, sportType: true, logo: true, visibility: true } },
+  series: { select: { id: true, name: true, path: true, sportType: true, logo: true, visibility: true } },
   _count: { select: { teams: true, groups: true, games: true } },
 };
 
@@ -34,7 +34,7 @@ export const getTournamentById = async (req: Request<PathParams>, res: Response)
     const tournament = await prisma.tournament.findUnique({
       where: { id: id },
       include: {
-        series: { select: { id: true, name: true, sportType: true, logo: true, visibility: true } },
+        series: { select: { id: true, name: true, path: true, sportType: true, logo: true, visibility: true } },
         teams: { orderBy: { name: 'asc' } },
         groups: {
           include: {

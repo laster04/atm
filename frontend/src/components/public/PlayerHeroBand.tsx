@@ -5,6 +5,7 @@ import type { Player } from '@types';
 import TeamCrest from './TeamCrest';
 import type { Crumb } from './PublicHero';
 import { positionLabel } from '@/utils/playerPositions';
+import { teamPath } from '@/utils/addresses';
 
 interface PlayerHeroBandProps {
 	player: Player;
@@ -60,7 +61,7 @@ export default function PlayerHeroBand({ player, crumbs }: PlayerHeroBandProps) 
 						<div className="flex flex-wrap items-center gap-2.5">
 							{player.team && (
 								<Link
-									to={`/teams/${player.team.id}`}
+									to={teamPath(player.team)}
 									className="flex items-center gap-2 rounded-full bg-white/12 px-3 py-1.5 text-[13px] font-semibold text-white hover:bg-white/20"
 								>
 									<TeamCrest team={player.team} size={18} />

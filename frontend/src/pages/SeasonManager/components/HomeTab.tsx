@@ -12,6 +12,7 @@ import LeagueTable from './LeagueTable';
 import SeasonChecklist from './SeasonChecklist';
 import { isSkipped } from './setup';
 import Shell, { datesPath, gamePath, HomeHeader, tabPath, viewPath } from './Shell';
+import { seasonPath } from '@/utils/addresses';
 
 /** Each result asked for on its own up to here; more of them would push everything else away. */
 const RESULTS_LISTED = 4;
@@ -181,7 +182,7 @@ export default function HomeTab() {
 									{t('seasonHub.quick.date')}
 								</Link>
 							)}
-							<Link to={`/season-detail/${season.id}`} className={quickLink}>
+							<Link to={seasonPath(season)} className={quickLink}>
 								<Globe className={quickIcon} aria-hidden />
 								{t('seasonHub.quick.publicPage')}
 							</Link>

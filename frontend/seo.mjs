@@ -1,16 +1,21 @@
 /**
- * The season pages as a search engine or a link preview needs them. The app
- * is drawn by JavaScript, which many of them do not run, so the server writes
- * the season's title, description, picture and address into the page itself.
+ * The pages of leagues, seasons, teams, games, players and tournaments, before
+ * the app takes over.
  *
- * Everything here comes from people (names, descriptions), so every value is
- * escaped before it goes into the page.
+ * Each has one public address (backend services/addresses). A request for any
+ * other - an old link with an id, a name from before a rename - is sent there
+ * for good, so links, printed codes and search results keep working.
+ *
+ * The app is drawn by JavaScript, which many search engines and link previews
+ * do not run, so a season's title, description, picture and address are also
+ * written into its page here. They come from people, so every value is escaped.
  */
 
-const SEASON_PATH = /^\/season-detail\/([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})\/?$/i
-const FRESH_MS = 5 * 60_000
+const RECORD_PATH = /^\/(?:(?:leagues|season-detail|teams|players|games|tournaments|tournament)\/[^/]+|(?:leagues|tournaments)\/[^/]+\/[^/]+|tournament\/games\/[^/]+)\/?$/i
+const SEASON_FRESH_MS = 5 * 60_000
+// Short, and never stale: a record just hidden must soon be out of reach.
+const ADDRESS_FRESH_MS = 60_000
 const WAIT_MS = 1500
-const KEEP = 500
 const DESCRIPTION_LENGTH = 220
 
 const escapeHtml = (value) =>
@@ -70,9 +75,9 @@ function describe(season, text, language) {
 }
 
 /** The page's HTML with the season written into it. */
-export function seasonPage(html, season, { id, language, texts, site, negotiated }) {
+export function seasonPage(html, season, { path, language, texts, site, negotiated }) {
   const text = texts[language]
-  const address = `${site}/season-detail/${id.toLowerCase()}`
+  const address = `${site}${path}`
   const title = `${fill(text.title, { name: seasonTitle(season) })} | ATM`
   const description = describe(season, text, language)
   const logo = season.league?.logo
@@ -81,7 +86,7 @@ export function seasonPage(html, season, { id, language, texts, site, negotiated
   const crumbs = [
     { name: text.home, item: `${site}/` },
     season.league
-      ? { name: season.league.name, item: `${site}/leagues/${season.league.id}` }
+      ? { name: season.league.name, item: `${site}${season.league.path ?? `/leagues/${season.league.id}`}` }
       : { name: text.seasons, item: `${site}/seasons` },
     { name: season.name, item: address },
   ]
@@ -105,7 +110,7 @@ export function seasonPage(html, season, { id, language, texts, site, negotiated
     })}</script>`,
   ].join('\n    ')
   const teams = (season.teams ?? [])
-    .map((team) => `<li><a href="/teams/${escapeHtml(team.id)}">${escapeHtml(team.name)}</a></li>`).join('')
+    .map((team) => `<li><a href="${escapeHtml(team.path ?? `/teams/${team.id}`)}">${escapeHtml(team.name)}</a></li>`).join('')
   const plain = `<noscript><h1>${escapeHtml(seasonTitle(season))}</h1><p>${escapeHtml(description)}</p>${teams && `<ul>${teams}</ul>`}</noscript>`
 
   return withLanguage(html, language, negotiated)
@@ -116,51 +121,84 @@ export function seasonPage(html, season, { id, language, texts, site, negotiated
 
 // data-lang tells the app which language to open in when the visitor asked for none.
 const withLanguage = (html, language, negotiated) =>
-  html.replace(/<html lang="[^"]*"/, () => `<html lang="${language}"${negotiated ? '' : ` data-lang="${language}"`}`)
+  html.replace(/(<html [^>]*?)lang="[^"]*"/, (_, before) => `${before}lang="${language}"${negotiated ? '' : ` data-lang="${language}"`}`)
 
-/** Answers season pages; anything it cannot improve is left to the caller. */
-export function seasonPages({ html, texts, api, site }) {
+// Tells the app which record its first address belongs to, so it need not ask.
+const withRecord = (html, { id, path }) =>
+  html.replace('<html ', () => `<html data-address="${escapeHtml(path)}" data-record="${escapeHtml(id)}" `)
+
+/**
+ * Remembers answers by key for a while. With `stale`, an older one is still
+ * given at once and refreshed behind the visitor's back; without it the
+ * visitor waits for the new one.
+ */
+function remembering(load, { freshMs, keep, stale = false }) {
   const known = new Map()
+  return (key) => {
+    const entry = known.get(key)
+    if (entry && Date.now() - entry.at < freshMs) return entry.answer
+    if (entry?.loading) return (stale && entry.answer) || entry.loading
+    const loading = load(key)
+    known.delete(key)
+    known.set(key, { ...entry, at: entry?.at ?? 0, loading })
+    if (known.size > keep) known.delete(known.keys().next().value)
+    loading.then(
+      (answer) => known.set(key, { answer: Promise.resolve(answer), at: Date.now() }),
+      () => { if (entry) known.set(key, { ...entry, loading: undefined }); else known.delete(key) },
+    )
+    return (stale && entry?.answer) || loading
+  }
+}
 
-  const load = async (id) => {
-    const response = await fetch(`${api}/seasons/${id}`, { signal: AbortSignal.timeout(WAIT_MS * 4) })
-    // Missing and private look the same from outside, and stay out of search.
+/**
+ * Answers the pages above with `{ html }` or `{ location }`, the address to
+ * redirect to. Null leaves the request to the caller.
+ */
+export function recordPages({ html, texts, api, site }) {
+  const ask = (path) => fetch(`${api}${path}`, { signal: AbortSignal.timeout(WAIT_MS * 4) })
+
+  const recordAt = remembering(async (pathname) => {
+    const response = await ask(`/addresses/resolve?path=${encodeURIComponent(pathname)}`)
+    if (response.ok) return response.json()
+    // Missing and private look the same from outside. Any other 404 is an API
+    // that does not know addresses yet, and says nothing about the record.
+    if (response.status === 404 && (await response.json()).code === 'ADDRESS_NOT_FOUND') return null
+    throw new Error(`Address answered ${response.status}`)
+  }, { freshMs: ADDRESS_FRESH_MS, keep: 5000 })
+
+  const seasonOf = remembering(async (id) => {
+    const response = await ask(`/seasons/${id}`)
     if (response.status === 404 || response.status === 403) return null
     if (!response.ok) throw new Error(`Season answered ${response.status}`)
     return response.json()
-  }
+  }, { freshMs: SEASON_FRESH_MS, keep: 500, stale: true })
 
-  // A known season is shown at once and refreshed behind the visitor's back.
-  const seasonOf = (id) => {
-    const entry = known.get(id)
-    if (entry && Date.now() - entry.at < FRESH_MS) return entry.season
-    if (!entry?.loading) {
-      const loading = load(id)
-      known.delete(id)
-      known.set(id, { ...entry, at: entry?.at ?? 0, loading })
-      if (known.size > KEEP) known.delete(known.keys().next().value)
-      loading.then(
-        (season) => known.set(id, { season: Promise.resolve(season), at: Date.now() }),
-        () => { if (entry) known.set(id, { ...entry, loading: undefined }); else known.delete(id) },
-      )
-      return entry?.season ?? loading
+  const hidden = { html: html.replace('</head>', '  <meta name="robots" content="noindex" data-seo />\n  </head>') }
+
+  const answer = async (pathname, request) => {
+    const record = await recordAt(pathname)
+    if (!record) return hidden
+    if (record.path !== pathname) return { location: record.path + new URL(request.url, 'http://localhost').search }
+    const page = withRecord(html, record)
+    if (record.kind !== 'season') return { html: page }
+    const season = await seasonOf(record.id)
+    if (!season) return hidden
+    return {
+      html: seasonPage(page, season, {
+        path: record.path, language: languageFor(request, texts), texts, site, negotiated: asksForLanguage(request),
+      }),
     }
-    return entry.season ?? entry.loading
   }
 
   return async (pathname, request) => {
-    const id = SEASON_PATH.exec(pathname)?.[1]?.toLowerCase()
-    if (!id || (request.method !== 'GET' && request.method !== 'HEAD')) return null
+    if (!RECORD_PATH.test(pathname) || (request.method !== 'GET' && request.method !== 'HEAD')) return null
     let timer
     try {
-      const late = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Season took too long')), WAIT_MS) })
-      const season = await Promise.race([seasonOf(id), late])
-      if (!season) return html.replace('</head>', '  <meta name="robots" content="noindex" data-seo />\n  </head>')
-      const language = languageFor(request, texts)
-      return seasonPage(html, season, { id, language, texts, site, negotiated: asksForLanguage(request) })
+      const late = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('The API took too long')), WAIT_MS) })
+      return await Promise.race([answer(pathname, request), late])
     } catch (error) {
-      // The app loads the season itself, so a visitor loses nothing.
-      console.error('Season page error:', error.message)
+      // The app finds the record itself, so a visitor loses nothing.
+      console.error('Record page error:', error.message)
       return null
     } finally {
       clearTimeout(timer)

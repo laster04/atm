@@ -27,7 +27,7 @@ export const getMyTeams = async (req: AuthRequest, res: Response): Promise<void>
           include: {
             season: {
               include: {
-                league: { select: { id: true, name: true, sportType: true } }
+                league: { select: { id: true, name: true, path: true, sportType: true } }
               }
             }
           }
@@ -37,13 +37,13 @@ export const getMyTeams = async (req: AuthRequest, res: Response): Promise<void>
         // Only the next fixture still ahead on each side; the list screen shows one.
         homeGames: {
           where: { status: 'SCHEDULED', date: { gte: now } },
-          include: { awayTeam: { select: { id: true, name: true } } },
+          include: { awayTeam: { select: { id: true, name: true, path: true } } },
           orderBy: { date: 'asc' },
           take: 1
         },
         awayGames: {
           where: { status: 'SCHEDULED', date: { gte: now } },
-          include: { homeTeam: { select: { id: true, name: true } } },
+          include: { homeTeam: { select: { id: true, name: true, path: true } } },
           orderBy: { date: 'asc' },
           take: 1
         }
@@ -89,6 +89,13 @@ export const getTeamsBySeasonId = async (req: Request<PathParams>, res: Response
   }
 };
 
+// A game with what its public address is made of.
+const linkedGame = {
+  homeTeam: { select: { id: true, name: true, logo: true, primaryColor: true, path: true } },
+  awayTeam: { select: { id: true, name: true, logo: true, primaryColor: true, path: true } },
+  season: { select: { id: true, name: true, path: true } },
+} as const;
+
 export const getTeamById = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
@@ -104,7 +111,7 @@ export const getTeamById = async (req: AuthRequest, res: Response): Promise<void
           include: {
             season: {
               include: {
-                league: { select: { id: true, name: true, sportType: true } }
+                league: { select: { id: true, name: true, path: true, sportType: true } }
               }
             }
           }
@@ -113,16 +120,12 @@ export const getTeamById = async (req: AuthRequest, res: Response): Promise<void
         manager: { select: { id: true, name: true, email: true } },
         homeGames: {
           where: { season: shownSeason },
-          include: {
-            awayTeam: { select: { id: true, name: true, logo: true, primaryColor: true } }
-          },
+          include: linkedGame,
           orderBy: { date: 'asc' }
         },
         awayGames: {
           where: { season: shownSeason },
-          include: {
-            homeTeam: { select: { id: true, name: true, logo: true, primaryColor: true } }
-          },
+          include: linkedGame,
           orderBy: { date: 'asc' }
         }
       }
@@ -563,7 +566,7 @@ export const getPublicTeams = async (req: AuthRequest, res: Response): Promise<v
             where: { season: listedSeason },
             include: {
               season: {
-                include: { league: { select: { id: true, name: true, sportType: true } } }
+                include: { league: { select: { id: true, name: true, path: true, sportType: true } } }
               }
             }
           }

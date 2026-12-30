@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Panel, TeamCrest } from '@/components/public';
 import type { SportProfile } from '@/utils/sportProfiles';
 import type { GameDetail } from '@types';
+import { playerPath } from '@/utils/addresses';
 
 /** Each team's players with what they did, in the numbers the sport keeps. */
 export default function PlayerLines({ detail, profile }: { detail: GameDetail; profile: SportProfile }) {
@@ -44,7 +45,7 @@ export default function PlayerLines({ detail, profile }: { detail: GameDetail; p
 											<tr key={line.player.id}>
 												<th scope="row" className="border-b border-border-subtle py-2 text-left font-semibold">
 													<span className="inline-block w-7 font-normal text-muted-foreground">{line.player.number ?? ''}</span>
-													<Link to={`/players/${line.player.id}`} className="hover:text-primary">{line.player.name}</Link>
+													<Link to={playerPath(line.player, line.teamId === detail.game.homeTeam.id ? detail.game.homeTeam : detail.game.awayTeam)} className="hover:text-primary">{line.player.name}</Link>
 												</th>
 												{profile.stats.map((key) => (
 													<td key={key} className="border-b border-border-subtle py-2 text-center">{line[key] ?? 0}</td>

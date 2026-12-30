@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { CalendarDays, LayoutGrid, MapPin, Trophy, Users } from 'lucide-react';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
@@ -14,6 +14,8 @@ import PlayoffBracket from './components/PlayoffBracket';
 import TeamsTab from './components/TeamsTab';
 import { seedLabels, sportContext } from './components/shared';
 import RegistrationButton from '@/components/registrations/RegistrationButton';
+import { seriesPath, tournamentPath } from '@/utils/addresses';
+import { useOwnAddress, useRecordId } from '@/hooks/useRecordAddress';
 
 type TournamentTab = 'groups' | 'schedule' | 'playoff' | 'teams';
 
@@ -27,7 +29,7 @@ const STATUS_TONE: Record<string, string> = {
 
 export default function TournamentDetailScreen() {
 	const { t, i18n } = useTranslation();
-	const { id } = useParams<{ id: string }>();
+	const { id, missing } = useRecordId();
 	const [searchParams, setSearchParams] = useSearchParams();
 	const [tournament, setTournament] = useState<Tournament | null>(null);
 	const [standings, setStandings] = useState<Record<string, TournamentStanding[]>>({});
@@ -38,6 +40,7 @@ export default function TournamentDetailScreen() {
 	useLightChrome(light);
 
 	useDocumentTitle([tournament?.name, tournament?.series?.name]);
+	useOwnAddress(id, tournament && { id: tournament.id, path: tournamentPath(tournament) });
 
 	useEffect(() => {
 		if (!id) return;
@@ -59,7 +62,7 @@ export default function TournamentDetailScreen() {
 			.finally(() => setLoading(false));
 	}, [id]);
 
-	if (loading && !tournament) {
+	if (loading && !tournament && !missing) {
 		return (
 			<div className="mx-auto max-w-[1600px] px-4 py-16 text-center text-muted-foreground sm:px-8">
 				{t('tournamentDetail.loading')}
@@ -67,7 +70,7 @@ export default function TournamentDetailScreen() {
 		);
 	}
 
-	if (!tournament) {
+	if (!tournament || missing) {
 		return (
 			<div className="mx-auto max-w-[1600px] px-4 py-16 text-center text-muted-foreground sm:px-8">
 				{t('tournamentDetail.notFound')}
@@ -101,7 +104,7 @@ export default function TournamentDetailScreen() {
 				crumbs={light ? undefined : [
 					{ label: t('public.nav.home'), to: '/' },
 					{ label: t('public.nav.tournaments'), to: '/tournaments' },
-					...(series ? [{ label: series.name, to: `/tournaments/${series.id}` }] : []),
+					...(series ? [{ label: series.name, to: seriesPath(series) }] : []),
 					{ label: tournament.name },
 				]}
 				badge={
@@ -157,7 +160,7 @@ export default function TournamentDetailScreen() {
 				{activeTab === 'groups' && <GroupsTab tournament={tournament} standings={standings} context={context} />}
 				{activeTab === 'schedule' && <ScheduleTab tournament={tournament} />}
 				{activeTab === 'playoff' && (
-					<PlayoffBracket games={tournament.games ?? []} seeds={seedLabels(tournament, standings)} />
+					<PlayoffBracket tournament={tournament} seeds={seedLabels(tournament, standings)} />
 				)}
 				{activeTab === 'teams' && <TeamsTab tournament={tournament} standings={standings} context={context} />}
 			</div>

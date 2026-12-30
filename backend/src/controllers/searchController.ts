@@ -36,7 +36,7 @@ export const searchAll = async (req: AuthRequest, res: Response): Promise<void> 
 		const [teams, players, seasons, leagues, users, tournaments] = await Promise.all([
 			prisma.team.findMany({
 				where: { AND: [{ name: contains }, listedTeamWhere(req.user)] },
-				select: { id: true, name: true, logo: true, primaryColor: true, _count: { select: { players: true } } },
+				select: { id: true, name: true, logo: true, primaryColor: true, path: true, _count: { select: { players: true } } },
 				orderBy: { name: 'asc' },
 				take: perKind
 			}),
@@ -44,7 +44,7 @@ export const searchAll = async (req: AuthRequest, res: Response): Promise<void> 
 				where: { AND: [{ name: contains }, listedPlayerWhere(req.user)] },
 				select: {
 					id: true, name: true, number: true, position: true,
-					team: { select: { id: true, name: true, primaryColor: true } }
+					team: { select: { id: true, name: true, primaryColor: true, path: true } }
 				},
 				orderBy: { name: 'asc' },
 				take: perKind
@@ -52,8 +52,8 @@ export const searchAll = async (req: AuthRequest, res: Response): Promise<void> 
 			prisma.season.findMany({
 				where: { AND: [{ name: contains }, listedSeasonWhere(req.user)] },
 				select: {
-					id: true, name: true, status: true, startDate: true, endDate: true,
-					league: { select: { id: true, name: true, sportType: true, logo: true } }
+					id: true, name: true, path: true, status: true, startDate: true, endDate: true,
+					league: { select: { id: true, name: true, path: true, sportType: true, logo: true } }
 				},
 				orderBy: { startDate: 'desc' },
 				take: perKind
@@ -61,7 +61,7 @@ export const searchAll = async (req: AuthRequest, res: Response): Promise<void> 
 			prisma.league.findMany({
 				where: { AND: [{ name: contains }, listedLeagueWhere(req.user)] },
 				select: {
-					id: true, name: true, sportType: true, logo: true,
+					id: true, name: true, path: true, sportType: true, logo: true,
 					_count: { select: { seasons: { where: listedSeasonInLeagueWhere(req.user) } } }
 				},
 				orderBy: { name: 'asc' },

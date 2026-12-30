@@ -8,6 +8,7 @@ import type { League, PublicPlayer } from '@types';
 import { EmptyState, PublicHero, TeamCrest } from '@/components/public';
 import FilterTabs, { type FilterTab } from '@/components/public/FilterTabs';
 import { positionLabel } from '@/utils/playerPositions';
+import { playerPath, teamPath } from '@/utils/addresses';
 
 const PAGE_SIZE = 40;
 type Sort = 'points' | 'name';
@@ -147,7 +148,7 @@ export default function PlayersScreen() {
 													{sort === 'points' ? index + 1 : (player.number ?? '—')}
 												</Td>
 												<Td className="text-left">
-													<Link to={`/players/${player.id}`} className="font-semibold text-foreground hover:text-primary">
+													<Link to={playerPath(player, player.team)} className="font-semibold text-foreground hover:text-primary">
 														{player.name}
 													</Link>
 													{player.position && (
@@ -155,7 +156,7 @@ export default function PlayersScreen() {
 													)}
 												</Td>
 												<Td className="text-left">
-													<Link to={`/teams/${player.team.id}`} className="flex items-center gap-2.5 text-subtle-foreground hover:text-foreground">
+													<Link to={teamPath(player.team)} className="flex items-center gap-2.5 text-subtle-foreground hover:text-foreground">
 														<TeamCrest team={player.team} size={24} />
 														<span className="truncate">{player.team.name}</span>
 													</Link>

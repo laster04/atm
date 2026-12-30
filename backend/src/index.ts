@@ -3,6 +3,7 @@ import app from './app.js';
 import { startVatCheckRetry } from './jobs/vatCheckRetry.js';
 import { startFileSweep } from './jobs/fileSweep.js';
 import { startClaimDeadline } from './jobs/claimDeadline.js';
+import { startAddressSync } from './jobs/addressSync.js';
 
 dotenv.config({ quiet: true });
 
@@ -17,3 +18,4 @@ app.listen(PORT, (error) => {
 
 startFileSweep();
 startClaimDeadline();
+startAddressSync();

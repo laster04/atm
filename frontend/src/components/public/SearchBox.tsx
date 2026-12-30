@@ -5,6 +5,7 @@ import { Search, X } from 'lucide-react';
 import LeagueLogo from '@/components/LeagueLogo';
 import { searchApi } from '@/services/api';
 import type { SearchResults } from '@types';
+import { leaguePath, playerPath, seasonPath, teamPath } from '@/utils/addresses';
 
 interface SearchBoxProps {
 	/** Header search sits on the navy hero on the landing page. */
@@ -115,7 +116,7 @@ export default function SearchBox({ tone = 'light', className = '' }: SearchBoxP
 					{results.teams.length > 0 && (
 						<Group label={t('public.search.teams')}>
 							{results.teams.map((team) => (
-								<Row key={team.id} onClick={() => go(`/teams/${team.id}`)}>
+								<Row key={team.id} onClick={() => go(teamPath(team))}>
 									<span
 										className="size-6 shrink-0 rounded-md"
 										style={{ backgroundColor: team.primaryColor || 'rgb(var(--navy))' }}
@@ -132,7 +133,7 @@ export default function SearchBox({ tone = 'light', className = '' }: SearchBoxP
 					{results.players.length > 0 && (
 						<Group label={t('public.search.players')}>
 							{results.players.map((player) => (
-								<Row key={player.id} onClick={() => go(`/players/${player.id}`)}>
+								<Row key={player.id} onClick={() => go(playerPath(player, player.team))}>
 									<span
 										className="flex size-6 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white"
 										style={{ backgroundColor: player.team.primaryColor || 'rgb(var(--navy))' }}
@@ -149,7 +150,7 @@ export default function SearchBox({ tone = 'light', className = '' }: SearchBoxP
 					{results.seasons.length > 0 && (
 						<Group label={t('public.search.seasons')}>
 							{results.seasons.map((season) => (
-								<Row key={season.id} onClick={() => go(`/season-detail/${season.id}`)}>
+								<Row key={season.id} onClick={() => go(seasonPath(season))}>
 									<LeagueLogo name={season.league.name} logo={season.league.logo} className="size-6 rounded-md text-[11px]" />
 									<span className="flex-1 truncate font-medium">{season.name}</span>
 									<span className="truncate text-xs text-muted-foreground">{season.league.name}</span>
@@ -161,7 +162,7 @@ export default function SearchBox({ tone = 'light', className = '' }: SearchBoxP
 					{results.leagues.length > 0 && (
 						<Group label={t('public.search.leagues')}>
 							{results.leagues.map((league) => (
-								<Row key={league.id} onClick={() => go(`/leagues/${league.id}`)}>
+								<Row key={league.id} onClick={() => go(leaguePath(league))}>
 									<LeagueLogo name={league.name} logo={league.logo} className="size-6 rounded-md text-[11px]" />
 									<span className="flex-1 truncate font-medium">{league.name}</span>
 									<span className="text-xs text-muted-foreground">

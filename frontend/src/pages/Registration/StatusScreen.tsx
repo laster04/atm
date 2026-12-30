@@ -7,6 +7,7 @@ import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { PublicHero, useLightChrome } from '@/components/public';
 import type { RegistrationStatus, RegistrationStatusView } from '@types';
 import { formatDateShort } from '@/utils/date';
+import { seasonPath, tournamentPath } from '@/utils/addresses';
 
 const TONE: Record<RegistrationStatus, { bg: string; fg: string }> = {
 	PENDING: { bg: '#dbeafe', fg: '#1e3a8a' },
@@ -67,7 +68,7 @@ export default function RegistrationStatusScreen() {
 
 	const tone = TONE[view.status];
 	const waiting = view.status === 'PENDING' || view.status === 'WAITLISTED';
-	const competitionPath = view.competition.kind === 'season' ? `/season-detail/${view.competition.id}` : `/tournament/${view.competition.id}`;
+	const competitionPath = view.competition.kind === 'season' ? seasonPath(view.competition) : tournamentPath(view.competition);
 	const details = [
 		{ label: t('registration.contactName'), value: view.contactName },
 		{ label: t('registration.email'), value: view.email },

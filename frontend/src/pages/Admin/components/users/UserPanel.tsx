@@ -13,6 +13,7 @@ import { AuditTrail } from '../audit/AuditChanges';
 import UserFormModal, { type UserFormData } from './UserFormModal';
 import { formatDay, formatInstant } from '../format';
 import { ADMIN_GOLD, ADMIN_INK } from '../util';
+import { leaguePath } from '@/utils/addresses';
 
 interface UserPanelProps {
 	id: string;
@@ -149,7 +150,7 @@ export default function UserPanel({ id, onClose, onChanged }: UserPanelProps) {
 					<h3 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{t('adminShell.users.leagues')}</h3>
 					{user.managedLeagues.map((league) => (
 						<div key={league.id} className="flex flex-col gap-1 rounded-lg border border-border p-2.5">
-							<Link to={`/leagues/${league.id}`} className="font-semibold">{league.name}</Link>
+							<Link to={leaguePath(league)} className="font-semibold">{league.name}</Link>
 							{league.seasons.map((season) => (
 								<Link key={season.id} to={`/season-management/${season.id}`} className="flex justify-between gap-2 text-[13px]">
 									<span>{season.name}</span>

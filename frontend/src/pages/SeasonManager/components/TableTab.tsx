@@ -10,6 +10,7 @@ import { hasLiveGames } from '@/utils/liveTable';
 import { useSeason } from '../workspace';
 import LeagueTable from './LeagueTable';
 import Shell, { TabHeader, tabPath, viewPath } from './Shell';
+import { seasonPath } from '@/utils/addresses';
 
 /** Who leads, what is still missing from it, and telling everyone. */
 export default function TableTab() {
@@ -104,7 +105,7 @@ export default function TableTab() {
 							icon={BarChart3}
 							title={t('seasonManagement.result.openPlayerStats')}
 							text={t('seasonHub.table.playersHint')}
-							to={`/season-detail/${season.id}?tab=players`}
+							to={`${seasonPath(season)}?tab=players`}
 						/>
 					</div>
 				</Section>

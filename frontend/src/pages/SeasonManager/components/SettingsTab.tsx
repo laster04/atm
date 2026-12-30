@@ -14,6 +14,7 @@ import { useSeason } from '../workspace';
 import LeaguePlanCard from './LeaguePlanCard';
 import Shell, { SeasonMark, TabHeader, viewPath } from './Shell';
 import VisibilityChoice from './VisibilityChoice';
+import { seasonPath } from '@/utils/addresses';
 
 /** How the season is set up: who sees it, how results are settled, its plan and its end. */
 export default function SettingsTab() {
@@ -90,7 +91,7 @@ export default function SettingsTab() {
 
 				<Section title={t('seasonHub.settings.web')}>
 					<div className={rows}>
-						<IconRow icon={Globe} title={t('seasonHub.quick.publicPage')} text={t('seasonHub.settings.publicPageHint')} to={`/season-detail/${season.id}`} />
+						<IconRow icon={Globe} title={t('seasonHub.quick.publicPage')} text={t('seasonHub.settings.publicPageHint')} to={seasonPath(season)} />
 						<IconRow icon={Code2} title={t('embedPanel.title')} text={t('embedPanel.hint')} to={viewPath(season.id, 'settings', 'web')} />
 					</div>
 				</Section>

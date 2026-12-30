@@ -482,7 +482,7 @@ export const getPublicPlayers = async (req: AuthRequest, res: Response): Promise
       prisma.player.findMany({
         where,
         include: {
-          team: { select: { id: true, name: true, logo: true, primaryColor: true } }
+          team: { select: { id: true, name: true, logo: true, primaryColor: true, path: true } }
         },
         orderBy: [{ name: 'asc' }],
         ...(byPoints ? {} : { take, skip })

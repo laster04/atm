@@ -19,6 +19,8 @@ import { positionLabel, positionsForSports, teamSports } from '@/utils/playerPos
 import { profileFor } from '@/utils/sportProfiles';
 import type { SportType, StatKey } from '@types';
 import LogoImage from '@/components/LogoImage';
+import { teamPath } from '@/utils/addresses';
+import { nameForTitle } from '@/components/CookieConsent';
 
 interface GameStatForm {
   gameId: string;
@@ -47,7 +49,7 @@ export default function PlayerDetailPage() {
   const [teamGames, setTeamGames] = useState<GameStatForm[]>([]);
   const [savingGames, setSavingGames] = useState(false);
 
-  useDocumentTitle([t('admin.tabs.player.title'), player?.name]);
+  useDocumentTitle([t('admin.tabs.player.title'), nameForTitle(player?.name)]);
 
   useEffect(() => {
     if (!id) return;
@@ -518,7 +520,7 @@ export default function PlayerDetailPage() {
             <CardContent>
               {player.team ? (
                 <Link
-                  to={`/teams/${player.team.id}`}
+                  to={teamPath(player.team)}
                   className="block p-4 border rounded-lg hover:bg-muted transition-colors"
                 >
                   <div className="flex items-center gap-3">

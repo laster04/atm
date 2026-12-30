@@ -125,7 +125,7 @@ export const getAllSeasons = async (req: AuthRequest, res: Response): Promise<vo
     const seasons = await prisma.season.findMany({
       where: listedSeasonWhere(req.user),
       include: {
-        league: { select: { id: true, name: true, sportType: true, logo: true, managerId: true, visibility: true } },
+        league: { select: { id: true, name: true, path: true, sportType: true, logo: true, managerId: true, visibility: true } },
         _count: { select: { seasonTeams: true, games: true } },
         registrationWindow: { select: { open: true, deadline: true } },
       },
@@ -148,7 +148,7 @@ export const getMySeasons = async (req: AuthRequest, res: Response): Promise<voi
     const seasons = await prisma.season.findMany({
       where: { league: { managerId: req.user!.id } },
       include: {
-        league: { select: { id: true, name: true, sportType: true, logo: true, managerId: true, visibility: true } },
+        league: { select: { id: true, name: true, path: true, sportType: true, logo: true, managerId: true, visibility: true } },
         _count: { select: { seasonTeams: true, games: true } }
       },
       orderBy: { startDate: 'desc' }
@@ -166,7 +166,7 @@ export const getSeasonById = async (req: Request<PathParams>, res: Response): Pr
     const season = await prisma.season.findUnique({
       where: { id: id },
       include: {
-        league: { select: { id: true, name: true, sportType: true, logo: true, description: true, managerId: true, visibility: true } },
+        league: { select: { id: true, name: true, path: true, sportType: true, logo: true, description: true, managerId: true, visibility: true } },
         seasonTeams: {
           include: {
             team: {
@@ -237,7 +237,7 @@ export const createSeason = async (req: AuthRequest, res: Response): Promise<voi
           ...(visibility && { visibility })
         },
         include: {
-          league: { select: { id: true, name: true, sportType: true, logo: true, managerId: true, visibility: true } },
+          league: { select: { id: true, name: true, path: true, sportType: true, logo: true, managerId: true, visibility: true } },
           _count: { select: { seasonTeams: true, games: true } }
         }
       });
@@ -333,7 +333,7 @@ export const updateSeason = async (req: AuthRequest, res: Response): Promise<voi
         })
       },
       include: {
-        league: { select: { id: true, name: true, sportType: true, logo: true, managerId: true, visibility: true } },
+        league: { select: { id: true, name: true, path: true, sportType: true, logo: true, managerId: true, visibility: true } },
         _count: { select: { seasonTeams: true, games: true } }
       }
     });
@@ -398,7 +398,7 @@ export const getSeasonStandings = async (req: Request<PathParams>, res: Response
 
     const seasonTeams = await prisma.seasonTeam.findMany({
       where: { seasonId },
-      include: { team: { select: { id: true, name: true, logo: true, primaryColor: true } } }
+      include: { team: { select: { id: true, name: true, logo: true, primaryColor: true, path: true } } }
     });
     const teams = seasonTeams.map(st => st.team);
 
@@ -435,7 +435,7 @@ export const getTeamStanding = async (req: Request<PathParams>, res: Response): 
 
     const seasonTeamEntry = await prisma.seasonTeam.findUnique({
       where: { seasonId_teamId: { seasonId, teamId: teamIdNum } },
-      include: { team: { select: { id: true, name: true, logo: true } } }
+      include: { team: { select: { id: true, name: true, logo: true, path: true } } }
     });
 
     if (!seasonTeamEntry) {
@@ -447,7 +447,7 @@ export const getTeamStanding = async (req: Request<PathParams>, res: Response): 
 
     const allSeasonTeams = await prisma.seasonTeam.findMany({
       where: { seasonId },
-      include: { team: { select: { id: true, name: true, logo: true } } }
+      include: { team: { select: { id: true, name: true, logo: true, path: true } } }
     });
     const allTeams = allSeasonTeams.map(st => st.team);
 
@@ -531,7 +531,7 @@ export const archiveSeason = async (req: AuthRequest, res: Response): Promise<vo
 
       const seasonTeams = await tx.seasonTeam.findMany({
         where: { seasonId },
-        include: { team: { select: { id: true, name: true, logo: true, primaryColor: true } } }
+        include: { team: { select: { id: true, name: true, logo: true, primaryColor: true, path: true } } }
       });
       const teams = seasonTeams.map(st => st.team);
 
@@ -650,7 +650,7 @@ export const archiveSeason = async (req: AuthRequest, res: Response): Promise<vo
           archivedGoals: playedGames.reduce((sum, g) => sum + (g.homeScore ?? 0) + (g.awayScore ?? 0), 0),
         },
         include: {
-          league: { select: { id: true, name: true, sportType: true, logo: true, managerId: true, visibility: true } },
+          league: { select: { id: true, name: true, path: true, sportType: true, logo: true, managerId: true, visibility: true } },
           _count: { select: { seasonTeams: true, games: true } }
         }
       });
@@ -839,7 +839,7 @@ export const getSeasonsByLeague = async (req: AuthRequest, res: Response): Promi
     const seasons = await prisma.season.findMany({
       where: { AND: [{ leagueId: leagueId }, listedSeasonInLeagueWhere(req.user)] },
       include: {
-        league: { select: { id: true, name: true, sportType: true, logo: true, managerId: true, visibility: true } },
+        league: { select: { id: true, name: true, path: true, sportType: true, logo: true, managerId: true, visibility: true } },
         _count: { select: { seasonTeams: true, games: true } }
       },
       orderBy: { startDate: 'desc' }

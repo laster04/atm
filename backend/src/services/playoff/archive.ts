@@ -23,7 +23,7 @@ export interface SeriesArchive {
   awayWins: number;
 }
 
-const teamRef = { select: { id: true, name: true, logo: true, primaryColor: true } } as const;
+const teamRef = { select: { id: true, name: true, logo: true, primaryColor: true, path: true } } as const;
 
 /** Played and confirmed: the only results a series counts (services/playoff/sync). */
 const isDecided = (game: { status: string; confirmedAt: Date | null; homeScore: number | null; awayScore: number | null }) =>

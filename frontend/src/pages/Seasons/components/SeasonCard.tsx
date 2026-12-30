@@ -8,6 +8,7 @@ import { seasonGameCount } from '@/utils/season';
 import { strictest } from '@/utils/visibility';
 import LeagueLogo from '@/components/LeagueLogo';
 import ApplicationsOpenBadge from '@/components/registrations/ApplicationsOpenBadge';
+import { seasonPath } from '@/utils/addresses';
 
 /** The accent stripe reads status at a glance across a grid of cards. */
 const STRIPE: Record<SeasonStatus, string> = {
@@ -23,7 +24,7 @@ export default function SeasonCard({ season }: { season: Season }) {
 
 	return (
 		<Link
-			to={`/season-detail/${season.id}`}
+			to={seasonPath(season)}
 			className="group relative flex flex-col gap-4 overflow-hidden rounded-2xl border border-border bg-card p-5 pl-6 shadow-sm transition-shadow hover:shadow-md"
 		>
 			<span

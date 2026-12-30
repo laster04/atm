@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Info } from 'lucide-react';
 import { gameApi } from '@/services/api';
@@ -13,6 +12,8 @@ import SetsPanel from '@/components/match/SetsPanel';
 import PlayerLines from './components/PlayerLines';
 import TableExcerpt from './components/TableExcerpt';
 import Meetings from './components/Meetings';
+import { gamePath } from '@/utils/addresses';
+import { useOwnAddress, useRecordId } from '@/hooks/useRecordAddress';
 
 /**
  * The public page of one game: what happened, who did it, and where it leaves
@@ -20,7 +21,7 @@ import Meetings from './components/Meetings';
  * final table), so they have no page.
  */
 export default function GameDetailScreen() {
-	const { id } = useParams<{ id: string }>();
+	const { id, missing: nowhere } = useRecordId();
 	const { t } = useTranslation();
 	const [detail, setDetail] = useState<GameDetail | null>(null);
 	const [missing, setMissing] = useState(false);
@@ -35,9 +36,10 @@ export default function GameDetailScreen() {
 	}, [id]);
 
 	const game = detail?.game;
+	useOwnAddress(id, detail && game && { id: game.id, path: gamePath(game, detail.season) });
 	useDocumentTitle(game ? [`${game.homeTeam.name} – ${game.awayTeam.name}`, detail?.league.name] : [t('gameDetail.title')]);
 
-	if (missing) {
+	if (missing || nowhere) {
 		return (
 			<div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-8">
 				<EmptyState title={t('gameDetail.notFound')} />

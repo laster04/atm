@@ -351,7 +351,7 @@ describe('the results email', () => {
 
 describe('the email language', () => {
   const summary = {
-    seasonId: 'season',
+    seasonPath: '/leagues/league/season',
     seasonName: 'Zimní liga',
     leagueName: 'ATM',
     round: null,

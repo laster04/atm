@@ -3,11 +3,12 @@ import { useTranslation } from 'react-i18next';
 import type { Player, Team, TopScorer } from '@types';
 import { EmptyState, Panel } from '@/components/public';
 import { positionLabel } from '@/utils/playerPositions';
+import { playerPath } from '@/utils/addresses';
 
 interface RosterTableProps {
 	topScorers: TopScorer[];
 	players: Player[];
-	team: Pick<Team, 'primaryColor'>;
+	team: Pick<Team, 'primaryColor' | 'path'>;
 }
 
 /**
@@ -41,7 +42,7 @@ export default function RosterTable({ topScorers, players, team }: RosterTablePr
 					return (
 						<Link
 							key={player.id}
-							to={`/players/${player.id}`}
+							to={playerPath(player, team)}
 							className="flex items-center gap-3 rounded-xl border border-border p-3.5 transition-colors hover:bg-muted/50"
 						>
 							<span

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Panel, TeamCrest } from '@/components/public';
 import type { GameDetail } from '@types';
+import { seasonPath } from '@/utils/addresses';
 
 /**
  * The rows around both teams: each team with its neighbours, gaps closed up.
@@ -64,7 +65,7 @@ export default function TableExcerpt({ detail, volleyball }: { detail: GameDetai
 				</tbody>
 			</table>
 			<p className="border-t border-border-subtle px-5 py-3 text-sm">
-				<Link to={`/season-detail/${detail.season.id}?tab=standings`} className="font-semibold text-primary hover:underline">
+				<Link to={`${seasonPath(detail.season)}?tab=standings`} className="font-semibold text-primary hover:underline">
 					{t('gameDetail.table.full')}
 				</Link>
 			</p>

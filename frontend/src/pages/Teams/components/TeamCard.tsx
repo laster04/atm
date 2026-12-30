@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight, Users } from 'lucide-react';
 import type { PublicTeam } from '@types';
 import { TeamCrest } from '@/components/public';
+import { teamPath } from '@/utils/addresses';
 
 export default function TeamCard({ team }: { team: PublicTeam }) {
 	const { t } = useTranslation();
@@ -10,7 +11,7 @@ export default function TeamCard({ team }: { team: PublicTeam }) {
 
 	return (
 		<Link
-			to={`/teams/${team.id}`}
+			to={teamPath(team)}
 			className="group relative flex flex-col gap-4 overflow-hidden rounded-2xl border border-border bg-card p-5 pl-6 shadow-sm transition-shadow hover:shadow-md"
 		>
 			{/* The team's own colour is the card's only strong mark. */}
