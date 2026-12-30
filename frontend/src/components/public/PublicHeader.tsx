@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { changeLanguage } from '@/i18n';
 import { languageOf, menuLanguages } from '@/i18n/languages';
 import { ChevronDown, LogOut, Menu, UserCircle, X } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
@@ -116,7 +117,7 @@ export default function PublicHeader({ variant = 'solid' }: PublicHeaderProps) {
 						</DropdownMenuTrigger>
 						<DropdownMenuContent align="end">
 							{menuLanguages(i18n.language).map((language) => (
-								<DropdownMenuItem key={language.code} onClick={() => i18n.changeLanguage(language.code)} lang={language.code}>
+								<DropdownMenuItem key={language.code} onClick={() => void changeLanguage(language.code)} lang={language.code}>
 									{language.label}
 								</DropdownMenuItem>
 							))}

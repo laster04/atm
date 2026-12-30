@@ -24,12 +24,15 @@ export function seoTexts(): Plugin {
   return {
     name: 'atm-seo-texts',
     apply: 'build',
-    generateBundle() {
+    generateBundle(_, bundle) {
+      const files = Object.values(bundle).filter((file) => file.type === 'chunk')
       const texts = Object.fromEntries(LANGUAGES.map(({ code, live, locale, content }) => {
         const all = LOCALES[code]
         return [code, {
           live,
           locale,
+          // The app cannot start without it, so the page asks for it at once.
+          file: files.find((file) => file.facadeModuleId?.endsWith(`/locales/${code}.json`))?.fileName,
           ...(SEO as Record<string, SeoTexts>)[code],
           nav: { ...all.public.nav, roadmap: all.public.updates.roadmap, privacy: all.privacy.title, terms: all.terms.title },
           sports: Object.fromEntries(Object.entries(all.sports).filter(([, name]) => typeof name === 'string')),

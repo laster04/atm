@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { changeLanguage } from '@/i18n';
 import { menuLanguages } from '@/i18n/languages';
 import logoImage from '@/assets/logo-full.png';
 import { openCookieSettings } from '@/components/CookieConsent';
@@ -81,7 +82,7 @@ export default function PublicFooter() {
 								key={language.code}
 								type="button"
 								lang={language.code}
-								onClick={() => i18n.changeLanguage(language.code)}
+								onClick={() => void changeLanguage(language.code)}
 								className="self-start hover:text-white/80"
 							>
 								{language.label}
