@@ -533,17 +533,76 @@ describe('the sitemap', () => {
     expect(xml).toContain(`<loc>https://atm-online.cz/leagues/hidden-league-${stamp}</loc>`);
     expect(xml).toContain(`/leagues/hidden-league-${stamp}/hidden-season-${stamp}</loc>`);
     expect(xml).toContain(`/teams/hidden-team-${stamp}</loc>`);
-    expect(xml).toContain(`/players/${playerId.slice(0, 8)}</loc>`);
     expect(xml).toContain(`/tournaments/hidden-cup-${stamp}</loc>`);
     expect(xml).toContain(`/tournaments/hidden-cup-${stamp}/hidden-cup-${stamp}-2026</loc>`);
   });
 
-  it('dates a season by its latest result, which changes its page', async () => {
+  it('leaves out players, and teams with nothing on their page', async () => {
+    await setLeague('PUBLIC');
+    await setSeason('PUBLIC');
+    const empty = await prisma.team.create({ data: { name: `Empty Team ${stamp}` } });
+    await syncAddresses();
+    let xml = await sitemap();
+    expect(xml).not.toContain(`/teams/empty-team-${stamp}<`);
+    expect(xml).not.toContain('/players/');
+
+    await prisma.player.create({ data: { name: 'First Signing', teamId: empty.id } });
+    xml = await sitemap();
+    expect(xml).toContain(`/teams/empty-team-${stamp}<`);
+    await prisma.team.delete({ where: { id: empty.id } });
+  });
+
+  it('lists a game once it has a page', async () => {
+    await setLeague('PUBLIC');
+    await setSeason('PUBLIC');
+    await setSeries('PUBLIC');
+    await syncAddresses();
+    const league = `/games/hidden-team-${stamp}-hidden-rival-${stamp}-${gameId.slice(0, 8)}</loc>`;
+    const cup = `/tournament/games/cup-team-${stamp}-${tournamentGameId.slice(0, 8)}</loc>`;
+    let xml = await sitemap();
+    expect(xml).not.toContain(league);
+    expect(xml).not.toContain(cup);
+
+    await prisma.game.update({ where: { id: gameId }, data: { status: 'IN_PROGRESS' } });
+    await prisma.tournamentGame.update({ where: { id: tournamentGameId }, data: { status: 'COMPLETED' } });
+    xml = await sitemap();
+    expect(xml).toContain(league);
+    expect(xml).toContain(cup);
+  });
+
+  it('leaves out tennis games and opponents, who are people', async () => {
+    await setLeague('PUBLIC');
+    await setSeason('PUBLIC');
+    await setSeries('PUBLIC');
+    await prisma.league.update({ where: { id: leagueId }, data: { sportType: 'TENNIS' } });
+    await prisma.tournamentSeries.update({ where: { id: seriesId }, data: { sportType: 'TENNIS' } });
+    await syncAddresses();
+    const xml = await sitemap();
+    expect(xml).toContain(`/hidden-season-${stamp}</loc>`);
+    expect(xml).toContain(`/hidden-cup-${stamp}-2026</loc>`);
+    expect(xml).not.toContain(`/teams/hidden-team-${stamp}`);
+    expect(xml).not.toContain(gameId.slice(0, 8));
+    expect(xml).not.toContain(tournamentGameId.slice(0, 8));
+    await prisma.league.update({ where: { id: leagueId }, data: { sportType: 'HOCKEY' } });
+    await prisma.tournamentSeries.update({ where: { id: seriesId }, data: { sportType: 'HOCKEY' } });
+  });
+
+  it('dates a season and a team by the latest result, which changes their pages', async () => {
     await setLeague('PUBLIC');
     await setSeason('PUBLIC');
     const played = new Date(Date.now() + 60_000);
     await prisma.game.update({ where: { id: gameId }, data: { updatedAt: played } });
-    expect(await sitemap()).toContain(`/hidden-season-${stamp}</loc><lastmod>${played.toISOString()}</lastmod>`);
+    const xml = await sitemap();
+    expect(xml).toContain(`/hidden-season-${stamp}</loc><lastmod>${played.toISOString()}</lastmod>`);
+    expect(xml).toContain(`/teams/hidden-team-${stamp}</loc><lastmod>${played.toISOString()}</lastmod>`);
+  });
+
+  it('does not date a team by a result in a hidden season', async () => {
+    await setLeague('PUBLIC');
+    await setSeason('PRIVATE');
+    const played = new Date(Date.now() + 120_000);
+    await prisma.game.update({ where: { id: gameId }, data: { updatedAt: played } });
+    expect(await sitemap()).not.toContain(played.toISOString());
   });
 
   it('leaves out what is only reachable by link, and what is private', async () => {
@@ -560,6 +619,8 @@ describe('the sitemap', () => {
       expect(xml).not.toContain(playerId);
       expect(xml).not.toContain(seriesId);
       expect(xml).not.toContain(tournamentId);
+      expect(xml).not.toContain(gameId.slice(0, 8));
+      expect(xml).not.toContain(tournamentGameId.slice(0, 8));
     }
   });
 });

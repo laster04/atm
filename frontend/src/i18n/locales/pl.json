@@ -291,11 +291,6 @@
     "archived": "Zarchiwizowany"
   },
   "seasonDetail": {
-    "seo": {
-      "title": "{{name}} – tabela, wyniki i terminarz",
-      "description": "{{name}}: aktualna tabela, wyniki i terminarz meczów.",
-      "playing": "Grają: {{teams}}."
-    },
     "loading": "Ładowanie sezonu...",
     "notFound": "Nie znaleziono sezonu.",
     "backToSeasons": "Wróć do sezonów",
@@ -1854,6 +1849,12 @@
     "unsavedChanges_other": "{{count}} niezapisanych zmian"
   },
   "public": {
+    "notFound": {
+      "title": "Nie znaleziono strony",
+      "text": "Pod tym adresem nic nie ma. Link może być stary albo w adresie jest literówka.",
+      "home": "Na stronę główną",
+      "leagues": "Przeglądaj ligi"
+    },
     "docs": {
       "title": "Pomoc",
       "subtitle": "Poradniki dotyczące prowadzenia ligi, drużyny, zawodników i meczów. Wybierz, czym zarządzasz, i znajdź potrzebną instrukcję.",

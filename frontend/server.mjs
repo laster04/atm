@@ -1,16 +1,15 @@
 import http from 'node:http'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import compression from 'compression'
 import handler from 'serve-handler'
-import { recordPages } from './seo.mjs'
+import { pageServer } from './seo.mjs'
 
 /**
- * Serves the built app the way `serve -s dist` did - same serve-handler, same
- * dist/serve.json, every unknown path falling back to index.html - plus one
- * route `serve` cannot do: /sitemap-data.xml, fetched from the backend so the
- * data sitemap lives on this domain, as Search Console requires. Pages of a
- * league, season, team and so on go through seo.mjs, which redirects old
- * addresses and writes a season into its page.
+ * Serves the built app: files from dist through serve-handler, with the headers
+ * in dist/serve.json, and every other address through seo.mjs, which writes
+ * into the page what search engines need, redirects old addresses and answers
+ * 404 where the app has no page. /sitemap-data.xml is fetched from the backend
+ * so the data sitemap lives on this domain, as Search Console requires.
  *
  * Only the embedded widget (/embed/...) may be shown inside other websites;
  * every other page refuses to be framed, so no one can lay the app under a
@@ -26,8 +25,16 @@ const config = {
   ...JSON.parse(readFileSync(`${PUBLIC}/serve.json`, 'utf8')),
   public: PUBLIC,
   etag: true,
-  rewrites: [{ source: '**', destination: '/index.html' }],
+  // Off, or /embed.html would be sent on to /embed, and the service worker
+  // could not store it.
+  cleanUrls: false,
 }
+
+const files = new Set(
+  readdirSync(PUBLIC, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => `${entry.parentPath.replaceAll('\\', '/')}/${entry.name}`.slice(PUBLIC.length))
+)
 
 async function dataSitemap(res) {
   try {
@@ -49,11 +56,16 @@ async function dataSitemap(res) {
 // to the '**' fallback as well, so widget paths are answered here directly.
 const embedHtml = readFileSync(`${PUBLIC}/embed.html`)
 
-const recordPage = recordPages({
-  html: readFileSync(`${PUBLIC}/index.html`, 'utf8'),
-  texts: JSON.parse(readFileSync(`${PUBLIC}/seo.json`, 'utf8')),
+// The app's page with nothing written into it. The service worker keeps this
+// one and opens every address with it, so it must not describe any of them.
+const shell = readFileSync(`${PUBLIC}/index.html`, 'utf8')
+const SITE_URL = (process.env.SITE_URL || 'https://atm-online.cz').replace(/\/+$/, '')
+
+const pageAt = pageServer({
+  html: shell,
+  seo: JSON.parse(readFileSync(`${PUBLIC}/seo.json`, 'utf8')),
   api: API_URL,
-  site: (process.env.SITE_URL || 'https://atm-online.cz').replace(/\/+$/, ''),
+  site: SITE_URL,
 })
 
 const compress = compression()
@@ -61,6 +73,11 @@ const compress = compression()
 function badRequest(res) {
   if (!res.headersSent) res.writeHead(400, { 'Content-Type': 'text/plain' })
   res.end('Bad request')
+}
+
+function sendPage(res, status, html) {
+  res.writeHead(status, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', Vary: 'Accept-Language' })
+  res.end(html)
 }
 
 // Null for an address that cannot be read. `new URL` throws on some ("//"), and
@@ -83,6 +100,16 @@ http
         badRequest(res)
         return
       }
+      if (req.method !== 'GET' && req.method !== 'HEAD') {
+        res.writeHead(405, { Allow: 'GET, HEAD' })
+        res.end()
+        return
+      }
+      if (req.headers.host?.startsWith('www.')) {
+        res.writeHead(301, { Location: `${SITE_URL}${req.url}` })
+        res.end()
+        return
+      }
       if (/^\/embed[/.]/.test(pathname)) {
         res.setHeader('Content-Security-Policy', 'frame-ancestors *')
         if (pathname.startsWith('/embed/')) {
@@ -98,23 +125,26 @@ http
         void dataSitemap(res)
         return
       }
-      const page = await recordPage(pathname, req)
-      if (page?.location) {
+      if (pathname === '/index.html') {
+        sendPage(res, 200, shell)
+        return
+      }
+      if (files.has(pathname)) {
+        handler(req, res, config).catch((error) => {
+          console.error('Static file error:', error)
+          badRequest(res)
+        })
+        return
+      }
+      const page = await pageAt(pathname, req)
+      if (page.location) {
         // Permanent for search engines. Browsers ask again each time: a record
         // can be renamed back, or hidden and reached by its id once more.
         res.writeHead(301, { Location: page.location, 'Cache-Control': 'no-cache' })
         res.end()
         return
       }
-      if (page) {
-        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', Vary: 'Accept-Language' })
-        res.end(page.html)
-        return
-      }
-      handler(req, res, config).catch((error) => {
-        console.error('Static file error:', error)
-        badRequest(res)
-      })
+      sendPage(res, page.status, page.html)
     })
   })
   .listen(PORT, () => {

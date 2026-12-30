@@ -291,11 +291,6 @@
     "archived": "Archiviert"
   },
   "seasonDetail": {
-    "seo": {
-      "title": "{{name}} – Tabelle, Ergebnisse und Spielplan",
-      "description": "{{name}}: aktuelle Tabelle, Ergebnisse und Spielplan.",
-      "playing": "Es spielen: {{teams}}."
-    },
     "loading": "Saison wird geladen…",
     "notFound": "Saison nicht gefunden.",
     "backToSeasons": "Zurück zu den Saisons",
@@ -1806,6 +1801,12 @@
     "unsavedChanges_other": "{{count}} nicht gespeicherte Änderungen"
   },
   "public": {
+    "notFound": {
+      "title": "Seite nicht gefunden",
+      "text": "Unter dieser Adresse gibt es nichts. Der Link ist vielleicht alt oder die Adresse enthält einen Tippfehler.",
+      "home": "Zur Startseite",
+      "leagues": "Ligen ansehen"
+    },
     "docs": {
       "title": "Hilfe",
       "subtitle": "Anleitungen für Ligen, Teams, Spieler und Spiele. Wähle, was du verwaltest, und finde die passenden Schritte.",

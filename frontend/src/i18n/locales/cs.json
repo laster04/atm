@@ -291,11 +291,6 @@
     "archived": "Archivováno"
   },
   "seasonDetail": {
-    "seo": {
-      "title": "{{name}} – tabulka, výsledky a rozpis",
-      "description": "{{name}}: aktuální tabulka, výsledky a rozpis zápasů.",
-      "playing": "Hrají: {{teams}}."
-    },
     "loading": "Nacitam sezonu...",
     "notFound": "Sezona nenalezena.",
     "backToSeasons": "Zpet na sezony",
@@ -1831,6 +1826,12 @@
     "unsavedChanges_other": "{{count}} neuložených změn"
   },
   "public": {
+    "notFound": {
+      "title": "Stránka nenalezena",
+      "text": "Na této adrese nic není. Odkaz může být starý nebo je v adrese překlep.",
+      "home": "Na úvodní stránku",
+      "leagues": "Procházet ligy"
+    },
     "docs": {
       "title": "Nápověda",
       "subtitle": "Návody pro správu ligy, týmu, hráčů a zápasů. Vyberte, co spravujete, a najděte postup, který potřebujete.",

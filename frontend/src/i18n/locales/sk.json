@@ -291,11 +291,6 @@
     "archived": "Archivovaná"
   },
   "seasonDetail": {
-    "seo": {
-      "title": "{{name}} – tabuľka, výsledky a rozpis",
-      "description": "{{name}}: aktuálna tabuľka, výsledky a rozpis zápasov.",
-      "playing": "Hrajú: {{teams}}."
-    },
     "loading": "Načítavam sezónu…",
     "notFound": "Sezóna sa nenašla.",
     "backToSeasons": "Späť na sezóny",
@@ -1831,6 +1826,12 @@
     "unsavedChanges_other": "{{count}} neuložených zmien"
   },
   "public": {
+    "notFound": {
+      "title": "Stránka sa nenašla",
+      "text": "Na tejto adrese nič nie je. Odkaz môže byť starý alebo je v adrese preklep.",
+      "home": "Na úvodnú stránku",
+      "leagues": "Prehliadať ligy"
+    },
     "docs": {
       "title": "Pomocník",
       "subtitle": "Návody na správu ligy, tímu, hráčov a zápasov. Vyberte, čo spravujete, a nájdite postup, ktorý potrebujete.",

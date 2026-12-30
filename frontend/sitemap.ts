@@ -1,5 +1,6 @@
 import type { Plugin } from 'vite'
 import { PUBLISHED } from './src/content/docs/index'
+import { PAGES, UNLISTED_PAGES } from './src/i18n/seo'
 
 /**
  * Writes the site's sitemap at build time. Search Console is given
@@ -7,7 +8,7 @@ import { PUBLISHED } from './src/content/docs/index'
  *
  *   sitemap-pages.xml  the static public pages and the help articles - known
  *                      here, so written into the build
- *   sitemap-data.xml   leagues, seasons, teams, players and tournaments - known
+ *   sitemap-data.xml   leagues, seasons, teams, games and tournaments - known
  *                      only to the backend; server.mjs proxies it from
  *                      /api/sitemap.xml so it is served from this domain
  */
@@ -16,22 +17,7 @@ const SITE_URL = (process.env.SITE_URL || 'https://atm-online.cz').replace(/\/+$
 
 // Public pages only. The record pages (/teams/:id, ...) come from the backend;
 // /docs is left out because it shows the same article as /docs/<first slug>.
-const STATIC_PATHS = [
-  '/',
-  '/leagues',
-  '/seasons',
-  '/teams',
-  '/players',
-  '/games',
-  '/stats',
-  '/tournaments',
-  '/about',
-  '/updates',
-  '/updates/roadmap',
-  '/contact',
-  '/privacy',
-  '/terms',
-]
+const STATIC_PATHS = Object.keys(PAGES).filter((path) => !UNLISTED_PAGES.includes(path))
 
 const xml = (lines: string[]) => ['<?xml version="1.0" encoding="UTF-8"?>', ...lines, ''].join('\n')
 

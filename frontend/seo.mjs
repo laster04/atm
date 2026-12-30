@@ -1,39 +1,39 @@
+import { RECORDS, fill } from './seoRecords.mjs'
+
 /**
- * The pages of leagues, seasons, teams, games, players and tournaments, before
- * the app takes over.
- *
- * Each has one public address (backend services/addresses). A request for any
- * other - an old link with an id, a name from before a rename - is sent there
- * for good, so links, printed codes and search results keep working.
+ * Every page as it leaves the server, before the app takes over.
  *
  * The app is drawn by JavaScript, which many search engines and link previews
- * do not run, so a season's title, description, picture and address are also
- * written into its page here. They come from people, so every value is escaped.
+ * do not run, so a public page's title, description, picture and address are
+ * written into it here, in the visitor's language. What a page says is in
+ * src/i18n/seo.ts (texts) and seoRecords.mjs (records). Much of it comes from
+ * people, so every value is escaped.
+ *
+ * A league, season, team, game, player or tournament has one public address
+ * (backend services/addresses). A request for any other - an old link with an
+ * id, a name from before a rename - is sent there for good, so links, printed
+ * codes and search results keep working.
+ *
+ * An address that is no page of the app answers 404, with the app inside to
+ * say so. Before, every made-up address was a copy of the home page.
  */
 
-const RECORD_PATH = /^\/(?:(?:leagues|season-detail|teams|players|games|tournaments|tournament)\/[^/]+|(?:leagues|tournaments)\/[^/]+\/[^/]+|tournament\/games\/[^/]+)\/?$/i
-const SEASON_FRESH_MS = 5 * 60_000
+const RECORD_PATH = /^\/(?:(?:leagues|season-detail|teams|players|games|tournaments|tournament)\/[^/]+|(?:leagues|tournaments)\/[^/]+\/[^/]+|tournament\/games\/[^/]+)$/i
+// The pages behind a sign-in or a private link; src/App.tsx has them all. One
+// missing here still works, only its answer says 404.
+const PRIVATE_PATH = /^\/(?:(?:dashboard|forgot-password)$|(?:activate|reset-password|invite|dochazka|zapis|prihlaska)\/.|(?:admin|season-management|team-management|tournament-management)(?:\/|$))/i
+const HAS_ID = /[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
+
+const RECORD_FRESH_MS = 5 * 60_000
 // Short, and never stale: a record just hidden must soon be out of reach.
 const ADDRESS_FRESH_MS = 60_000
 const WAIT_MS = 1500
-const DESCRIPTION_LENGTH = 220
 
 const escapeHtml = (value) =>
   String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
 
 // Inside a <script>, only "<" could end it early.
 const jsonForScript = (value) => JSON.stringify(value).replace(/</g, '\\u003c')
-
-const fill = (text, values) => text.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key] ?? '')
-
-const counted = (forms, count, language) =>
-  fill(forms[new Intl.PluralRules(language).select(count)] ?? forms.other, { count })
-
-/** "AHS 2026 - 2027"; a season that already carries the league's name says it once. */
-export const seasonTitle = (season) => {
-  const league = season.league?.name
-  return !league || season.name.toLowerCase().includes(league.toLowerCase()) ? season.name : `${league} ${season.name}`
-}
 
 const asksForLanguage = (request) => !['', '*'].includes((request.headers['accept-language'] ?? '').trim())
 
@@ -53,72 +53,6 @@ export function languageFor(request, texts) {
   return wanted.find(({ code }) => Object.hasOwn(texts, code) && texts[code].live)?.code ?? 'en'
 }
 
-function describe(season, text, language) {
-  const name = seasonTitle(season)
-  const teams = (season.teams ?? []).map((team) => team.name)
-  const facts = [
-    season.league?.sportType && season.league.sportType !== 'OTHER' && text.sports[season.league.sportType],
-    teams.length > 0 && counted(text.teams, teams.length, language),
-    season._count?.games > 0 && counted(text.games, season._count.games, language),
-  ].filter(Boolean).join(', ')
-  const about = season.league?.description?.trim().replace(/\s+/g, ' ').replace(/\.$/, '')
-  let description = [fill(text.description, { name }), about && `${about}.`, facts && `${facts}.`].filter(Boolean).join(' ')
-  // As many teams as fit: a cut-off name helps no one.
-  let listed = ''
-  for (const team of teams) {
-    const longer = listed ? `${listed}, ${team}` : team
-    if (description.length + longer.length + text.playing.length > DESCRIPTION_LENGTH) break
-    listed = longer
-  }
-  if (listed) description += ` ${fill(text.playing, { teams: listed })}`
-  return description
-}
-
-/** The page's HTML with the season written into it. */
-export function seasonPage(html, season, { path, language, texts, site, negotiated }) {
-  const text = texts[language]
-  const address = `${site}${path}`
-  const title = `${fill(text.title, { name: seasonTitle(season) })} | ATM`
-  const description = describe(season, text, language)
-  const logo = season.league?.logo
-  const image = logo && /^https:\/\//.test(logo) ? logo : `${site}/logo-full.png`
-  const listed = (season.visibility ?? 'PUBLIC') === 'PUBLIC' && (season.league?.visibility ?? 'PUBLIC') === 'PUBLIC'
-  const crumbs = [
-    { name: text.home, item: `${site}/` },
-    season.league
-      ? { name: season.league.name, item: `${site}${season.league.path ?? `/leagues/${season.league.id}`}` }
-      : { name: text.seasons, item: `${site}/seasons` },
-    { name: season.name, item: address },
-  ]
-  const meta = (attribute, key, value) => `<meta ${attribute}="${key}" content="${escapeHtml(value)}" data-seo />`
-  const head = [
-    meta('name', 'description', description),
-    ...(listed ? [] : [meta('name', 'robots', 'noindex')]),
-    `<link rel="canonical" href="${escapeHtml(address)}" data-seo />`,
-    meta('property', 'og:type', 'website'),
-    meta('property', 'og:site_name', 'ATM'),
-    meta('property', 'og:title', title),
-    meta('property', 'og:description', description),
-    meta('property', 'og:url', address),
-    meta('property', 'og:image', image),
-    meta('property', 'og:locale', text.locale.replace('-', '_')),
-    meta('name', 'twitter:card', 'summary'),
-    `<script type="application/ld+json" data-seo>${jsonForScript({
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: crumbs.map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, ...crumb })),
-    })}</script>`,
-  ].join('\n    ')
-  const teams = (season.teams ?? [])
-    .map((team) => `<li><a href="${escapeHtml(team.path ?? `/teams/${team.id}`)}">${escapeHtml(team.name)}</a></li>`).join('')
-  const plain = `<noscript><h1>${escapeHtml(seasonTitle(season))}</h1><p>${escapeHtml(description)}</p>${teams && `<ul>${teams}</ul>`}</noscript>`
-
-  return withLanguage(html, language, negotiated)
-    .replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(title)}</title>`)
-    .replace('</head>', () => `  ${head}\n  </head>`)
-    .replace('<div id="root"></div>', (root) => `${root}\n    ${plain}`)
-}
-
 // data-lang tells the app which language to open in when the visitor asked for none.
 const withLanguage = (html, language, negotiated) =>
   html.replace(/(<html [^>]*?)lang="[^"]*"/, (_, before) => `${before}lang="${language}"${negotiated ? '' : ` data-lang="${language}"`}`)
@@ -126,6 +60,90 @@ const withLanguage = (html, language, negotiated) =>
 // Tells the app which record its first address belongs to, so it need not ask.
 const withRecord = (html, { id, path }) =>
   html.replace('<html ', () => `<html data-address="${escapeHtml(path)}" data-record="${escapeHtml(id)}" `)
+
+const NOINDEX = '<meta name="robots" content="noindex" data-seo />'
+const hidden = (html) => html.replace('</head>', () => `  ${NOINDEX}\n  </head>`)
+
+/**
+ * The page with its title and the rest written in. The app removes everything
+ * marked data-seo once the visitor moves on, and keeps the title until then
+ * (src/utils/servedPage.ts).
+ */
+function written(html, head, { path, language, text, site, negotiated }) {
+  const address = `${site}${path}`
+  const title = `${head.title} | ATM`
+  const image = head.image && /^https:\/\//.test(head.image) ? head.image : `${site}/logo-full.png`
+  const crumbs = path === '/' ? [] : [{ name: text.nav.home, path: '/' }, ...head.crumbs, { name: head.name ?? head.heading, path }]
+  const schemas = [
+    crumbs.length > 0 && {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, name: crumb.name, item: `${site}${crumb.path}` })),
+    },
+    ...(head.schemas ?? []),
+  ].filter(Boolean)
+  const meta = (attribute, key, value) => `<meta ${attribute}="${key}" content="${escapeHtml(value)}" data-seo />`
+  const tags = [
+    meta('name', 'description', head.description),
+    ...(head.indexed === false ? [NOINDEX] : []),
+    `<link rel="canonical" href="${escapeHtml(address)}" data-seo />`,
+    meta('property', 'og:type', 'website'),
+    meta('property', 'og:site_name', 'ATM'),
+    meta('property', 'og:title', title),
+    meta('property', 'og:description', head.description),
+    meta('property', 'og:url', address),
+    meta('property', 'og:image', image),
+    meta('property', 'og:locale', text.locale.replace('-', '_')),
+    meta('name', 'twitter:card', 'summary'),
+    ...schemas.map((schema) => `<script type="application/ld+json" data-seo>${jsonForScript(schema)}</script>`),
+  ].join('\n    ')
+  const links = (head.links ?? []).map((link) => `<li><a href="${escapeHtml(link.path)}">${escapeHtml(link.name)}</a></li>`).join('')
+  const plain = `<noscript><h1>${escapeHtml(head.heading)}</h1><p>${escapeHtml(head.description)}</p>${links && `<ul>${links}</ul>`}</noscript>`
+
+  return withLanguage(html, language, negotiated)
+    .replace(/<title>[^<]*<\/title>/, () => `<title data-language="${language}">${escapeHtml(title)}</title>`)
+    .replace('</head>', () => `  ${tags}\n  </head>`)
+    .replace('<div id="root"></div>', (root) => `${root}\n    ${plain}`)
+}
+
+/** The pages that are the same for everyone, and the help articles. */
+function fixedPages({ pages, articles, firstArticle, texts, site }) {
+  const sections = ['/leagues', '/seasons', '/teams', '/games', '/tournaments', '/stats', '/docs', '/about', '/contact']
+  // How Google learns the site's name, which a result shows above the title.
+  const siteSchemas = [
+    { '@context': 'https://schema.org', '@type': 'WebSite', name: 'ATM online', alternateName: ['ATM', 'Amateur Team Manager'], url: `${site}/` },
+    { '@context': 'https://schema.org', '@type': 'Organization', name: 'ATM online', url: `${site}/`, logo: `${site}/pwa/icon-512.png` },
+  ]
+
+  return (pathname, language) => {
+    const text = texts[language]
+    const key = Object.hasOwn(pages, pathname) ? pages[pathname] : null
+    if (key) {
+      const { title, description } = text.pages[key]
+      const home = pathname === '/'
+      return {
+        path: pathname,
+        head: {
+          title, description, heading: title, name: text.nav[key], crumbs: [],
+          links: home ? sections.map((path) => ({ path, name: text.nav[path.slice(1)] })) : [],
+          schemas: home ? siteSchemas : [],
+        },
+      }
+    }
+    const slug = pathname === '/docs' ? firstArticle : /^\/docs\/([^/]+)$/.exec(pathname)?.[1]
+    if (!slug || !articles.includes(slug)) return null
+    const article = text.docs[slug]
+    return {
+      // /docs opens the first article, so that is where it belongs.
+      path: `/docs/${slug}`,
+      head: {
+        title: fill(text.docsTitle, { title: article.title }), description: article.summary, heading: article.title,
+        crumbs: [{ name: text.nav.docs, path: '/docs' }],
+        links: articles.filter((other) => other !== slug).map((other) => ({ path: `/docs/${other}`, name: text.docs[other].title })),
+      },
+    }
+  }
+}
 
 /**
  * Remembers answers by key for a while. With `stale`, an older one is still
@@ -151,10 +169,14 @@ function remembering(load, { freshMs, keep, stale = false }) {
 }
 
 /**
- * Answers the pages above with `{ html }` or `{ location }`, the address to
- * redirect to. Null leaves the request to the caller.
+ * Answers a request for a page with `{ status, html }`, or `{ location }` to
+ * redirect to. `seo` is dist/seo.json, written by seoTexts.ts.
  */
-export function recordPages({ html, texts, api, site }) {
+export function pageServer({ html, seo, api, site }) {
+  const { texts } = seo
+  const languages = Object.keys(texts)
+  const fixed = fixedPages({ ...seo, site })
+  const missing = { status: 404, html: hidden(html) }
   const ask = (path) => fetch(`${api}${path}`, { signal: AbortSignal.timeout(WAIT_MS * 4) })
 
   const recordAt = remembering(async (pathname) => {
@@ -166,40 +188,50 @@ export function recordPages({ html, texts, api, site }) {
     throw new Error(`Address answered ${response.status}`)
   }, { freshMs: ADDRESS_FRESH_MS, keep: 5000 })
 
-  const seasonOf = remembering(async (id) => {
-    const response = await ask(`/seasons/${id}`)
+  // Kept as the finished texts, not the API's answer: a team's holds every game.
+  const headsOf = remembering(async (key) => {
+    const [kind, id] = key.split(' ')
+    const response = await ask(RECORDS[kind].source(id))
     if (response.status === 404 || response.status === 403) return null
-    if (!response.ok) throw new Error(`Season answered ${response.status}`)
-    return response.json()
-  }, { freshMs: SEASON_FRESH_MS, keep: 500, stale: true })
+    if (!response.ok) throw new Error(`Record answered ${response.status}`)
+    const data = await response.json()
+    return Object.fromEntries(languages.map((language) => [language, RECORDS[kind].describe(data, texts[language], language)]))
+  }, { freshMs: RECORD_FRESH_MS, keep: 1000, stale: true })
 
-  const hidden = { html: html.replace('</head>', '  <meta name="robots" content="noindex" data-seo />\n  </head>') }
-
-  const answer = async (pathname, request) => {
-    const record = await recordAt(pathname)
-    if (!record) return hidden
-    if (record.path !== pathname) return { location: record.path + new URL(request.url, 'http://localhost').search }
-    const page = withRecord(html, record)
-    if (record.kind !== 'season') return { html: page }
-    const season = await seasonOf(record.id)
-    if (!season) return hidden
-    return {
-      html: seasonPage(page, season, {
-        path: record.path, language: languageFor(request, texts), texts, site, negotiated: asksForLanguage(request),
-      }),
-    }
+  const visitor = (request) => {
+    const language = languageFor(request, texts)
+    return { language, text: texts[language], site, negotiated: asksForLanguage(request) }
   }
 
-  return async (pathname, request) => {
-    if (!RECORD_PATH.test(pathname) || (request.method !== 'GET' && request.method !== 'HEAD')) return null
+  const recordPage = async (address, pathname, request) => {
+    const record = await recordAt(pathname)
+    if (!record) return missing
+    if (record.path !== address) return { location: record.path + new URL(request.url, 'http://localhost').search }
+    const page = withRecord(html, record)
+    if (!RECORDS[record.kind]) return { status: 200, html: hidden(page) }
+    const heads = await headsOf(`${record.kind} ${record.id}`)
+    if (!heads) return missing
+    const about = visitor(request)
+    const head = heads[about.language]
+    // An address with an id belongs to a record that is in no public list.
+    return { status: 200, html: written(page, { ...head, indexed: head.indexed && !HAS_ID.test(record.path) }, { path: record.path, ...about }) }
+  }
+
+  return async (address, request) => {
+    const pathname = address.replace(/\/+$/, '') || '/'
+    const about = visitor(request)
+    const page = fixed(pathname.toLowerCase(), about.language)
+    if (page) return { status: 200, html: written(html, page.head, { path: page.path, ...about }) }
+    if (PRIVATE_PATH.test(pathname)) return { status: 200, html: hidden(html) }
+    if (!RECORD_PATH.test(pathname)) return missing
     let timer
     try {
       const late = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('The API took too long')), WAIT_MS) })
-      return await Promise.race([answer(pathname, request), late])
+      return await Promise.race([recordPage(address, pathname, request), late])
     } catch (error) {
       // The app finds the record itself, so a visitor loses nothing.
       console.error('Record page error:', error.message)
-      return null
+      return { status: 200, html }
     } finally {
       clearTimeout(timer)
     }

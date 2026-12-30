@@ -1,39 +1,28 @@
 import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { servedTitle } from '@/utils/servedPage';
 
-const APP_NAME = 'ATM - amateur team management';
+const APP_NAME = 'ATM';
+const DEFAULT_TITLE = 'ATM - amateur team management';
 
 /**
- * Hook to set the document title dynamically.
- * Automatically appends the app name.
- *
- * @param parts - Array of title parts to join with " - " (e.g., ["League Name", "Season Name"])
- *                Pass empty array or undefined to show only app name
- *
- * @example
- * // Shows: "Premier League | Sport Season"
- * useDocumentTitle(['Premier League']);
- *
- * // Shows: "Premier League - Season 2024 | Sport Season"
- * useDocumentTitle(['Premier League', 'Season 2024']);
- *
- * // Shows: "Sport Season"
- * useDocumentTitle([]);
+ * Sets the browser tab's title: "Premier League - Season 2024 | ATM", or the
+ * app's name while there are no parts yet. A public page opened directly keeps
+ * the fuller title the server gave it for search engines.
  */
 export function useDocumentTitle(parts?: (string | undefined | null)[]) {
-  useEffect(() => {
-    const filteredParts = parts?.filter((part): part is string => !!part) || [];
+	const { pathname } = useLocation();
+	const { i18n } = useTranslation();
+	const own = parts?.filter(Boolean).join(' - ');
+	const title = servedTitle(pathname, i18n.language) ?? (own ? `${own} | ${APP_NAME}` : DEFAULT_TITLE);
 
-    if (filteredParts.length > 0) {
-      document.title = `${filteredParts.join(' - ')} | ${APP_NAME}`;
-    } else {
-      document.title = APP_NAME;
-    }
-
-    // Reset title on unmount
-    return () => {
-      document.title = APP_NAME;
-    };
-  }, [parts?.join('-')]);
+	useEffect(() => {
+		document.title = title;
+		return () => {
+			document.title = DEFAULT_TITLE;
+		};
+	}, [title]);
 }
 
 export default useDocumentTitle;
