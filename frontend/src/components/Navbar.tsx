@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { changeLanguage } from '@/i18n';
+import { useSwitchLanguage } from '@/hooks/useSwitchLanguage';
 import { menuLanguages } from '@/i18n/languages';
 import { useAuth } from '@/context/AuthContext.tsx';
 import { Button } from "@components/base/button";
@@ -20,6 +20,7 @@ import logoImage from '../assets/logo-full.png';
 export default function Navbar() {
 	const { user, logout } = useAuth();
 	const { t, i18n } = useTranslation();
+	const switchLanguage = useSwitchLanguage();
 	const navigate = useNavigate();
 
 	const handleLogout = () => {
@@ -128,7 +129,7 @@ export default function Navbar() {
 									)}
 									<DropdownMenuSeparator />
 									{menuLanguages(i18n.language).filter((language) => language.code !== i18n.language).map((language) => (
-										<DropdownMenuItem key={language.code} onClick={() => void changeLanguage(language.code)} lang={language.code}>
+										<DropdownMenuItem key={language.code} onClick={() => switchLanguage(language.code)} lang={language.code}>
 											{language.label}
 										</DropdownMenuItem>
 									))}

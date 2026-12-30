@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Check } from 'lucide-react';
 import { billingApi } from '@/services/api';
@@ -26,6 +26,13 @@ export default function PricingSection({ signedIn }: { signedIn: boolean }) {
 		billingApi.prices().then((res) => setPlans(res.data.plans)).catch(() => setPlans([]));
 	}, []);
 
+	// The prices arrive after the page, too late for the browser to scroll to them by itself.
+	const { hash } = useLocation();
+	const section = useRef<HTMLElement>(null);
+	useEffect(() => {
+		if (plans && hash === '#cenik') section.current?.scrollIntoView();
+	}, [plans, hash]);
+
 	// No prices, no section: a price list with gaps would mislead more than none.
 	if (!plans || plans.length === 0) return null;
 	const free = plans.find((plan) => plan.plan === 'FREE');
@@ -33,7 +40,7 @@ export default function PricingSection({ signedIn }: { signedIn: boolean }) {
 	const currency = languageOf(i18n.language)?.code === 'de' ? 'EUR' : 'CZK';
 
 	return (
-		<section id="cenik" className="mx-auto w-full max-w-[1600px] px-4 py-14 sm:px-8">
+		<section ref={section} id="cenik" className="mx-auto w-full max-w-[1600px] px-4 py-14 sm:px-8">
 			<div className="flex max-w-3xl flex-col gap-3">
 				<span className="text-xs font-bold uppercase tracking-[0.08em] text-primary">{t('public.landing.pricing.kicker')}</span>
 				<h2 className="text-[28px] font-extrabold leading-tight tracking-tight sm:text-[34px]">{t('public.landing.pricing.title')}</h2>

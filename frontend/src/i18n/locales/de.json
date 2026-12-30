@@ -4459,5 +4459,163 @@
       "note": "Einen neuen Spielplan kannst du danach nicht mehr erstellen. Termine und Spiele lassen sich weiter ändern.",
       "done": "Die Saison läuft."
     }
+  },
+  "organisers": {
+    "footer": "Für Veranstalter",
+    "features": "Das bietet dir ATM",
+    "steps": "So fängst du an",
+    "faq": "Häufige Fragen",
+    "pricing": "Turnierpreise",
+    "docs": "Hilfe für Veranstalter",
+    "leagues": {
+      "nav": "Liga verwalten",
+      "title": "Liga online verwalten: Spielplan, Tabelle und Statistiken an einem Ort",
+      "subtitle": "ATM ist eine App für alle, die eine Amateurliga organisieren. Leg eine Saison an, füge die Teams hinzu und lass den Spielplan erstellen oder lade ihn aus Excel hoch. Tabelle und Spielerstatistiken ergeben sich aus den Ergebnissen.",
+      "cta": "Liga anlegen",
+      "example": "Ligen in ATM ansehen",
+      "features": {
+        "schedule": {
+          "title": "Spielplan",
+          "text": "Lass einen Spielplan jeder gegen jeden mit so vielen Runden erstellen, wie du brauchst, oder lade deinen eigenen aus Excel oder CSV hoch. Termine legst du für eine ganze Runde auf einmal fest."
+        },
+        "table": {
+          "title": "Eine Tabelle, die sich selbst berechnet",
+          "text": "Die Reihenfolge folgt den bestätigten Ergebnissen und der Punkteregel, die du für die Saison festlegst, auch bei Punktgleichheit."
+        },
+        "results": {
+          "title": "Ergebnisse von denen, die gespielt haben",
+          "text": "Beide Teammanager schicken das Ergebnis, und wenn es übereinstimmt, bestätigt sich das Spiel von selbst. Oder du gibst jemandem einen Link, und die Tore werden ohne Konto am Handy eingetragen."
+        },
+        "stats": {
+          "title": "Spielerstatistiken",
+          "text": "Tore, Assists, Strafminuten oder Karten, je nach Sportart. Sie werden aus den Spielberichten zusammengezählt und ergeben die Bestenliste der Saison."
+        },
+        "playoff": {
+          "title": "Gruppen und Play-offs",
+          "text": "Teil die Saison in Gruppen auf und beende sie mit Play-offs. Die Teams rücken nach der Abschlusstabelle in den Turnierbaum."
+        },
+        "registrations": {
+          "title": "Teamanmeldungen",
+          "text": "Öffne die Anmeldung mit Frist und Teamzahl und teile einen Link oder ein Plakat mit QR-Code. Über jedes Team entscheidest du, weitere stehen auf der Warteliste."
+        },
+        "public": {
+          "title": "Ligaseite und Widget für deine Website",
+          "text": "Tabelle, Spielplan und Ergebnisse kann jeder ohne Konto öffnen. Tabelle und nächste Spiele kannst du auch auf der Website der Liga oder des Vereins einbinden."
+        },
+        "teams": {
+          "title": "Werkzeuge für Teams",
+          "text": "Teammanager haben in ATM Kader, Kalender und Anwesenheit. Spieler antworten über ihren eigenen Link und brauchen dafür kein Konto."
+        }
+      },
+      "steps": {
+        "first": {
+          "title": "Liga und Saison anlegen",
+          "text": "Wähle Sportart, Namen und Zeitraum. Die nächste Saison kann die Teams der letzten übernehmen."
+        },
+        "second": {
+          "title": "Teams hinzufügen",
+          "text": "Trag sie selbst ein oder öffne die Anmeldung. Die Teammanager lädst du per E-Mail ein."
+        },
+        "third": {
+          "title": "Spielplan erstellen und starten",
+          "text": "Lass die Spiele erstellen, ergänze die Termine und starte die Saison. Danach fehlen nur noch die Ergebnisse."
+        }
+      },
+      "faq": {
+        "sports": {
+          "q": "Für welche Sportarten eignet sich ATM?",
+          "a": "Für Eishockey, Floorball, Fußball, Basketball, Volleyball und Tennis. Volleyball wird in Sätzen gezählt. Bei anderen Sportarten führst du Spielplan, Ergebnisse und Tabelle."
+        },
+        "excel": {
+          "q": "Mein Spielplan ist in Excel. Muss ich ihn abtippen?",
+          "a": "Nein. Du lädst eine XLSX- oder CSV-Datei hoch, auch in eine Saison, die schon läuft."
+        },
+        "results": {
+          "q": "Wer trägt die Ergebnisse ein?",
+          "a": "Du, die Manager beider Teams oder jemand mit einem Link. In der Tabelle zählt erst ein bestätigtes Ergebnis. Bei Volleyball und Tennis trägt es der Saisonmanager ein, weil die Tabelle die Sätze braucht."
+        },
+        "accounts": {
+          "q": "Brauchen Spieler und Fans ein Konto?",
+          "a": "Nein. Ein Konto haben die Saisonmanager und die Teammanager. Fans sehen die öffentlichen Seiten ohne Anmeldung, und Spieler sagen über einen Link zu."
+        },
+        "visibility": {
+          "q": "Kann eine Liga privat sein?",
+          "a": "Ja. Eine Saison sehen entweder alle, nur Leute mit dem Link oder nur ihre Verwalter. Das kannst du jederzeit ändern."
+        }
+      },
+      "closing": {
+        "title": "Verwalte deine Liga in ATM",
+        "text": "Leg deine erste Saison an und sieh dir an, wie sie mit deinen Teams aussieht."
+      }
+    },
+    "tournaments": {
+      "nav": "Turnier organisieren",
+      "title": "Turnier online organisieren: Gruppen, Spielplan und Play-off-Baum",
+      "subtitle": "Bereite dein Turnier in ATM vor, von der Anmeldung bis zum Finale. Teil die Teams in Gruppen auf, lass den Spielplan erstellen, und alle sehen die Ergebnisse sofort am Handy.",
+      "cta": "Turnier anlegen",
+      "example": "Turniere in ATM ansehen",
+      "features": {
+        "groups": {
+          "title": "Gruppen und Spielplan",
+          "text": "Teil die Teams in Gruppen auf und lass die Spiele jeder gegen jeden erstellen. Die Gruppentabellen ändern sich nach jedem Ergebnis."
+        },
+        "bracket": {
+          "title": "Play-off-Baum",
+          "text": "Den Baum erstellst du nach den Plätzen in den Gruppen. Wer gewinnt, rückt von selbst weiter, bis zum Finale."
+        },
+        "registrations": {
+          "title": "Teamanmeldungen",
+          "text": "Ein Formular mit Frist, Teamzahl und Warteliste. Teams melden sich ohne Konto an, und du teilst einen Link oder ein Plakat mit QR-Code."
+        },
+        "public": {
+          "title": "Turnierseite",
+          "text": "Spielplan, Tabellen, Baum und Ergebnisse auf einer Seite, die Zuschauer ohne Konto öffnen. Tabelle und Spiele kannst du auch auf der Vereinswebsite einbinden."
+        },
+        "courts": {
+          "title": "Auf jedem Platz jemand, der mitschreibt",
+          "text": "Mit einem bezahlten Plan hat jeder Platz seinen eigenen Link. Freiwillige tragen Tore oder Sätze ohne Konto am Handy ein, und die Tabelle ändert sich sofort."
+        },
+        "sponsors": {
+          "title": "Partner und Dokumente",
+          "text": "Mit dem Plan Turnier Plus kommen Partnerlogos und PDF-Dokumente zum Herunterladen auf die Turnierseite."
+        }
+      },
+      "steps": {
+        "first": {
+          "title": "Turnier anlegen",
+          "text": "Füge die Teams selbst hinzu oder öffne die Anmeldung und teile den Link."
+        },
+        "second": {
+          "title": "Gruppen einteilen",
+          "text": "Lass den Spielplan der Gruppenphase erstellen und ergänze Zeiten und Plätze."
+        },
+        "third": {
+          "title": "Ergebnisse eintragen",
+          "text": "Die Tabellen berechnen sich selbst. Nach den Gruppen erstellst du den Baum, und die Play-offs beginnen."
+        }
+      },
+      "faq": {
+        "price": {
+          "q": "Was kostet ein Turnier?",
+          "a": "Ein kleines Turnier ist kostenlos, und du kannst so viele veranstalten, wie du willst. Für mehr Teams oder Partnerlogos zahlst du einmal pro Turnier oder jährlich für alle. Preise und Teamzahlen stehen in der Preisliste."
+        },
+        "accounts": {
+          "q": "Brauchen die Teams ein Konto?",
+          "a": "Nein. Für die Anmeldung reicht eine E-Mail-Adresse und bei Bedarf der Kader. Nur wer das Turnier veranstaltet, braucht ein Konto."
+        },
+        "sports": {
+          "q": "Für welche Sportarten funktioniert das?",
+          "a": "Für Fußball, Floorball, Eishockey, Basketball, Volleyball, Tennis und weitere. Beim Tennis fügst du statt Teams Spieler hinzu."
+        },
+        "yearly": {
+          "q": "Unser Turnier findet jedes Jahr statt. Lässt sich das verbinden?",
+          "a": "Ja. Die Ausgaben gehören zu einer Serie, und ältere Ergebnisse bleiben zusammen auf einer Seite."
+        }
+      },
+      "closing": {
+        "title": "Bereite dein Turnier in ATM vor",
+        "text": "Leg es an, füge die Teams hinzu und sieh dir den Spielplan an, bevor du ihn verschickst."
+      }
+    }
   }
 }

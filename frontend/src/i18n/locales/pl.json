@@ -4721,5 +4721,163 @@
       "note": "Potem nie da się już wygenerować nowego terminarza. Terminy i mecze można dalej zmieniać.",
       "done": "Sezon trwa."
     }
+  },
+  "organisers": {
+    "footer": "Dla organizatorów",
+    "features": "Co daje ATM",
+    "steps": "Jak zacząć",
+    "faq": "Częste pytania",
+    "pricing": "Cennik turniejów",
+    "docs": "Pomoc dla organizatorów",
+    "leagues": {
+      "nav": "Zarządzanie ligą",
+      "title": "Zarządzanie ligą online: terminarz, tabela i statystyki w jednym miejscu",
+      "subtitle": "ATM to aplikacja dla organizatorów lig amatorskich. Zakładasz sezon, dodajesz drużyny, a terminarz generujesz lub wczytujesz z Excela. Tabela i statystyki zawodników liczą się z wyników.",
+      "cta": "Załóż ligę",
+      "example": "Zobacz ligi w ATM",
+      "features": {
+        "schedule": {
+          "title": "Terminarz meczów",
+          "text": "Wygeneruj terminarz każdy z każdym na tyle rund, ile potrzebujesz, albo wczytaj własny z Excela lub CSV. Termin ustawisz od razu dla całej kolejki."
+        },
+        "table": {
+          "title": "Tabela, która liczy się sama",
+          "text": "Kolejność wynika z potwierdzonych wyników i punktacji ustawionej w sezonie, razem z zasadami przy równej liczbie punktów."
+        },
+        "results": {
+          "title": "Wyniki od tych, którzy grali",
+          "text": "Wynik wysyłają menedżerowie obu drużyn, a gdy się zgadza, mecz potwierdza się sam. Możesz też dać komuś link, by wpisywał gole w telefonie bez konta."
+        },
+        "stats": {
+          "title": "Statystyki zawodników",
+          "text": "Gole, asysty, minuty karne lub kartki, zależnie od sportu. Sumują się z protokołów meczowych i tworzą ranking najlepszych w sezonie."
+        },
+        "playoff": {
+          "title": "Grupy i play-off",
+          "text": "Sezon możesz podzielić na grupy i zakończyć fazą play-off. Drużyny trafiają do drabinki według końcowej tabeli."
+        },
+        "registrations": {
+          "title": "Zgłoszenia drużyn",
+          "text": "Otwórz zgłoszenia z terminem i liczbą miejsc, udostępnij link lub plakat z kodem QR. O każdej drużynie decydujesz ty, kolejne czekają na liście."
+        },
+        "public": {
+          "title": "Strona ligi i widget",
+          "text": "Tabelę, terminarz i wyniki każdy otworzy bez rejestracji. Tabelę i najbliższe mecze wstawisz też na stronę ligi lub klubu."
+        },
+        "teams": {
+          "title": "Narzędzia dla drużyn",
+          "text": "Menedżer drużyny ma w ATM skład, kalendarz i obecność. Zawodnicy odpowiadają przez własny link i nie potrzebują konta."
+        }
+      },
+      "steps": {
+        "first": {
+          "title": "Załóż ligę i sezon",
+          "text": "Wybierz sport, nazwę i daty. Następny sezon może przejąć drużyny z poprzedniego."
+        },
+        "second": {
+          "title": "Dodaj drużyny",
+          "text": "Wpisz je samodzielnie albo otwórz zgłoszenia. Menedżerów drużyn zaprosisz e-mailem."
+        },
+        "third": {
+          "title": "Utwórz terminarz i zacznij",
+          "text": "Wygeneruj mecze, uzupełnij terminy i uruchom sezon. Od tej chwili wystarczą wyniki."
+        }
+      },
+      "faq": {
+        "sports": {
+          "q": "Dla jakich sportów jest ATM?",
+          "a": "Dla hokeja, unihokeja, piłki nożnej, koszykówki, siatkówki i tenisa. Siatkówkę liczy się w setach. W innych sportach prowadzisz terminarz, wyniki i tabelę."
+        },
+        "excel": {
+          "q": "Mam terminarz w Excelu. Czy muszę go przepisywać?",
+          "a": "Nie. Wczytasz plik XLSX lub CSV, także do sezonu, który już trwa."
+        },
+        "results": {
+          "q": "Kto wpisuje wyniki?",
+          "a": "Ty, menedżerowie obu drużyn albo osoba z linkiem. W tabeli liczy się dopiero potwierdzony wynik. W siatkówce i tenisie wpisuje go menedżer sezonu, bo tabela potrzebuje setów."
+        },
+        "accounts": {
+          "q": "Czy zawodnicy i kibice potrzebują konta?",
+          "a": "Nie. Konto ma organizator ligi i menedżerowie drużyn. Kibice widzą strony publiczne bez logowania, a zawodnicy potwierdzają obecność przez link."
+        },
+        "visibility": {
+          "q": "Czy liga może być prywatna?",
+          "a": "Tak. Sezon widzą wszyscy, tylko osoby z linkiem albo tylko zarządzający. Możesz to zmienić w każdej chwili."
+        }
+      },
+      "closing": {
+        "title": "Prowadź swoją ligę w ATM",
+        "text": "Załóż pierwszy sezon i zobacz, jak wygląda z twoimi drużynami."
+      }
+    },
+    "tournaments": {
+      "nav": "Organizacja turnieju",
+      "title": "Organizacja turnieju online: grupy, terminarz i drabinka play-off",
+      "subtitle": "Przygotuj turniej w ATM od zgłoszeń po finał. Dzielisz drużyny na grupy, terminarz się generuje, a wyniki wszyscy od razu widzą w telefonie.",
+      "cta": "Załóż turniej",
+      "example": "Zobacz turnieje w ATM",
+      "features": {
+        "groups": {
+          "title": "Grupy i terminarz",
+          "text": "Podziel drużyny na grupy i wygeneruj mecze każdy z każdym. Tabele grup przeliczają się po każdym wyniku."
+        },
+        "bracket": {
+          "title": "Drabinka play-off",
+          "text": "Drabinkę tworzysz według miejsc w grupach. Zwycięzca każdego meczu przechodzi dalej sam, aż do finału."
+        },
+        "registrations": {
+          "title": "Zgłoszenia drużyn",
+          "text": "Formularz z terminem, liczbą miejsc i listą rezerwową. Drużyny zgłaszają się bez konta, a ty udostępniasz link lub plakat z kodem QR."
+        },
+        "public": {
+          "title": "Strona turnieju",
+          "text": "Terminarz, tabele, drabinka i wyniki na jednej stronie, którą widzowie otworzą bez rejestracji. Tabelę i mecze wstawisz także na stronę klubu."
+        },
+        "courts": {
+          "title": "Ktoś z wynikiem na każdym boisku",
+          "text": "W płatnym planie każde boisko ma własny link. Wolontariusz wpisuje gole lub sety w telefonie bez konta, a tabela od razu się zmienia."
+        },
+        "sponsors": {
+          "title": "Partnerzy i dokumenty",
+          "text": "W planie Turniej Plus dodasz na stronę turnieju loga partnerów i dokumenty PDF do pobrania."
+        }
+      },
+      "steps": {
+        "first": {
+          "title": "Załóż turniej",
+          "text": "Dodaj drużyny samodzielnie albo otwórz zgłoszenia i udostępnij link."
+        },
+        "second": {
+          "title": "Podziel na grupy",
+          "text": "Wygeneruj terminarz fazy grupowej i uzupełnij godziny oraz boiska."
+        },
+        "third": {
+          "title": "Wpisuj wyniki",
+          "text": "Tabele liczą się same. Po grupach tworzysz drabinkę i zaczyna się play-off."
+        }
+      },
+      "faq": {
+        "price": {
+          "q": "Ile kosztuje turniej?",
+          "a": "Mały turniej jest bezpłatny i możesz ich organizować, ile chcesz. Za więcej drużyn lub loga partnerów płacisz raz za turniej albo rocznie za wszystkie. Ceny i limity drużyn są w cenniku."
+        },
+        "accounts": {
+          "q": "Czy drużyny muszą mieć konto?",
+          "a": "Nie. Do zgłoszenia wystarczy e-mail i ewentualnie skład. Konta potrzebuje tylko organizator."
+        },
+        "sports": {
+          "q": "Dla jakich sportów to działa?",
+          "a": "Dla piłki nożnej, unihokeja, hokeja, koszykówki, siatkówki, tenisa i innych. W tenisie zamiast drużyn dodajesz zawodników."
+        },
+        "yearly": {
+          "q": "Organizujemy turniej co roku. Czy da się to połączyć?",
+          "a": "Tak. Edycje należą do jednej serii, więc starsze wyniki zostają razem na jednej stronie."
+        }
+      },
+      "closing": {
+        "title": "Przygotuj swój turniej w ATM",
+        "text": "Załóż go, dodaj drużyny i obejrzyj terminarz, zanim komukolwiek go wyślesz."
+      }
+    }
   }
 }

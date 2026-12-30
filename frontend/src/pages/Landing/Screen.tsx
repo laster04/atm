@@ -12,6 +12,7 @@ import { heroImage } from '@/components/public/hero';
 import PricingSection from './components/PricingSection';
 import { gamePage } from '@/utils/gameLink';
 import { seasonPath } from '@/utils/addresses';
+import { localizedPath } from '@/i18n/localized';
 
 export default function LandingScreen() {
 	const { user } = useAuth();
@@ -256,7 +257,7 @@ export default function LandingScreen() {
 								<ArrowRight className="size-4" />
 							</Link>
 							<Link
-								to="/about"
+								to={localizedPath('forLeagues', i18n.language)}
 								className="flex h-11 items-center rounded-xl border border-border bg-card px-5 text-sm font-semibold transition-colors hover:bg-muted"
 							>
 								{t('public.landing.organisers.secondary')}
@@ -379,6 +380,9 @@ export default function LandingScreen() {
 						<p className="max-w-2xl text-[15px] leading-relaxed text-white/70">
 							{t('landing.tournamentCta.description')}
 						</p>
+						<Link to={localizedPath('forTournaments', i18n.language)} className="self-start text-sm font-semibold text-brand hover:underline">
+							{t('public.landing.organisers.secondary')}
+						</Link>
 					</div>
 					<div className="relative flex flex-wrap items-center gap-3">
 						<Link

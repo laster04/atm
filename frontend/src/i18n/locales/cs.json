@@ -4592,5 +4592,163 @@
       "note": "Nový rozpis pak už nejde vygenerovat. Termíny a zápasy měnit můžete.",
       "done": "Sezóna běží."
     }
+  },
+  "organisers": {
+    "footer": "Pro pořadatele",
+    "features": "Co v ATM máte",
+    "steps": "Jak začít",
+    "faq": "Časté otázky",
+    "pricing": "Ceník turnajů",
+    "docs": "Nápověda pro pořadatele",
+    "leagues": {
+      "nav": "Správa ligy",
+      "title": "Správa ligy online: rozpis, tabulka a statistiky na jednom místě",
+      "subtitle": "ATM je aplikace pro organizátory amatérských lig. Založíte sezónu, přidáte týmy a rozpis vygenerujete, nebo nahrajete z Excelu. Tabulka i statistiky hráčů se počítají z výsledků.",
+      "cta": "Založit ligu",
+      "example": "Prohlédnout ligy v ATM",
+      "features": {
+        "schedule": {
+          "title": "Rozpis zápasů",
+          "text": "Vygenerujte rozpis každý s každým na tolik kol, kolik potřebujete, nebo nahrajte vlastní z Excelu či CSV, i export z ČVS. Termín nastavíte celému kolu najednou."
+        },
+        "table": {
+          "title": "Tabulka, která se počítá sama",
+          "text": "Pořadí vychází z potvrzených výsledků a z bodování, které si v sezóně nastavíte, včetně pravidel při rovnosti bodů."
+        },
+        "results": {
+          "title": "Výsledky od těch, kdo hráli",
+          "text": "Skóre pošlou manažeři obou týmů, a když se shodnou, zápas se potvrdí sám. Nebo dáte zapisovateli odkaz a góly zapisuje z mobilu bez účtu."
+        },
+        "stats": {
+          "title": "Statistiky hráčů",
+          "text": "Góly, asistence, trestné minuty nebo karty podle sportu. Sčítají se ze zápisů o utkání a tvoří pořadí nejlepších v sezóně."
+        },
+        "playoff": {
+          "title": "Skupiny a play-off",
+          "text": "Sezónu můžete rozdělit do skupin a zakončit ji play-off. Týmy se do pavouka doplní podle konečné tabulky."
+        },
+        "registrations": {
+          "title": "Přihlášky týmů",
+          "text": "Otevřete přihlášky s uzávěrkou a počtem míst a sdílejte odkaz nebo plakát s QR kódem. O každém týmu rozhodnete vy, další čekají na čekací listině."
+        },
+        "public": {
+          "title": "Stránka ligy i widget na web",
+          "text": "Tabulku, rozpis a výsledky si každý otevře bez registrace. Tabulku a nejbližší zápasy vložíte také na web ligy nebo klubu."
+        },
+        "teams": {
+          "title": "Nástroje pro týmy",
+          "text": "Vedoucí týmu má v ATM soupisku, program a docházku. Hráči odpovídají přes vlastní odkaz, účet k tomu nepotřebují."
+        }
+      },
+      "steps": {
+        "first": {
+          "title": "Založte ligu a sezónu",
+          "text": "Zvolte sport, název a kdy se hraje. Další sezóna pak může převzít týmy z té minulé."
+        },
+        "second": {
+          "title": "Přidejte týmy",
+          "text": "Zadejte je sami, nebo otevřete přihlášky. Manažery týmů pozvete e-mailem."
+        },
+        "third": {
+          "title": "Vytvořte rozpis a začněte",
+          "text": "Vygenerujte zápasy, doplňte termíny a sezónu spusťte. Od té chvíle stačí výsledky."
+        }
+      },
+      "faq": {
+        "sports": {
+          "q": "Pro jaké sporty se ATM hodí?",
+          "a": "Pro hokej, florbal, fotbal, basketbal, volejbal a tenis. Volejbal se počítá na sety. U ostatních sportů vedete rozpis, výsledky a tabulku."
+        },
+        "excel": {
+          "q": "Rozpis mám v Excelu. Musím ho přepisovat?",
+          "a": "Ne. Nahrajete soubor XLSX nebo CSV, a to i do sezóny, která už běží."
+        },
+        "results": {
+          "q": "Kdo zadává výsledky?",
+          "a": "Vy, manažeři obou týmů, nebo zapisovatel přes odkaz. Do tabulky se počítá až potvrzený výsledek. U volejbalu a tenisu ho zapisuje správce sezóny, protože tabulka potřebuje sety."
+        },
+        "accounts": {
+          "q": "Potřebují hráči a fanoušci účet?",
+          "a": "Ne. Účet má správce ligy a manažeři týmů. Fanoušci vidí veřejné stránky bez přihlášení a hráči potvrzují účast přes odkaz."
+        },
+        "visibility": {
+          "q": "Může být liga neveřejná?",
+          "a": "Ano. Sezónu uvidí všichni, jen lidé s odkazem, nebo jen její správci. Kdykoli to změníte v nastavení."
+        }
+      },
+      "closing": {
+        "title": "Veďte svou ligu v ATM",
+        "text": "Založte první sezónu a podívejte se, jak vypadá s vašimi týmy."
+      }
+    },
+    "tournaments": {
+      "nav": "Pořádání turnaje",
+      "title": "Pořádání turnaje online: skupiny, rozpis a pavouk play-off",
+      "subtitle": "Připravte turnaj v ATM od přihlášek po finále. Týmy rozdělíte do skupin, rozpis se vygeneruje a výsledky vidí všichni hned v mobilu.",
+      "cta": "Založit turnaj",
+      "example": "Prohlédnout turnaje v ATM",
+      "features": {
+        "groups": {
+          "title": "Skupiny a rozpis",
+          "text": "Rozdělte týmy do skupin a nechte vygenerovat zápasy každý s každým. Tabulky skupin se přepočítají po každém výsledku."
+        },
+        "bracket": {
+          "title": "Pavouk play-off",
+          "text": "Pavouka vytvoříte podle pořadí ve skupinách. Vítěz každého zápasu postoupí dál sám, až do finále."
+        },
+        "registrations": {
+          "title": "Přihlášky týmů",
+          "text": "Formulář s uzávěrkou, počtem míst a čekací listinou. Týmy se přihlásí bez účtu a vy sdílíte odkaz nebo plakát s QR kódem."
+        },
+        "public": {
+          "title": "Stránka turnaje",
+          "text": "Rozpis, tabulky, pavouk a výsledky na jedné stránce, kterou si diváci otevřou bez registrace. Tabulku a zápasy vložíte i na web klubu."
+        },
+        "courts": {
+          "title": "Zapisovatel na každém hřišti",
+          "text": "S placeným plánem má každé hřiště vlastní odkaz. Dobrovolník zadává góly nebo sety z mobilu bez účtu a tabulka se hned změní."
+        },
+        "sponsors": {
+          "title": "Partneři a dokumenty",
+          "text": "V plánu Turnaj Plus přidáte na stránku turnaje loga partnerů a propozice v PDF ke stažení."
+        }
+      },
+      "steps": {
+        "first": {
+          "title": "Založte turnaj",
+          "text": "Přidejte týmy sami, nebo otevřete přihlášky a sdílejte odkaz."
+        },
+        "second": {
+          "title": "Rozdělte skupiny",
+          "text": "Vygenerujte rozpis skupinové fáze a doplňte časy a hřiště."
+        },
+        "third": {
+          "title": "Zapisujte výsledky",
+          "text": "Tabulky se počítají samy. Po skupinách vytvoříte pavouka a hraje se play-off."
+        }
+      },
+      "faq": {
+        "price": {
+          "q": "Kolik turnaj stojí?",
+          "a": "Malý turnaj je zdarma a můžete jich pořádat, kolik chcete. Za víc týmů nebo loga partnerů platíte jednou za turnaj, nebo ročně za všechny. Ceny a počty týmů najdete v ceníku."
+        },
+        "accounts": {
+          "q": "Musí mít týmy účet?",
+          "a": "Ne. K přihlášce stačí e-mail a případně soupiska. Účet potřebuje jen pořadatel."
+        },
+        "sports": {
+          "q": "Pro jaké sporty to funguje?",
+          "a": "Pro fotbal, florbal, hokej, basketbal, volejbal, tenis i další. V tenise místo týmů přidáváte hráče."
+        },
+        "yearly": {
+          "q": "Pořádáme turnaj každý rok. Jde to spojit?",
+          "a": "Ano. Ročníky patří do jedné série, takže starší výsledky zůstávají pohromadě na jedné stránce."
+        }
+      },
+      "closing": {
+        "title": "Připravte svůj turnaj v ATM",
+        "text": "Založte ho, přidejte týmy a podívejte se na rozpis, než ho komukoli pošlete."
+      }
+    }
   }
 }

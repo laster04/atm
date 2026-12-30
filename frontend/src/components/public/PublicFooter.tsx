@@ -1,7 +1,8 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { changeLanguage } from '@/i18n';
+import { useSwitchLanguage } from '@/hooks/useSwitchLanguage';
 import { menuLanguages } from '@/i18n/languages';
+import { localizedPath, translatedPath } from '@/i18n/localized';
 import logoImage from '@/assets/logo-full.png';
 import { openCookieSettings } from '@/components/CookieConsent';
 
@@ -36,6 +37,18 @@ const COLUMNS = [
 
 export default function PublicFooter() {
 	const { t, i18n } = useTranslation();
+	const { pathname } = useLocation();
+	const switchLanguage = useSwitchLanguage();
+	const columns = [
+		...COLUMNS,
+		{
+			key: 'organisers.footer',
+			links: [
+				{ to: localizedPath('forLeagues', i18n.language), key: 'organisers.leagues.nav' },
+				{ to: localizedPath('forTournaments', i18n.language), key: 'organisers.tournaments.nav' },
+			],
+		},
+	];
 
 	return (
 		<footer className="bg-navy text-white">
@@ -52,7 +65,7 @@ export default function PublicFooter() {
 					/>
 						<p className="text-[13px] leading-relaxed text-white/60">{t('public.footer.blurb')}</p>
 					</div>
-					{COLUMNS.map((column) => (
+					{columns.map((column) => (
 						<div key={column.key} className="flex flex-col gap-2.5">
 							<div className="text-[11px] font-bold uppercase tracking-wider text-white/45">
 								{t(column.key)}
@@ -74,20 +87,23 @@ export default function PublicFooter() {
 						<Link to="/terms" className="self-start hover:text-white/80">
 							{t('terms.footerLink')}
 						</Link>
-						<button type="button" onClick={openCookieSettings} className="self-start hover:text-white/80">
+						<button type="button" onClick={openCookieSettings} className="min-h-0 self-start text-xs font-normal hover:text-white/80">
 							{t('cookieConsent.settings')}
 						</button>
-						{menuLanguages(i18n.language).filter((language) => language.code !== i18n.language).map((language) => (
-							<button
-								key={language.code}
-								type="button"
-								lang={language.code}
-								onClick={() => void changeLanguage(language.code)}
-								className="self-start hover:text-white/80"
-							>
-								{language.label}
-							</button>
-						))}
+						{menuLanguages(i18n.language).filter((language) => language.code !== i18n.language).map((language) => {
+							const path = translatedPath(pathname, language.code);
+							const props = { lang: language.code, className: 'min-h-0 self-start text-xs font-normal hover:text-white/80' };
+							// A link where the page has an address in that language, so search engines can follow it.
+							return path ? (
+								<Link key={language.code} {...props} to={path} hrefLang={language.code} replace onClick={(event) => { event.preventDefault(); switchLanguage(language.code); }}>
+									{language.label}
+								</Link>
+							) : (
+								<button key={language.code} {...props} type="button" onClick={() => switchLanguage(language.code)}>
+									{language.label}
+								</button>
+							);
+						})}
 					</span>
 				</div>
 			</div>
