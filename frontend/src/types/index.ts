@@ -151,6 +151,8 @@ export type ManagerRef = Pick<User, 'id' | 'name'> & { email?: string };
 export interface League {
   id: string;
   name: string;
+  /** Public address, e.g. /leagues/ahs; missing while the public cannot find it in a list (utils/addresses.ts). */
+  path?: string | null;
   sportType: SportType;
   /** Null inherits the sport default; a season may override again. */
   scoring?: ScoringPolicy | null;
@@ -170,6 +172,8 @@ export interface League {
 export interface LeagueRef {
   id: string;
   name: string;
+  /** Public address, e.g. /leagues/ahs; missing while the public cannot find it in a list (utils/addresses.ts). */
+  path?: string | null;
   sportType: SportType;
   logo?: string | null;
   managerId?: string | null;
@@ -182,6 +186,8 @@ export type SeasonPlan = 'FREE' | 'TRIAL' | 'LEAGUE' | 'UNPAID';
 export interface Season {
   id: string;
   name: string;
+  /** Public address, e.g. /leagues/ahs/2026-2027; missing while the public cannot find it in a list (utils/addresses.ts). */
+  path?: string | null;
   startDate: string;
   endDate: string;
   status: SeasonStatus;
@@ -215,6 +221,8 @@ export interface Season {
 export interface Team {
   id: string;
   name: string;
+  /** Public address, e.g. /teams/raketaci; missing while the public cannot find it in a list (utils/addresses.ts). */
+  path?: string | null;
   logo?: string | null;
   primaryColor?: string | null;
   /** Invite link to the team's group chat; only sent to the team's own people. */
@@ -298,8 +306,8 @@ export interface Game {
   homeTeamId: string;
   awayTeamId: string;
   season?: Season;
-  homeTeam?: Pick<Team, 'id' | 'name' | 'managerId' | 'logo' | 'primaryColor'>;
-  awayTeam?: Pick<Team, 'id' | 'name' | 'managerId' | 'logo' | 'primaryColor'>;
+  homeTeam?: Pick<Team, 'id' | 'name' | 'managerId' | 'logo' | 'primaryColor' | 'path'>;
+  awayTeam?: Pick<Team, 'id' | 'name' | 'managerId' | 'logo' | 'primaryColor' | 'path'>;
 }
 
 /** A division or group inside a season. */
@@ -308,7 +316,7 @@ export interface SeasonGroup {
   name: string;
   position: number;
   seasonId: string;
-  seasonTeams?: { id: string; teamId: string; team: Pick<Team, 'id' | 'name' | 'logo' | 'primaryColor'> }[];
+  seasonTeams?: { id: string; teamId: string; team: Pick<Team, 'id' | 'name' | 'logo' | 'primaryColor' | 'path'> }[];
 }
 
 /**
@@ -329,7 +337,7 @@ export interface LiveProjection {
 }
 
 export interface Standing {
-  team: Pick<Team, 'id' | 'name' | 'logo' | 'primaryColor'>;
+  team: Pick<Team, 'id' | 'name' | 'logo' | 'primaryColor' | 'path'>;
   played: number;
   wins: number;
   draws: number;
@@ -393,7 +401,7 @@ export interface MatchEvent {
   second?: number | null;
   gameId: string;
   teamId: string;
-  team?: Pick<Team, 'id' | 'name' | 'logo' | 'primaryColor'>;
+  team?: Pick<Team, 'id' | 'name' | 'logo' | 'primaryColor' | 'path'>;
   playerId?: string | null;
   player?: EventPlayerRef | null;
   assistPlayerId?: string | null;
@@ -451,7 +459,7 @@ export interface TeamEvent {
 
 /** One upcoming event as the signed-in player sees it, from `GET /events/mine`. */
 export interface MyTeamEvent extends Omit<TeamEvent, 'attendances'> {
-  team: Pick<Team, 'id' | 'name' | 'logo' | 'primaryColor'>;
+  team: Pick<Team, 'id' | 'name' | 'logo' | 'primaryColor' | 'path'>;
   myAttendance: Pick<Attendance, 'id' | 'playerId' | 'status' | 'note'> | null;
 }
 
@@ -472,7 +480,7 @@ export interface TeamEventPlayer {
 }
 
 export interface TeamEventDetail extends Omit<TeamEvent, 'attendances'> {
-  team: Pick<Team, 'id' | 'name' | 'primaryColor'>;
+  team: Pick<Team, 'id' | 'name' | 'primaryColor' | 'path'>;
   /** Whether the viewer sees payments: the team's own manager, on a match. */
   payments: boolean;
   players: TeamEventPlayer[];
@@ -504,7 +512,7 @@ export interface AttendanceLink {
 /** What a player sees behind their link. */
 export interface AttendancePage {
   player: { name: string; number: number | null };
-  team: Pick<Team, 'id' | 'name' | 'logo' | 'primaryColor'>;
+  team: Pick<Team, 'id' | 'name' | 'logo' | 'primaryColor' | 'path'>;
   events: (Pick<TeamEvent, 'id' | 'type' | 'title' | 'description' | 'startsAt' | 'endsAt' | 'location'> & {
     status: AttendanceStatus;
   })[];
@@ -848,7 +856,7 @@ export interface ArchivedStanding extends Standing {
 }
 
 export interface ArchivedPlayerStat extends StatTotals {
-  player: { id: string; name: string; number?: number | null; team: { id: string; name: string } };
+  player: { id: string; name: string; number?: number | null; team: { id: string; name: string; path?: string | null } };
   gamesPlayed: number;
   rankTotal: number;
 }
@@ -872,9 +880,9 @@ export interface PlayoffSeries {
   homeTeamId: string | null;
   awayTeamId: string | null;
   winnerTeamId: string | null;
-  homeTeam: Pick<Team, 'id' | 'name' | 'logo' | 'primaryColor'> | null;
-  awayTeam: Pick<Team, 'id' | 'name' | 'logo' | 'primaryColor'> | null;
-  winnerTeam: Pick<Team, 'id' | 'name' | 'logo' | 'primaryColor'> | null;
+  homeTeam: Pick<Team, 'id' | 'name' | 'logo' | 'primaryColor' | 'path'> | null;
+  awayTeam: Pick<Team, 'id' | 'name' | 'logo' | 'primaryColor' | 'path'> | null;
+  winnerTeam: Pick<Team, 'id' | 'name' | 'logo' | 'primaryColor' | 'path'> | null;
   homeWins: number;
   awayWins: number;
   games: (Pick<Game, 'id' | 'date' | 'location' | 'status' | 'homeTeamId' | 'awayTeamId' | 'homeScore' | 'awayScore'>
@@ -901,6 +909,8 @@ export type TournamentGamePhase = 'GROUP' | 'ROUND_OF_16' | 'QUARTER_FINAL' | 'S
 export interface TournamentSeries {
   id: string;
   name: string;
+  /** Public address, e.g. /tournaments/letni-pohar; missing while the public cannot find it in a list (utils/addresses.ts). */
+  path?: string | null;
   sportType: SportType;
   logo?: string | null;
   description?: string | null;
@@ -991,7 +1001,7 @@ export interface EmbedCompetition {
 export interface EmbedUsage {
   sites: number;
   views: number;
-  competitions: { kind: 'season' | 'tournament'; id: string; name: string; sites: string[]; views: number }[];
+  competitions: { kind: 'season' | 'tournament'; id: string; path?: string | null; name: string; sites: string[]; views: number }[];
 }
 
 export interface EmbedTeamOption {
@@ -1084,6 +1094,8 @@ export interface PlanOffer {
 export interface Tournament {
   id: string;
   name: string;
+  /** Public address, e.g. /tournaments/letni-pohar/2026; missing while the public cannot find it in a list (utils/addresses.ts). */
+  path?: string | null;
   year?: number | null;
   status: TournamentStatus;
   plan?: TournamentPlan;
@@ -1093,7 +1105,7 @@ export interface Tournament {
   endDate?: string | null;
   location?: string | null;
   seriesId: string;
-  series?: Pick<TournamentSeries, 'id' | 'name' | 'sportType' | 'logo' | 'visibility'>;
+  series?: Pick<TournamentSeries, 'id' | 'name' | 'path' | 'sportType' | 'logo' | 'visibility'>;
   teams?: TournamentTeam[];
   groups?: TournamentGroup[];
   games?: TournamentGame[];
@@ -1299,14 +1311,14 @@ export interface TopScorerQuery {
 
 export interface SearchResults {
   query: string;
-  teams: (Pick<Team, 'id' | 'name' | 'logo' | 'primaryColor'> & { _count: { players: number } })[];
+  teams: (Pick<Team, 'id' | 'name' | 'logo' | 'primaryColor' | 'path'> & { _count: { players: number } })[];
   players: (Pick<Player, 'id' | 'name' | 'number' | 'position'> & {
-    team: Pick<Team, 'id' | 'name' | 'primaryColor'>;
+    team: Pick<Team, 'id' | 'name' | 'primaryColor' | 'path'>;
   })[];
-  seasons: (Pick<Season, 'id' | 'name' | 'status' | 'startDate' | 'endDate'> & {
+  seasons: (Pick<Season, 'id' | 'name' | 'status' | 'startDate' | 'endDate' | 'path'> & {
     league: LeagueRef;
   })[];
-  leagues: (Pick<League, 'id' | 'name' | 'sportType' | 'logo'> & { _count: { seasons: number } })[];
+  leagues: (Pick<League, 'id' | 'name' | 'sportType' | 'logo' | 'path'> & { _count: { seasons: number } })[];
   /** Admin only; empty for everyone else. */
   users?: Pick<User, 'id' | 'name' | 'email' | 'role' | 'active'>[];
   /** Admin only; empty for everyone else. */
@@ -1343,7 +1355,7 @@ export interface AdminUserRow {
 export interface AdminUserDetail extends Omit<AdminUserRow, '_count'> {
   emailVerifiedAt: string | null;
   emailDigest: boolean;
-  managedLeagues: (Pick<League, 'id' | 'name' | 'sportType'> & {
+  managedLeagues: (Pick<League, 'id' | 'name' | 'sportType' | 'path'> & {
     seasons: Pick<Season, 'id' | 'name' | 'status'>[];
   })[];
   managedTournamentSeries: (Pick<TournamentSeries, 'id' | 'name' | 'sportType'> & {
@@ -1483,6 +1495,8 @@ export interface ManagedCompetition {
 export interface RegistrationForm {
   kind: RegistrationKind;
   id: string;
+  /** The competition's public address. */
+  path: string;
   name: string;
   parentName: string;
   sport: SportType;
@@ -1553,7 +1567,7 @@ export interface Registration {
 }
 
 export interface MyRegistration extends Registration {
-  competition: { kind: RegistrationKind; id: string; name: string };
+  competition: { kind: RegistrationKind; id: string; path?: string | null; name: string };
 }
 
 export interface RegistrationInbox {
@@ -1577,7 +1591,7 @@ export interface RegistrationStatusView {
   decidedAt: string | null;
   withdrawnAt: string | null;
   waitlistPosition: number | null;
-  competition: { kind: RegistrationKind; id: string; name: string; branding: Branding };
+  competition: { kind: RegistrationKind; id: string; path: string; name: string; branding: Branding };
 }
 
 /** The admin's view of whether the forms get used. Times are in hours. */
@@ -1627,11 +1641,11 @@ export interface GameDetail {
     /** The season manager has confirmed it; only then does it count in the table. */
     confirmed: boolean;
     playoff: boolean;
-    homeTeam: Pick<Team, 'id' | 'name' | 'logo' | 'primaryColor'>;
-    awayTeam: Pick<Team, 'id' | 'name' | 'logo' | 'primaryColor'>;
+    homeTeam: Pick<Team, 'id' | 'name' | 'logo' | 'primaryColor' | 'path'>;
+    awayTeam: Pick<Team, 'id' | 'name' | 'logo' | 'primaryColor' | 'path'>;
   };
-  season: { id: string; name: string };
-  league: { id: string; name: string; sportType: SportType };
+  season: { id: string; name: string; path?: string | null };
+  league: { id: string; name: string; path?: string | null; sportType: SportType };
   events: Pick<MatchEvent, 'id' | 'type' | 'period' | 'minute' | 'second' | 'teamId' | 'player' | 'assistPlayer' | 'secondaryAssistPlayer' | 'penaltyMinutes' | 'penaltyType' | 'cardColor'>[];
   players: GameDetailLine[];
   /** The table the game counts in: its division when both teams share one. */
@@ -1665,8 +1679,8 @@ export interface TournamentGameDetail {
     homeTeam: Pick<TournamentTeam, 'id' | 'name' | 'logo' | 'primaryColor' | 'country'> | null;
     awayTeam: Pick<TournamentTeam, 'id' | 'name' | 'logo' | 'primaryColor' | 'country'> | null;
   };
-  tournament: { id: string; name: string };
-  series: { id: string; name: string; sportType: SportType; logo: string | null };
+  tournament: { id: string; name: string; path?: string | null };
+  series: { id: string; name: string; path?: string | null; sportType: SportType; logo: string | null };
   /** Only players with goals or assists. */
   players: { teamId: string; player: { id: string; name: string; number: number | null }; goals: number; assists: number }[];
   /** A group game's group table. */

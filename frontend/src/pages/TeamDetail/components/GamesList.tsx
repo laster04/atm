@@ -1,14 +1,15 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { formatDateShort, formatGameTime } from '@/utils/date';
-import { GameStatus, type Game } from '@types';
+import { GameStatus, type Game, type Season } from '@types';
 import { EmptyState, Panel } from '@/components/public';
 import { gamePage } from '@/utils/gameLink';
+import { seasonPath } from '@/utils/addresses';
 
 interface GamesListProps {
 	games: Game[];
 	teamId: string;
-	seasonId?: string;
+	season?: Season;
 }
 
 type Result = 'W' | 'D' | 'L';
@@ -27,7 +28,7 @@ const RESULT_TONE: Record<Result, string> = {
 	L: 'bg-destructive-soft text-destructive-strong',
 };
 
-export default function GamesList({ games, teamId, seasonId }: GamesListProps) {
+export default function GamesList({ games, teamId, season }: GamesListProps) {
 	const { t, i18n } = useTranslation();
 
 	// Undated fixtures sort last in the API's list, so a completed game without a
@@ -44,9 +45,9 @@ export default function GamesList({ games, teamId, seasonId }: GamesListProps) {
 			flush
 			title={t('teamDetail.games.title')}
 			action={
-				seasonId && (
+				season && (
 					<Link
-						to={`/season-detail/${seasonId}?tab=schedule`}
+						to={`${seasonPath(season)}?tab=schedule`}
 						className="text-[13px] font-semibold text-primary hover:opacity-90"
 					>
 						{t('seasonDetail.overview.viewFullSchedule')}

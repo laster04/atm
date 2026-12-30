@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
 import { tournamentGameApi } from '@/services/api';
@@ -12,6 +12,8 @@ import SetsPanel from '@/components/match/SetsPanel';
 import ExtrasBand from '@/pages/TournamentDetail/components/ExtrasBand';
 import GroupStandings from '@/pages/TournamentDetail/components/GroupStandings';
 import type { TournamentGameDetail } from '@types';
+import { seriesPath, tournamentGamePath, tournamentPath } from '@/utils/addresses';
+import { useOwnAddress, useRecordId } from '@/hooks/useRecordAddress';
 
 /** The status chip of a tournament game; its result counts as soon as it is saved. */
 const chipClass = (status: string): string =>
@@ -25,7 +27,7 @@ const chipClass = (status: string): string =>
  * A Turnaj Plus tournament keeps its light shell here too.
  */
 export default function TournamentGameDetailScreen() {
-	const { id } = useParams<{ id: string }>();
+	const { id, missing: nowhere } = useRecordId();
 	const { t, i18n } = useTranslation();
 	const [detail, setDetail] = useState<TournamentGameDetail | null>(null);
 	const [missing, setMissing] = useState(false);
@@ -39,9 +41,10 @@ export default function TournamentGameDetailScreen() {
 
 	useLightChrome(detail?.branding === 'LIGHT');
 	const game = detail?.game;
+	useOwnAddress(id, detail && game && { id: game.id, path: tournamentGamePath(game, detail.tournament) });
 	useDocumentTitle(game ? [`${game.homeTeam?.name ?? '?'} – ${game.awayTeam?.name ?? '?'}`, detail?.tournament.name] : [t('gameDetail.title')]);
 
-	if (missing) {
+	if (missing || nowhere) {
 		return (
 			<div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-8">
 				<EmptyState title={t('tournamentGameDetail.notFound')} />
@@ -54,14 +57,14 @@ export default function TournamentGameDetailScreen() {
 
 	const profile = profileFor(detail.series.sportType);
 	const context = detail.series.sportType === 'TENNIS' ? 'TENNIS' as const : undefined;
-	const tournamentPath = `/tournament/${detail.tournament.id}`;
+	const tournamentPage = tournamentPath(detail.tournament);
 	const light = detail.branding === 'LIGHT';
 	const scored = game.homeScore != null && game.awayScore != null && game.status !== 'SCHEDULED';
 	const stage = game.phase === 'GROUP'
 		? t('tournamentGameDetail.group', { name: game.group?.name ?? '' })
 		: t(`playoff.rounds.${game.phase}`);
 	const tbd = { id: '', name: t('tm.common.tbd'), logo: null, primaryColor: null };
-	const names = new Map([game.homeTeam, game.awayTeam].filter(Boolean).map((team) => [team!.id, team!.name]));
+	const teams = new Map([game.homeTeam, game.awayTeam].filter((team) => team !== null).map((team) => [team.id, team]));
 	const status = game.status === 'COMPLETED' ? 'played' : game.status.toLowerCase();
 
 	return (
@@ -69,8 +72,8 @@ export default function TournamentGameDetailScreen() {
 			<MatchHeader
 				crumbs={[
 					// A Turnaj Plus page leads back to its tournament, not into ATM.
-					...(light ? [] : [{ label: detail.series.name, to: `/tournaments/${detail.series.id}` }]),
-					{ label: detail.tournament.name, to: tournamentPath },
+					...(light ? [] : [{ label: detail.series.name, to: seriesPath(detail.series) }]),
+					{ label: detail.tournament.name, to: tournamentPage },
 					{ label: stage },
 				]}
 				home={{ team: game.homeTeam ?? tbd }}
@@ -141,7 +144,7 @@ export default function TournamentGameDetailScreen() {
 						<Panel flush title={t('tournamentGameDetail.groupTable', { name: detail.table.group?.name ?? '' })}>
 							<GroupStandings standings={detail.table.rows} qualified={new Set()} context={context} variant="compact" volleyball={profile.scoreIsPartsWon} />
 							<p className="border-t border-border-subtle px-5 py-3 text-sm">
-								<Link to={`${tournamentPath}?tab=groups`} className="font-semibold text-primary hover:underline">{t('tournamentGameDetail.allGroups')}</Link>
+								<Link to={`${tournamentPage}?tab=groups`} className="font-semibold text-primary hover:underline">{t('tournamentGameDetail.allGroups')}</Link>
 							</p>
 						</Panel>
 					)}
@@ -162,7 +165,7 @@ export default function TournamentGameDetailScreen() {
 									<p className="text-muted-foreground">{t('tournamentGameDetail.next.opponentUnknown')}</p>
 								)}
 								{detail.next.date && <p className="text-muted-foreground">{formatGameDateTime(detail.next.date, i18n.language)}</p>}
-								<Link to={`${tournamentPath}?tab=playoff`} className="font-semibold text-primary hover:underline">{t('tournamentGameDetail.next.bracket')}</Link>
+								<Link to={`${tournamentPage}?tab=playoff`} className="font-semibold text-primary hover:underline">{t('tournamentGameDetail.next.bracket')}</Link>
 							</div>
 						</Panel>
 					)}
@@ -174,14 +177,14 @@ export default function TournamentGameDetailScreen() {
 									const played = meeting.homeScore != null && meeting.awayScore != null && meeting.status !== 'SCHEDULED';
 									return (
 										<li key={meeting.id} className="border-t border-border-subtle first:border-0">
-											<Link to={`/tournament/games/${meeting.id}`} className="flex min-h-[52px] items-center gap-3 px-5 py-2.5 hover:bg-muted/50">
+											<Link to={tournamentGamePath({ id: meeting.id, homeTeam: teams.get(meeting.homeTeamId ?? ''), awayTeam: teams.get(meeting.awayTeamId ?? '') }, detail.tournament)} className="flex min-h-[52px] items-center gap-3 px-5 py-2.5 hover:bg-muted/50">
 												<span className="flex min-w-0 flex-1 flex-col gap-0.5">
 													<span className="text-xs text-muted-foreground">
 														{meeting.phase === 'GROUP' ? t('tournamentGameDetail.groupStage') : t(`playoff.rounds.${meeting.phase}`)}
 														{meeting.date && ` · ${formatDateShort(meeting.date, i18n.language)}`}
 													</span>
 													<span className="truncate text-sm font-semibold">
-														{names.get(meeting.homeTeamId ?? '')} – {names.get(meeting.awayTeamId ?? '')}
+														{teams.get(meeting.homeTeamId ?? '')?.name} – {teams.get(meeting.awayTeamId ?? '')?.name}
 													</span>
 												</span>
 												<span className="shrink-0 text-base font-extrabold tabular-nums">

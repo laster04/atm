@@ -62,7 +62,7 @@ export default function ScheduleTab({ tournament }: ScheduleTabProps) {
 						}
 					>
 						{blockGames.map((game, index) => (
-							<GameRow key={game.id} game={game} first={index === 0} />
+							<GameRow key={game.id} game={game} tournament={tournament} first={index === 0} />
 						))}
 					</Panel>
 				))}
@@ -98,7 +98,7 @@ function GroupPills({
 	);
 }
 
-function GameRow({ game, first }: { game: TournamentGame; first: boolean }) {
+function GameRow({ game, tournament, first }: { game: TournamentGame; tournament: Tournament; first: boolean }) {
 	const { t } = useTranslation();
 	const played = isPlayed(game);
 	const homeWon = played && game.homeScore! > game.awayScore!;
@@ -107,7 +107,7 @@ function GameRow({ game, first }: { game: TournamentGame; first: boolean }) {
 		`min-w-0 flex-1 truncate text-[13px] ${won || !played ? 'font-bold text-foreground' : 'font-medium text-muted-foreground'}`;
 
 	return (
-		<Row href={tournamentGamePage(game)} className={`flex items-center gap-3 px-5 py-3 ${first ? '' : 'border-t border-border-subtle'}`}>
+		<Row href={tournamentGamePage(game, tournament)} className={`flex items-center gap-3 px-5 py-3 ${first ? '' : 'border-t border-border-subtle'}`}>
 			<span className="hidden w-14 shrink-0 truncate text-xs text-muted-foreground sm:block">{game.location}</span>
 			<span className={`${side(homeWon)} text-right`}>{game.homeTeam?.name ?? t('tm.common.tbd')}</span>
 			{played ? (

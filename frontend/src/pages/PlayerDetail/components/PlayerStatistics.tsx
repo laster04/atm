@@ -4,6 +4,7 @@ import { formatDateShort } from '@/utils/date';
 import type { PlayerGameStatistic, SportType, StatKey } from '@types';
 import { EmptyState, Panel, StatTile, Th, Td, TableShell, HeadRow } from '@/components/public';
 import { profileFor, rankColumn } from '@/utils/sportProfiles';
+import { seasonPath } from '@/utils/addresses';
 
 interface PlayerStatisticsProps {
 	statistics: PlayerGameStatistic[];
@@ -57,7 +58,7 @@ export default function PlayerStatistics({ statistics, sport }: PlayerStatistics
 									<Td className="text-left">
 										{stat.game?.seasonId ? (
 											<Link
-												to={`/season-detail/${stat.game.seasonId}?tab=schedule`}
+												to={`${seasonPath(stat.game.season ?? { id: stat.game.seasonId })}?tab=schedule`}
 												className="font-medium hover:text-primary"
 											>
 												{stat.game?.homeTeam?.name} – {stat.game?.awayTeam?.name}

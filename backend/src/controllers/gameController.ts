@@ -27,8 +27,8 @@ export const getGamesBySeasonId = async (req: Request<PathParams>, res: Response
     const games = await prisma.game.findMany({
       where: { seasonId: seasonId },
       include: {
-        homeTeam: { select: { id: true, name: true, logo: true, primaryColor: true } },
-        awayTeam: { select: { id: true, name: true, logo: true, primaryColor: true } },
+        homeTeam: { select: { id: true, name: true, logo: true, primaryColor: true, path: true } },
+        awayTeam: { select: { id: true, name: true, logo: true, primaryColor: true, path: true } },
         // A play-off game has no round; its series says which stage it is.
         playoffSeries: { select: { round: true } }
       },
@@ -49,11 +49,11 @@ export const getGameById = async (req: Request<PathParams>, res: Response): Prom
       where: { id: id },
       include: {
         // The league's sport decides the parts and the numbers a line keeps.
-        season: { include: { league: { select: { id: true, name: true, sportType: true } } } },
+        season: { include: { league: { select: { id: true, name: true, path: true, sportType: true } } } },
         // The statistics screen colours itself by team and decides who may edit
         // which line-up, so a single game carries the colour and the manager.
-        homeTeam: { select: { id: true, name: true, logo: true, primaryColor: true, managerId: true } },
-        awayTeam: { select: { id: true, name: true, logo: true, primaryColor: true, managerId: true } }
+        homeTeam: { select: { id: true, name: true, logo: true, primaryColor: true, path: true, managerId: true } },
+        awayTeam: { select: { id: true, name: true, logo: true, primaryColor: true, path: true, managerId: true } }
       }
     });
 
@@ -139,8 +139,8 @@ export const createGame = async (req: AuthRequest, res: Response): Promise<void>
         round: roundNum
       },
       include: {
-        homeTeam: { select: { id: true, name: true, logo: true } },
-        awayTeam: { select: { id: true, name: true, logo: true } }
+        homeTeam: { select: { id: true, name: true, logo: true, path: true } },
+        awayTeam: { select: { id: true, name: true, logo: true, path: true } }
       }
     });
 
@@ -279,8 +279,8 @@ export const updateGame = async (req: AuthRequest, res: Response): Promise<void>
         ...(unconfirms && { confirmedAt: null, confirmedById: null })
       },
       include: {
-        homeTeam: { select: { id: true, name: true, logo: true, primaryColor: true, managerId: true } },
-        awayTeam: { select: { id: true, name: true, logo: true, primaryColor: true, managerId: true } }
+        homeTeam: { select: { id: true, name: true, logo: true, primaryColor: true, path: true, managerId: true } },
+        awayTeam: { select: { id: true, name: true, logo: true, primaryColor: true, path: true, managerId: true } }
       }
     });
 
@@ -464,8 +464,8 @@ export const generateSchedule = async (req: AuthRequest, res: Response): Promise
     const createdGames = await prisma.game.findMany({
       where: { seasonId: seasonId },
       include: {
-        homeTeam: { select: { id: true, name: true, logo: true } },
-        awayTeam: { select: { id: true, name: true, logo: true } }
+        homeTeam: { select: { id: true, name: true, logo: true, path: true } },
+        awayTeam: { select: { id: true, name: true, logo: true, path: true } }
       },
       orderBy: [{ round: 'asc' }, { createdAt: 'asc' }]
     });
@@ -808,13 +808,14 @@ export const getPublicGames = async (req: AuthRequest, res: Response): Promise<v
       prisma.game.findMany({
         where,
         include: {
-          homeTeam: { select: { id: true, name: true, logo: true, primaryColor: true } },
-          awayTeam: { select: { id: true, name: true, logo: true, primaryColor: true } },
+          homeTeam: { select: { id: true, name: true, logo: true, primaryColor: true, path: true } },
+          awayTeam: { select: { id: true, name: true, logo: true, primaryColor: true, path: true } },
           season: {
             select: {
               id: true,
               name: true,
-              league: { select: { id: true, name: true, sportType: true } }
+              path: true,
+              league: { select: { id: true, name: true, path: true, sportType: true } }
             }
           }
         },

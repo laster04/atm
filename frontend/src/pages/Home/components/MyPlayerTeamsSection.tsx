@@ -5,6 +5,7 @@ import { ChevronRight, ExternalLink, MessageCircle } from 'lucide-react';
 import { playerApi } from '@/services/api';
 import TeamCrest from '@/components/public/TeamCrest';
 import type { MyPlayerProfile } from '@types';
+import { teamPath } from '@/utils/addresses';
 
 /** The season a team card names: the running one, else the most recent. */
 const currentSeason = (team: MyPlayerProfile['team']) =>
@@ -42,7 +43,7 @@ export default function MyPlayerTeamsSection() {
 							key={profile.id}
 							className="flex flex-col gap-3 rounded-xl border border-border bg-card p-3.5"
 						>
-							<Link to={`/teams/${team.id}`} className="flex min-h-11 items-center gap-3">
+							<Link to={teamPath(team)} className="flex min-h-11 items-center gap-3">
 								<TeamCrest team={team} size={40} />
 								<span className="flex min-w-0 flex-1 flex-col">
 									<span className="truncate text-[15px] font-semibold">{team.name}</span>

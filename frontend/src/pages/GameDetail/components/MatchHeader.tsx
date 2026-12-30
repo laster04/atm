@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import SharedMatchHeader from '@/components/match/MatchHeader';
 import type { SportProfile } from '@/utils/sportProfiles';
 import type { GameDetail } from '@types';
+import { leaguePath, seasonPath, teamPath } from '@/utils/addresses';
 
 /** The status chip: live, played, waiting for confirmation, or what else the game is. */
 const statusChip = (game: GameDetail['game']): { key: string; className: string } => {
@@ -28,14 +29,14 @@ export default function MatchHeader({ detail, profile }: { detail: GameDetail; p
 	return (
 		<SharedMatchHeader
 			crumbs={[
-				{ label: league.name, to: `/leagues/${league.id}` },
-				{ label: season.name, to: `/season-detail/${season.id}` },
+				{ label: league.name, to: leaguePath(league) },
+				{ label: season.name, to: seasonPath(season) },
 				...(game.round != null || game.playoff
 					? [{ label: game.playoff ? t('gameDetail.playoff') : t('gameDetail.round', { n: game.round }) }]
 					: []),
 			]}
-			home={{ team: game.homeTeam, href: `/teams/${game.homeTeam.id}`, note: note(game.homeTeam.id) }}
-			away={{ team: game.awayTeam, href: `/teams/${game.awayTeam.id}`, note: note(game.awayTeam.id) }}
+			home={{ team: game.homeTeam, href: teamPath(game.homeTeam), note: note(game.homeTeam.id) }}
+			away={{ team: game.awayTeam, href: teamPath(game.awayTeam), note: note(game.awayTeam.id) }}
 			homeScore={game.homeScore}
 			awayScore={game.awayScore}
 			scored={game.homeScore != null && game.awayScore != null && game.status !== 'SCHEDULED'}

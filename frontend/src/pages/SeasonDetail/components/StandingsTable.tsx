@@ -5,6 +5,7 @@ import { Game, GameStatus, GroupTable, SportType } from '@types';
 import { hasLiveGames, liveTone } from '@/utils/liveTable';
 import { volleyballSplit } from '@/utils/volleyballTable';
 import { EmptyState, Panel, TeamCrest, Th, Td, TableShell, HeadRow } from '@/components/public';
+import { teamPath } from '@/utils/addresses';
 
 interface StandingsTableProps {
 	/** One entry per division; a season with none arrives as a single table. */
@@ -135,7 +136,7 @@ export default function StandingsTable({ tables, games, sport, archived }: Stand
 									<Td className="text-left">
 										<div className="flex items-center gap-2.5">
 											<TeamCrest team={row.team} size={26} />
-											<Link to={`/teams/${row.team.id}`} className="font-semibold hover:text-primary">
+											<Link to={teamPath(row.team)} className="font-semibold hover:text-primary">
 												{row.team.name}
 											</Link>
 											{tone.inPlay && (

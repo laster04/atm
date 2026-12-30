@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { TopScorer, type SportType } from '@types';
 import { profileFor, rankColumn } from '@/utils/sportProfiles';
 import { EmptyState, Panel, TeamCrest, Th, Td, TableShell, HeadRow, TeamRow } from '@/components/public';
+import { playerPath, teamPath } from '@/utils/addresses';
 
 /** Gold, silver, bronze for the first three; the rest take the quiet chip. */
 const MEDALS = ['bg-brand text-brand-ink', 'bg-border text-subtle-foreground', 'bg-warning-soft text-warning-strong'];
@@ -51,7 +52,7 @@ export default function PlayersStatsTable({ topScorers, sport }: { topScorers: T
 								</span>
 							</Td>
 							<Td className="text-left">
-								<Link to={`/players/${scorer.player.id}`} className="font-semibold hover:text-primary">
+								<Link to={playerPath(scorer.player, scorer.player.team)} className="font-semibold hover:text-primary">
 									{scorer.player.name}
 								</Link>
 								{scorer.player.number != null && (
@@ -61,7 +62,7 @@ export default function PlayersStatsTable({ topScorers, sport }: { topScorers: T
 							<Td className="text-left">
 								{scorer.player.team && (
 									<Link
-										to={`/teams/${scorer.player.team.id}`}
+										to={teamPath(scorer.player.team)}
 										className="flex items-center gap-2.5 text-subtle-foreground hover:text-foreground"
 									>
 										<TeamCrest team={scorer.player.team} size={24} />

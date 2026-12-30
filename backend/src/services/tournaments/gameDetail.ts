@@ -16,7 +16,7 @@ export async function tournamentGameDetail(id: string) {
   const game = await prisma.tournamentGame.findUnique({
     where: { id },
     include: {
-      tournament: { select: { id: true, name: true, series: { select: { id: true, name: true, sportType: true, logo: true } } } },
+      tournament: { select: { id: true, name: true, path: true, series: { select: { id: true, name: true, path: true, sportType: true, logo: true } } } },
       group: { select: { id: true, name: true } },
       homeTeam: { select: teamSelect },
       awayTeam: { select: teamSelect },
@@ -61,7 +61,7 @@ export async function tournamentGameDetail(id: string) {
       homeTeam: game.homeTeam,
       awayTeam: game.awayTeam,
     },
-    tournament: { id: game.tournament.id, name: game.tournament.name },
+    tournament: { id: game.tournament.id, name: game.tournament.name, path: game.tournament.path },
     series: game.tournament.series,
     // Only players with something on their line, as on league games.
     players: game.statistics

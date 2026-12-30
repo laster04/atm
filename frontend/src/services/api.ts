@@ -532,6 +532,11 @@ export const tournamentScorerLinkApi = {
 
 export default api;
 
+export const addressApi = {
+  /** The record at a public address, for an address typed in or followed from elsewhere. */
+  resolve: (path: string) => api.get<{ id: string; path: string }>('/addresses/resolve', { params: { path } })
+};
+
 export const searchApi = {
   // One box over teams, players, seasons and leagues; below two characters the
   // server answers with empty lists rather than half the database.

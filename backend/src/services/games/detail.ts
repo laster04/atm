@@ -4,7 +4,7 @@ import { policyFromRows } from '../scoring/resolve.js';
 import { profileFor, STAT_KEYS } from '../sports/profile.js';
 import { COUNTS_TOWARD_TABLE, PENDING_RESULTS } from '../standings/filters.js';
 
-const teamSelect = { id: true, name: true, logo: true, primaryColor: true } as const;
+const teamSelect = { id: true, name: true, logo: true, primaryColor: true, path: true } as const;
 const playerSelect = { id: true, name: true, number: true } as const;
 
 /**
@@ -22,8 +22,8 @@ export async function gameDetail(id: string) {
     include: {
       season: {
         select: {
-          id: true, name: true, scoring: true,
-          league: { select: { id: true, name: true, sportType: true, scoring: true } },
+          id: true, name: true, path: true, scoring: true,
+          league: { select: { id: true, name: true, path: true, sportType: true, scoring: true } },
         },
       },
       homeTeam: { select: teamSelect },
@@ -112,8 +112,8 @@ export async function gameDetail(id: string) {
       homeTeam: game.homeTeam,
       awayTeam: game.awayTeam,
     },
-    season: { id: game.season.id, name: game.season.name },
-    league: { id: game.season.league.id, name: game.season.league.name, sportType: game.season.league.sportType },
+    season: { id: game.season.id, name: game.season.name, path: game.season.path },
+    league: { id: game.season.league.id, name: game.season.league.name, path: game.season.league.path, sportType: game.season.league.sportType },
     events: events.map((event) => ({
       id: event.id,
       type: event.type,

@@ -365,7 +365,7 @@ class EmailService {
     to: string,
     name: string,
     summary: {
-      seasonId: string;
+      seasonPath: string;
       seasonName: string;
       leagueName: string;
       round: number | null;
@@ -382,7 +382,7 @@ class EmailService {
     locale: Locale = 'cs'
   ): Promise<boolean> {
     const accent = '#003E7E';
-    const seasonLink = `${this.getAppUrl()}/season-detail/${summary.seasonId}`;
+    const seasonLink = `${this.getAppUrl()}${summary.seasonPath}`;
     const all = emailTexts(locale);
     const texts = all.roundSummary;
     // An email of hand-picked games has no round to name.

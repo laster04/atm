@@ -7,6 +7,7 @@ import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import type { League, Season, SportType, TopScorer } from '@types';
 import { profileFor, rankColumn } from '@/utils/sportProfiles';
 import { EmptyState, PublicHero, TeamCrest } from '@/components/public';
+import { playerPath, teamPath } from '@/utils/addresses';
 
 /** Gold, silver, bronze for the first three; the rest share the quiet chip. */
 const MEDALS = ['bg-brand text-brand-ink', 'bg-border text-subtle-foreground', 'bg-warning-soft text-warning-strong'];
@@ -125,7 +126,7 @@ export default function StatsScreen() {
 										{index + 1}
 									</span>
 									<div className="flex min-w-0 flex-col gap-0.5">
-										<Link to={`/players/${scorer.player.id}`} className="truncate font-bold hover:text-primary">
+										<Link to={playerPath(scorer.player, scorer.player.team)} className="truncate font-bold hover:text-primary">
 											{scorer.player.name}
 										</Link>
 										<span className="truncate text-[13px] text-subtle-foreground">
@@ -174,7 +175,7 @@ export default function StatsScreen() {
 											>
 												<td className="px-3 py-3 text-center text-[13px] font-bold">{index + 1}</td>
 												<td className="px-3 py-3 text-[13px]">
-													<Link to={`/players/${scorer.player.id}`} className="font-semibold hover:text-primary">
+													<Link to={playerPath(scorer.player, scorer.player.team)} className="font-semibold hover:text-primary">
 														{scorer.player.name}
 													</Link>
 													{scorer.player.number != null && (
@@ -183,7 +184,7 @@ export default function StatsScreen() {
 												</td>
 												<td className="px-3 py-3 text-[13px]">
 													{scorer.player.team && (
-														<Link to={`/teams/${scorer.player.team.id}`} className="flex items-center gap-2.5 text-subtle-foreground hover:text-foreground">
+														<Link to={teamPath(scorer.player.team)} className="flex items-center gap-2.5 text-subtle-foreground hover:text-foreground">
 															<TeamCrest team={scorer.player.team} size={24} />
 															<span className="truncate">{scorer.player.team.name}</span>
 														</Link>

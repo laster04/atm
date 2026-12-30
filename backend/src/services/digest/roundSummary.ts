@@ -4,6 +4,7 @@ import { localeOf, type Locale } from '../../i18n/index.js';
 import { computeTable } from '../standings/compute.js';
 import { policyFromRows } from '../scoring/resolve.js';
 import { COUNTS_TOWARD_TABLE } from '../standings/filters.js';
+import { seasonPath } from '../addresses/paths.js';
 
 export interface RoundResult {
   homeTeam: string;
@@ -48,6 +49,8 @@ export interface SummaryScorer {
 
 export interface RoundSummary {
   seasonId: string;
+  /** The season's public address, for the link in the e-mail. */
+  seasonPath: string;
   seasonName: string;
   leagueName: string;
   /** The round being summarised, or null for an email of hand-picked games. */
@@ -85,6 +88,7 @@ const buildSummary = async (
     select: {
       id: true,
       name: true,
+      path: true,
       scoring: true,
       league: { select: { name: true, scoring: true, sportType: true } },
     },
@@ -166,6 +170,7 @@ const buildSummary = async (
 
   return {
     seasonId: season.id,
+    seasonPath: seasonPath(season),
     seasonName: season.name,
     leagueName: season.league.name,
     round: 'round' in games ? games.round : null,

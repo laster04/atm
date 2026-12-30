@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ChevronRight, MapPin, Trophy, Users } from 'lucide-react';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
@@ -7,6 +7,8 @@ import { tournamentSeriesApi } from '@/services/api';
 import type { TournamentSeries, TournamentStatus } from '@types';
 import { EmptyState, Panel, PublicHero, VisibilityBadge } from '@/components/public';
 import ApplicationsOpenBadge from '@/components/registrations/ApplicationsOpenBadge';
+import { seriesPath, tournamentPath } from '@/utils/addresses';
+import { useOwnAddress, useRecordId } from '@/hooks/useRecordAddress';
 
 /** Same soft/strong badge tones the rest of the public part uses. */
 const STATUS_TONE: Record<TournamentStatus, string> = {
@@ -19,12 +21,13 @@ const STATUS_TONE: Record<TournamentStatus, string> = {
 
 export default function TournamentSeriesDetail() {
 	const { t } = useTranslation();
-	const { id } = useParams<{ id: string }>();
+	const { id, missing } = useRecordId();
 	const [series, setSeries] = useState<TournamentSeries | null>(null);
 	const [loading, setLoading] = useState(true);
 	const tennisCtx = series?.sportType === 'TENNIS' ? 'TENNIS' : undefined;
 
 	useDocumentTitle([series?.name]);
+	useOwnAddress(id, series && { id: series.id, path: seriesPath(series) });
 
 	useEffect(() => {
 		if (!id) return;
@@ -34,7 +37,7 @@ export default function TournamentSeriesDetail() {
 			.finally(() => setLoading(false));
 	}, [id]);
 
-	if (loading) {
+	if (loading && !missing) {
 		return (
 			<div className="mx-auto max-w-[1600px] px-4 py-16 text-center text-muted-foreground sm:px-8">
 				{t('common.loading')}
@@ -42,7 +45,7 @@ export default function TournamentSeriesDetail() {
 		);
 	}
 
-	if (!series) {
+	if (!series || missing) {
 		return (
 			<div className="mx-auto max-w-[1600px] px-4 py-16 text-center text-muted-foreground sm:px-8">
 				{t('tournamentDetail.notFound')}
@@ -89,7 +92,7 @@ export default function TournamentSeriesDetail() {
 							{editions.map((edition) => (
 								<Link
 									key={edition.id}
-									to={`/tournament/${edition.id}`}
+									to={tournamentPath(edition)}
 									className="flex items-center gap-4 border-b border-border-subtle px-5 py-4 transition-colors last:border-0 hover:bg-muted/50"
 								>
 									<div className="flex min-w-0 flex-col gap-1">

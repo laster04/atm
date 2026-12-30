@@ -2,14 +2,15 @@ import http from 'node:http'
 import { readFileSync } from 'node:fs'
 import compression from 'compression'
 import handler from 'serve-handler'
-import { seasonPages } from './seo.mjs'
+import { recordPages } from './seo.mjs'
 
 /**
  * Serves the built app the way `serve -s dist` did - same serve-handler, same
  * dist/serve.json, every unknown path falling back to index.html - plus one
  * route `serve` cannot do: /sitemap-data.xml, fetched from the backend so the
- * data sitemap lives on this domain, as Search Console requires. Season pages
- * are sent with the season written into them, see seo.mjs.
+ * data sitemap lives on this domain, as Search Console requires. Pages of a
+ * league, season, team and so on go through seo.mjs, which redirects old
+ * addresses and writes a season into its page.
  *
  * Only the embedded widget (/embed/...) may be shown inside other websites;
  * every other page refuses to be framed, so no one can lay the app under a
@@ -48,8 +49,7 @@ async function dataSitemap(res) {
 // to the '**' fallback as well, so widget paths are answered here directly.
 const embedHtml = readFileSync(`${PUBLIC}/embed.html`)
 
-// Season pages go out with their own title, description and picture.
-const seasonPage = seasonPages({
+const recordPage = recordPages({
   html: readFileSync(`${PUBLIC}/index.html`, 'utf8'),
   texts: JSON.parse(readFileSync(`${PUBLIC}/seo.json`, 'utf8')),
   api: API_URL,
@@ -98,10 +98,17 @@ http
         void dataSitemap(res)
         return
       }
-      const page = await seasonPage(pathname, req)
-      if (page !== null) {
+      const page = await recordPage(pathname, req)
+      if (page?.location) {
+        // Permanent for search engines. Browsers ask again each time: a record
+        // can be renamed back, or hidden and reached by its id once more.
+        res.writeHead(301, { Location: page.location, 'Cache-Control': 'no-cache' })
+        res.end()
+        return
+      }
+      if (page) {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', Vary: 'Accept-Language' })
-        res.end(page)
+        res.end(page.html)
         return
       }
       handler(req, res, config).catch((error) => {

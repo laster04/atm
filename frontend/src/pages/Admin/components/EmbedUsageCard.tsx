@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { adminApi } from '@/services/api';
 import type { EmbedUsage } from '@types';
+import { seasonPath, tournamentPath } from '@/utils/addresses';
 
 /** Where the widget is embedded: sites and views in the last 30 days, busiest competitions first. */
 export default function EmbedUsageCard() {
@@ -31,7 +32,7 @@ export default function EmbedUsageCard() {
 					{usage.competitions.map((row) => (
 						<li key={`${row.kind}:${row.id}`} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
 							<span className="flex min-w-0 flex-col">
-								<Link to={row.kind === 'season' ? `/season-detail/${row.id}` : `/tournament/${row.id}`} className="truncate font-semibold hover:underline">
+								<Link to={row.kind === 'season' ? seasonPath(row) : tournamentPath(row)} className="truncate font-semibold hover:underline">
 									{row.name}
 								</Link>
 								<span className="truncate text-xs text-muted-foreground">{row.sites.join(', ')}</span>

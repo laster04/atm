@@ -5,6 +5,7 @@ import { formatGameTime } from '@/utils/date';
 import { gamePage } from '@/utils/gameLink';
 import { GameStatus, type Game, type Team } from '@types';
 import { GameStatusBadge, TeamCrest } from '@/components/public';
+import { seasonPath } from '@/utils/addresses';
 
 type Side = 'win' | 'loss' | 'even';
 
@@ -33,7 +34,7 @@ export default function GameRow({ game }: { game: Game }) {
 
 	return (
 		<Link
-			to={gamePage(game) ?? `/season-detail/${game.seasonId}?tab=schedule`}
+			to={gamePage(game) ?? `${seasonPath(game.season ?? { id: game.seasonId })}?tab=schedule`}
 			className="block border-t border-border-subtle px-4 py-3.5 transition-colors first:border-t-0 hover:bg-muted/50 sm:px-5 sm:py-4"
 		>
 			{/* Phone: meta line, then one line per team. */}

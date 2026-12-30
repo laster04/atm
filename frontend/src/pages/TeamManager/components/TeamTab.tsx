@@ -13,6 +13,7 @@ import TeamEmbedCard from './TeamEmbedCard';
 import TeamLogoCard from './TeamLogoCard';
 import TeamManagerCard from './TeamManagerCard';
 import { card, IconRow, rows, Section } from './ui';
+import { seasonPath, teamPath } from '@/utils/addresses';
 
 /** The team itself: how it looks, where it talks and plays, and where to get help. */
 export default function TeamTab() {
@@ -102,8 +103,8 @@ export default function TeamTab() {
 
 				<Section title={t('teamHub.team.competition')}>
 					<div className={rows}>
-						{team.season && <IconRow icon={Trophy} title={t('teamHub.team.table')} text={t('teamHub.team.tableHint')} to={`/season-detail/${team.season.id}?tab=standings`} />}
-						<IconRow icon={Globe} title={t('teamHub.team.publicPage')} text={t('teamHub.team.publicPageHint')} to={`/teams/${team.id}`} />
+						{team.season && <IconRow icon={Trophy} title={t('teamHub.team.table')} text={t('teamHub.team.tableHint')} to={`${seasonPath(team.season)}?tab=standings`} />}
+						<IconRow icon={Globe} title={t('teamHub.team.publicPage')} text={t('teamHub.team.publicPageHint')} to={teamPath(team)} />
 						<IconRow icon={UserCog} title={t('invites.teamCard.title')} text={team.manager?.name ?? t('invites.status.noManager')} to={canInvite ? tabPath(team.id, 'team', 'view=manager') : undefined} />
 					</div>
 				</Section>

@@ -4,13 +4,14 @@ import { ArrowRight, CalendarDays } from 'lucide-react';
 import type { League } from '@types';
 import { VisibilityBadge } from '@/components/public';
 import LeagueLogo from '@/components/LeagueLogo';
+import { leaguePath } from '@/utils/addresses';
 
 export default function LeagueCard({ league }: { league: League }) {
 	const { t } = useTranslation();
 
 	return (
 		<Link
-			to={`/leagues/${league.id}`}
+			to={leaguePath(league)}
 			className="group relative flex flex-col gap-4 overflow-hidden rounded-2xl border border-border bg-card p-5 pl-6 shadow-sm transition-shadow hover:shadow-md"
 		>
 			<span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-primary" />

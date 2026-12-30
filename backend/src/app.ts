@@ -20,6 +20,8 @@ import fileRoutes from './routes/files.js';
 import embedRoutes from './routes/embed.js';
 import scorerRoutes from './routes/scorer.js';
 import attendanceRoutes from './routes/attendance.js';
+import addressRoutes from './routes/addresses.js';
+import { refreshAddresses } from './jobs/addressSync.js';
 import { serveLocalUploads } from './controllers/fileController.js';
 import { getSitemap } from './controllers/sitemapController.js';
 
@@ -75,6 +77,9 @@ app.use((req: Request, _res: Response, next: NextFunction) => {
   next();
 });
 
+// Whatever these change may change who has which public address.
+app.use(['leagues', 'seasons', 'teams', 'tournaments', 'registrations', 'billing', 'admin'].map((name) => `/api/${name}`), refreshAddresses);
+
 app.use('/api/auth', authRoutes);
 app.use('/api/leagues', leagueRoutes);
 app.use('/api/seasons', seasonRoutes);
@@ -94,6 +99,7 @@ app.use('/api/files', fileRoutes);
 app.use('/api/embed', embedRoutes);
 app.use('/api/scorer', scorerRoutes);
 app.use('/api/attendance', attendanceRoutes);
+app.use('/api/addresses', addressRoutes);
 // The local storage driver's public files; R2 serves its own in production.
 app.use('/api/uploads', serveLocalUploads);
 

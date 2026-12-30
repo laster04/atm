@@ -7,6 +7,7 @@ import ApplicationsOpenBadge from '@/components/registrations/ApplicationsOpenBa
 import { REGISTRATION_SLUG } from '@/components/registrations/SharePanel';
 import { seasonGameCount } from '@/utils/season';
 import type { Season, TournamentSeries } from '@types';
+import { seasonPath, seriesPath } from '@/utils/addresses';
 
 const OPEN_LIMIT = 6;
 const PLAYING_LIMIT = 4;
@@ -36,7 +37,7 @@ export default function OpenCompetitionsSection({ seasons, series, loading }: Op
 		})),
 		...series.filter((row) => row.registrationOpen).map((row) => ({
 			key: `series-${row.id}`,
-			to: `/tournaments/${row.id}`,
+			to: seriesPath(row),
 			name: row.name,
 			detail: null,
 			logo: null,
@@ -96,7 +97,7 @@ export default function OpenCompetitionsSection({ seasons, series, loading }: Op
 					<ul className="divide-y divide-border">
 						{playing.map((season) => (
 							<li key={season.id}>
-								<Link to={`/season-detail/${season.id}`} className="flex min-h-[60px] items-center gap-3 px-5 py-3 hover:bg-muted/60">
+								<Link to={seasonPath(season)} className="flex min-h-[60px] items-center gap-3 px-5 py-3 hover:bg-muted/60">
 									<LeagueLogo name={season.league?.name ?? season.name} logo={season.league?.logo} className="size-9 rounded-lg text-sm" />
 									<span className="flex min-w-0 flex-1 flex-col gap-0.5">
 										<span className="truncate text-[15px] font-semibold">{season.league?.name ?? season.name}</span>

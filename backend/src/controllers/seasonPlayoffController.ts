@@ -16,7 +16,7 @@ import { readArchive } from '../services/playoff/archive.js';
 const BEST_OF = [1, 3, 5, 7];
 const ROUND_ORDER: BracketPhase[] = ['ROUND_OF_16', 'QUARTER_FINAL', 'SEMI_FINAL', 'FINAL', 'BRONZE'];
 
-const teamRef = { select: { id: true, name: true, logo: true, primaryColor: true } } as const;
+const teamRef = { select: { id: true, name: true, logo: true, primaryColor: true, path: true } } as const;
 
 /**
  * A season's bracket as the pages draw it: each series with its teams (or the

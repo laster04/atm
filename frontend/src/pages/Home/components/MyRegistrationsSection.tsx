@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { registrationApi } from '@/services/api';
 import type { MyRegistration, RegistrationStatus } from '@types';
+import { seasonPath, tournamentPath } from '@/utils/addresses';
 
 const TONE: Record<RegistrationStatus, { bg: string; fg: string }> = {
 	PENDING: { bg: '#dbeafe', fg: '#1e3a8a' },
@@ -45,7 +46,7 @@ export default function MyRegistrationsSection() {
 			<div className="flex flex-col gap-2">
 				{rows.map((row) => {
 					const tone = TONE[row.status];
-					const path = row.competition.kind === 'season' ? `/season-detail/${row.competition.id}` : `/tournament/${row.competition.id}`;
+					const path = row.competition.kind === 'season' ? seasonPath(row.competition) : tournamentPath(row.competition);
 					return (
 						<div key={row.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-card p-3.5">
 							<span className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: row.primaryColor || '#cbd5e1' }} />

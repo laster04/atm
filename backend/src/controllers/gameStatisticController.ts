@@ -58,7 +58,8 @@ export const getStatisticsByPlayerId = async (req: AuthRequest, res: Response): 
 				game: {
 					include: {
 						homeTeam: true,
-						awayTeam: true
+						awayTeam: true,
+						season: { select: { id: true, name: true, path: true } }
 					}
 				}
 			},
@@ -433,6 +434,7 @@ export const getArchivedPlayerStats = async (req: Request<PathParams>, res: Resp
 				seasonId: seasonId,
 				...(teamId && { teamId })
 			},
+			include: { team: { select: { path: true } } },
 			orderBy: [{ goals: 'desc' }, { assists: 'desc' }]
 		});
 		const season = await prisma.season.findUnique({
@@ -446,7 +448,7 @@ export const getArchivedPlayerStats = async (req: Request<PathParams>, res: Resp
 				id: row.playerId ?? -row.id,
 				name: row.playerName,
 				number: row.playerNumber,
-				team: { id: row.teamId ?? -row.id, name: row.teamName }
+				team: { id: row.teamId ?? -row.id, name: row.teamName, path: row.team?.path ?? null }
 			},
 			goals: row.goals,
 			assists: row.assists,

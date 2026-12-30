@@ -34,6 +34,7 @@ import PlusPanel from '../components/PlusPanel';
 import ScorerLinksPanel from '../components/ScorerLinksPanel';
 import EmbedDialog from '@/components/embed/EmbedDialog';
 import { isPlanLimit, planLimitMessage } from '@/utils/planLimit';
+import { tournamentPath } from '@/utils/addresses';
 
 // ── helpers ─────────────────────────────────────────────────
 
@@ -562,7 +563,7 @@ export default function TournamentManagePage() {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Button variant="outline" size="sm" onClick={() => setEmbedOpen(true)}>{t('embedPanel.title')}</Button>
-          <Link to={`/tournament/${tournament.id}`} target="_blank">
+          <Link to={tournamentPath(tournament)} target="_blank">
             <Button variant="outline" size="sm">{t('tm.common.viewPublic')}</Button>
           </Link>
         </div>

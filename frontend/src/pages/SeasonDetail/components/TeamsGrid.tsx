@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight, Users } from 'lucide-react';
 import type { Team } from '@types';
 import { EmptyState, TeamCrest } from '@/components/public';
+import { teamPath } from '@/utils/addresses';
 
 export default function TeamsGrid({ teams }: { teams: Team[] }) {
 	const { t } = useTranslation();
@@ -16,7 +17,7 @@ export default function TeamsGrid({ teams }: { teams: Team[] }) {
 			{teams.map((team) => (
 				<Link
 					key={team.id}
-					to={`/teams/${team.id}`}
+					to={teamPath(team)}
 					className="group relative flex flex-col gap-4 overflow-hidden rounded-2xl border border-border bg-card p-5 pl-6 shadow-sm transition-shadow hover:shadow-md"
 				>
 					<span

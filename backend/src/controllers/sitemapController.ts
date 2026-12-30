@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import prisma from '../config/database.js';
+import { leaguePath, playerPath, seasonPath, seriesPath, teamPath, tournamentPath } from '../services/addresses/paths.js';
 import {
   listedLeagueWhere,
   listedPlayerWhere,
@@ -36,7 +37,7 @@ interface Entry {
 const urlEntry = (base: string, { path, updatedAt }: Entry): string =>
   `  <url><loc>${escapeXml(base + path)}</loc><lastmod>${updatedAt.toISOString()}</lastmod></url>`;
 
-const select = { id: true, updatedAt: true } as const;
+const select = { id: true, path: true, updatedAt: true } as const;
 
 export const getSitemap = async (_req: Request, res: Response): Promise<void> => {
   try {
@@ -48,21 +49,21 @@ export const getSitemap = async (_req: Request, res: Response): Promise<void> =>
         select: { ...select, games: { select: { updatedAt: true }, orderBy: { updatedAt: 'desc' }, take: 1 } },
       }),
       prisma.team.findMany({ where: listedTeamWhere(undefined), select }),
-      prisma.player.findMany({ where: listedPlayerWhere(undefined), select }),
+      prisma.player.findMany({ where: listedPlayerWhere(undefined), select: { id: true, updatedAt: true, team: { select: { path: true } } } }),
       prisma.tournamentSeries.findMany({ where: listedSeriesWhere(undefined), select }),
       prisma.tournament.findMany({ where: { series: listedSeriesWhere(undefined) }, select }),
     ]);
 
     const entries: Entry[] = [
-      ...leagues.map(r => ({ path: `/leagues/${r.id}`, updatedAt: r.updatedAt })),
+      ...leagues.map(r => ({ path: leaguePath(r), updatedAt: r.updatedAt })),
       ...seasons.map(r => ({
-        path: `/season-detail/${r.id}`,
+        path: seasonPath(r),
         updatedAt: r.games[0] && r.games[0].updatedAt > r.updatedAt ? r.games[0].updatedAt : r.updatedAt,
       })),
-      ...teams.map(r => ({ path: `/teams/${r.id}`, updatedAt: r.updatedAt })),
-      ...players.map(r => ({ path: `/players/${r.id}`, updatedAt: r.updatedAt })),
-      ...series.map(r => ({ path: `/tournaments/${r.id}`, updatedAt: r.updatedAt })),
-      ...tournaments.map(r => ({ path: `/tournament/${r.id}`, updatedAt: r.updatedAt })),
+      ...teams.map(r => ({ path: teamPath(r), updatedAt: r.updatedAt })),
+      ...players.map(r => ({ path: playerPath(r, r.team), updatedAt: r.updatedAt })),
+      ...series.map(r => ({ path: seriesPath(r), updatedAt: r.updatedAt })),
+      ...tournaments.map(r => ({ path: tournamentPath(r), updatedAt: r.updatedAt })),
     ];
 
     const base = siteUrl();

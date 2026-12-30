@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom';
-import type { TournamentGame, TournamentTeam } from '@types';
+import type { Tournament, TournamentGame, TournamentTeam } from '@types';
 import { Td, Th, TableShell, HeadRow } from '@/components/public';
 import { isPlayed } from './shared';
+import { tournamentGamePath } from '@/utils/addresses';
 
 interface GroupMatrixProps {
 	teams: TournamentTeam[];
 	games: TournamentGame[];
+	tournament: Tournament;
 	teamLabel: string;
 }
 
@@ -14,12 +16,12 @@ interface GroupMatrixProps {
  * that team's side. Each pair plays once, so the reverse cell mirrors the same
  * game with the score turned round.
  */
-export default function GroupMatrix({ teams, games, teamLabel }: GroupMatrixProps) {
-	const cell = (rowId: string, colId: string): { score: string; won: boolean; id: string } | null => {
+export default function GroupMatrix({ teams, games, tournament, teamLabel }: GroupMatrixProps) {
+	const cell = (rowId: string, colId: string): { score: string; won: boolean; game: TournamentGame } | null => {
 		const direct = games.find((game) => game.homeTeamId === rowId && game.awayTeamId === colId && isPlayed(game));
-		if (direct) return { score: `${direct.homeScore}:${direct.awayScore}`, won: direct.homeScore! > direct.awayScore!, id: direct.id };
+		if (direct) return { score: `${direct.homeScore}:${direct.awayScore}`, won: direct.homeScore! > direct.awayScore!, game: direct };
 		const reverse = games.find((game) => game.homeTeamId === colId && game.awayTeamId === rowId && isPlayed(game));
-		if (reverse) return { score: `${reverse.awayScore}:${reverse.homeScore}`, won: reverse.awayScore! > reverse.homeScore!, id: reverse.id };
+		if (reverse) return { score: `${reverse.awayScore}:${reverse.homeScore}`, won: reverse.awayScore! > reverse.homeScore!, game: reverse };
 		return null;
 	};
 
@@ -58,7 +60,7 @@ export default function GroupMatrix({ teams, games, teamLabel }: GroupMatrixProp
 									}`}
 								>
 									{result ? (
-										<Link to={`/tournament/games/${result.id}`} className="hover:text-primary hover:underline">{result.score}</Link>
+										<Link to={tournamentGamePath(result.game, tournament)} className="hover:text-primary hover:underline">{result.score}</Link>
 									) : ''}
 								</Td>
 							);

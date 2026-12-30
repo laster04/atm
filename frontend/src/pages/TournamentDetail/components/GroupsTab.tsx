@@ -104,7 +104,7 @@ export default function GroupsTab({ tournament, standings, context }: GroupsTabP
 			{view === 'matrix' ? (
 				<div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_440px]">
 					<Panel flush title={groupName} description={t('tournamentDetail.groups.matrixHint', { context })}>
-						<GroupMatrix teams={teams} games={games} teamLabel={t('tournamentDetail.standings.team', { context })} />
+						<GroupMatrix teams={teams} games={games} tournament={tournament} teamLabel={t('tournamentDetail.standings.team', { context })} />
 					</Panel>
 					<div className="flex flex-col gap-5">
 						{summary(false)}

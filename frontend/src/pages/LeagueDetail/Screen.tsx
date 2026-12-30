@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { CalendarDays, Trophy } from 'lucide-react';
 import { leagueApi } from '@/services/api';
@@ -7,14 +6,17 @@ import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { SeasonStatus, type League } from '@types';
 import { EmptyState, PublicHero, VisibilityBadge } from '@/components/public';
 import SeasonCard from '@/pages/Seasons/components/SeasonCard';
+import { leaguePath } from '@/utils/addresses';
+import { useOwnAddress, useRecordId } from '@/hooks/useRecordAddress';
 
 export default function LeagueDetailScreen() {
-  const { id } = useParams<{ id: string }>();
+  const { id, missing } = useRecordId();
   const { t } = useTranslation();
   const [league, setLeague] = useState<League | null>(null);
   const [loading, setLoading] = useState(true);
 
   useDocumentTitle([league?.name]);
+  useOwnAddress(id, league && { id: league.id, path: leaguePath(league) });
 
   useEffect(() => {
     if (!id) return;
@@ -25,7 +27,7 @@ export default function LeagueDetailScreen() {
       .finally(() => setLoading(false));
   }, [id]);
 
-  if (loading && !league) {
+  if (loading && !league && !missing) {
     return (
       <div className="mx-auto max-w-[1600px] px-4 py-16 text-center text-muted-foreground sm:px-8">
         {t('leagueDetail.loading')}
@@ -33,7 +35,7 @@ export default function LeagueDetailScreen() {
     );
   }
 
-  if (!league) {
+  if (!league || missing) {
     return (
       <div className="mx-auto max-w-[1600px] px-4 py-16 text-center text-muted-foreground sm:px-8">
         {t('leagueDetail.notFound')}

@@ -8,7 +8,7 @@ import { COUNTS_TOWARD_TABLE, PENDING_RESULTS } from '../services/standings/filt
 
 const groupInclude = {
   seasonTeams: {
-    include: { team: { select: { id: true, name: true, logo: true, primaryColor: true } } },
+    include: { team: { select: { id: true, name: true, logo: true, primaryColor: true, path: true } } },
   },
 } satisfies Prisma.SeasonGroupInclude;
 
@@ -155,7 +155,7 @@ export const assignTeamToGroup = async (req: AuthRequest, res: Response): Promis
     const updated = await prisma.seasonTeam.update({
       where: { id: seasonTeam.id },
       data: { groupId: groupId ?? null },
-      include: { team: { select: { id: true, name: true, logo: true, primaryColor: true } } },
+      include: { team: { select: { id: true, name: true, logo: true, primaryColor: true, path: true } } },
     });
 
     res.json(updated);
@@ -197,7 +197,7 @@ export const getStandingsByGroup = async (req: Request<PathParams>, res: Respons
       }),
       prisma.seasonTeam.findMany({
         where: { seasonId },
-        include: { team: { select: { id: true, name: true, logo: true, primaryColor: true } } },
+        include: { team: { select: { id: true, name: true, logo: true, primaryColor: true, path: true } } },
       }),
       prisma.game.findMany({ where: { seasonId, ...COUNTS_TOWARD_TABLE } }),
       prisma.game.findMany({ where: { seasonId, ...PENDING_RESULTS } }),

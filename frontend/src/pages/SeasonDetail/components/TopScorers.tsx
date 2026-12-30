@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { TopScorer } from '@types';
+import { playerPath } from '@/utils/addresses';
 
 /** Gold, silver, bronze for the first three; the rest take the quiet chip. */
 const MEDALS = ['bg-brand text-brand-ink', 'bg-border text-subtle-foreground', 'bg-warning-soft text-warning-strong'];
@@ -42,7 +43,7 @@ export default function TopScorers({ topScorers, loading, rankLabelKey }: TopSco
 						{index + 1}
 					</span>
 					<div className="flex min-w-0 flex-col">
-						<Link to={`/players/${scorer.player.id}`} className="truncate text-sm font-semibold hover:text-primary">
+						<Link to={playerPath(scorer.player, scorer.player.team)} className="truncate text-sm font-semibold hover:text-primary">
 							{scorer.player.name}
 						</Link>
 						<span className="truncate text-xs text-muted-foreground">

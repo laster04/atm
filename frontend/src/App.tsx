@@ -98,7 +98,9 @@ function AppContent() {
         {/* Public part: readable signed out, one header and footer for all. */}
         <Route element={<PublicLayout />}>
           <Route path="/leagues" element={<Leagues />} />
-          <Route path="/leagues/:id" element={<LeagueDetail />} />
+          {/* Records open at a readable address and at the older one with an id (hooks/useRecordAddress.ts). */}
+          <Route path="/leagues/:league" element={<LeagueDetail />} />
+          <Route path="/leagues/:league/:season" element={<SeasonDetail />} />
           <Route path="/seasons" element={<Seasons />} />
           <Route path="/season-detail/:id" element={<SeasonDetail />} />
           <Route path="/teams" element={<Teams />} />
@@ -119,7 +121,8 @@ function AppContent() {
           <Route path="/prihlaska/stav/:token" element={<RegistrationStatus />} />
           <Route path="/prihlaska/:kind/:id" element={<Registration />} />
           <Route path="/tournaments" element={<Tournaments />} />
-          <Route path="/tournaments/:id" element={<TournamentSeriesDetail />} />
+          <Route path="/tournaments/:series" element={<TournamentSeriesDetail />} />
+          <Route path="/tournaments/:series/:tournament" element={<TournamentDetail />} />
           <Route path="/tournament/games/:id" element={<TournamentGameDetail />} />
           <Route path="/tournament/:id" element={<TournamentDetail />} />
           {/* Signed in only; the page sends anyone else to the landing page. */}

@@ -9,6 +9,7 @@ import { EmptyState, PublicHero } from '@/components/public';
 import FilterTabs, { type FilterTab } from '@/components/public/FilterTabs';
 import ApplicationsOpenBadge from '@/components/registrations/ApplicationsOpenBadge';
 import LogoImage from '@/components/LogoImage';
+import { seriesPath } from '@/utils/addresses';
 
 /** `applications`: series with a tournament taking team sign-ups right now. */
 type Filter = 'all' | 'applications';
@@ -88,7 +89,7 @@ export default function TournamentsScreen() {
 						{visible.map((row) => (
 							<Link
 								key={row.id}
-								to={`/tournaments/${row.id}`}
+								to={seriesPath(row)}
 								className="group relative flex flex-col gap-4 overflow-hidden rounded-2xl border border-border bg-card p-5 pl-6 shadow-sm transition-shadow hover:shadow-md"
 							>
 								<span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-brand" />
