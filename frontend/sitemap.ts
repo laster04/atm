@@ -1,5 +1,6 @@
 import type { Plugin } from 'vite'
 import { PUBLISHED } from './src/content/docs/index'
+import { LOCALIZED } from './src/i18n/localized'
 import { PAGES, UNLISTED_PAGES } from './src/i18n/seo'
 
 /**
@@ -17,7 +18,10 @@ const SITE_URL = (process.env.SITE_URL || 'https://atm-online.cz').replace(/\/+$
 
 // Public pages only. The record pages (/teams/:id, ...) come from the backend;
 // /docs is left out because it shows the same article as /docs/<first slug>.
-const STATIC_PATHS = Object.keys(PAGES).filter((path) => !UNLISTED_PAGES.includes(path))
+const STATIC_PATHS = [
+  ...Object.values(LOCALIZED).flatMap((paths) => Object.values(paths)),
+  ...Object.keys(PAGES).filter((path) => !UNLISTED_PAGES.includes(path)),
+]
 
 const xml = (lines: string[]) => ['<?xml version="1.0" encoding="UTF-8"?>', ...lines, ''].join('\n')
 

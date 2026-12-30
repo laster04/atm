@@ -14,6 +14,8 @@ import ErrorBoundary from './components/ErrorBoundary';
 import CookieConsent from './components/CookieConsent';
 import PageLoading from './components/PageLoading';
 import { leaveServedPage } from './utils/servedPage';
+import i18n, { changeLanguage } from './i18n';
+import { LOCALIZED, languageAt } from './i18n/localized';
 
 /** One page of an area whose pages are loaded together. */
 const page = <M extends object>(area: () => Promise<M>, name: keyof M) =>
@@ -39,6 +41,7 @@ const TournamentGameDetail = lazy(() => import('./pages/TournamentGameDetail/Scr
 const Stats = lazy(() => import('./pages/Stats'));
 const About = lazy(() => import('./pages/About'));
 const Docs = lazy(() => import('./pages/Docs'));
+const Organisers = lazy(() => import('./pages/Organisers'));
 const Updates = lazy(() => import('./pages/Updates'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Privacy = lazy(() => import('./pages/Privacy'));
@@ -123,6 +126,11 @@ function AccountShell() {
 function AppContent() {
   const { pathname } = useLocation();
   useEffect(() => leaveServedPage(pathname), [pathname]);
+  // Going back to an address written in another language brings that language back.
+  useEffect(() => {
+    const language = languageAt(pathname);
+    if (language && language !== i18n.language) void changeLanguage(language);
+  }, [pathname]);
 
   return (
     <>
@@ -130,7 +138,7 @@ function AppContent() {
       <CookieConsent />
       <Suspense fallback={<PageLoading />}>
         <Routes>
-          <Route path="/" element={<Landing />} />
+          {Object.values(LOCALIZED.home).map((path) => <Route key={path} path={path} element={<Landing />} />)}
           {/* Printed and pinned up, so without the site's header and footer. */}
           <Route path="/prihlaska/:kind/:id/plakat" element={<RegistrationPoster />} />
           {/* Kept on a phone at the rink by someone without an account: the app's own bar only. */}
@@ -156,6 +164,8 @@ function AppContent() {
             <Route path="/games/:id" element={<GameDetail />} />
             <Route path="/stats" element={<Stats />} />
             <Route path="/about" element={<About />} />
+            {Object.values(LOCALIZED.forLeagues).map((path) => <Route key={path} path={path} element={<Organisers kind="leagues" />} />)}
+            {Object.values(LOCALIZED.forTournaments).map((path) => <Route key={path} path={path} element={<Organisers kind="tournaments" />} />)}
             <Route path="/docs" element={<Docs />} />
             <Route path="/docs/:slug" element={<Docs />} />
             <Route path="/updates" element={<Updates />} />

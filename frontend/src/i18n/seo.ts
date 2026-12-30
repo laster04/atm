@@ -8,9 +8,10 @@
  * 160 of a description.
  */
 
-/** Public pages that are the same for everyone, by address. */
+import type { LocalizedPage } from './localized';
+
+/** Public pages that are the same for everyone, by address. Those with an address per language are in localized.ts. */
 export const PAGES = {
-	'/': 'home',
 	'/leagues': 'leagues',
 	'/seasons': 'seasons',
 	'/teams': 'teams',
@@ -28,7 +29,7 @@ export const PAGES = {
 	'/register': 'register',
 } as const;
 
-export type PageKey = (typeof PAGES)[keyof typeof PAGES];
+export type PageKey = (typeof PAGES)[keyof typeof PAGES] | LocalizedPage;
 
 /** Pages with nothing to find on them: they get a title but stay out of the sitemap. */
 export const UNLISTED_PAGES: readonly string[] = ['/login', '/register'];
@@ -54,6 +55,14 @@ export const SEO: Record<'cs' | 'en' | 'sk' | 'pl' | 'de', SeoTexts> = {
 			home: {
 				title: 'Správa ligy a turnajů online – rozpis, tabulka, statistiky',
 				description: 'Veďte amatérskou ligu nebo turnaj na jednom místě: rozpis zápasů, živá tabulka, statistiky hráčů a přihlášky týmů. Fotbal, hokej, volejbal i basketbal.',
+			},
+			forLeagues: {
+				title: 'Aplikace pro správu ligy – rozpis zápasů a tabulka online',
+				description: 'Vygenerujte rozpis ligy nebo ho nahrajte z Excelu. Tabulka a statistiky hráčů se počítají samy. Pro hokej, florbal, fotbal, volejbal i basketbal.',
+			},
+			forTournaments: {
+				title: 'Pořádání turnaje online – rozpis, skupiny a pavouk',
+				description: 'Rozdělte týmy do skupin, vygenerujte rozpis turnaje a pavouka play-off. Výsledky živě v mobilu, přihlášky týmů online. Malý turnaj je zdarma.',
 			},
 			leagues: {
 				title: 'Amatérské ligy – tabulky, výsledky a rozpisy',
@@ -153,6 +162,14 @@ export const SEO: Record<'cs' | 'en' | 'sk' | 'pl' | 'de', SeoTexts> = {
 				title: 'Run your league or tournament online – schedule, standings, stats',
 				description: 'Run an amateur league or tournament in one place: game schedule, live standings, player statistics and team sign-up. Football, hockey, volleyball and basketball.',
 			},
+			forLeagues: {
+				title: 'League management app – game schedule and standings online',
+				description: 'Generate your league schedule or upload it from Excel. Standings and player statistics work themselves out. Hockey, floorball, football, volleyball, basketball.',
+			},
+			forTournaments: {
+				title: 'Run a tournament online – schedule, groups and bracket',
+				description: 'Split teams into groups, generate the tournament schedule and the playoff bracket. Live results on the phone, team sign-up online. Small tournaments are free.',
+			},
 			leagues: {
 				title: 'Amateur leagues – standings, results and schedules',
 				description: 'Amateur leagues in football, hockey, volleyball and more. Current standings, results, schedules and player statistics, no account needed.',
@@ -250,6 +267,14 @@ export const SEO: Record<'cs' | 'en' | 'sk' | 'pl' | 'de', SeoTexts> = {
 			home: {
 				title: 'Správa ligy a turnajov online – rozpis, tabuľka, štatistiky',
 				description: 'Veďte amatérsku ligu alebo turnaj na jednom mieste: rozpis zápasov, živá tabuľka, štatistiky hráčov a prihlášky tímov. Futbal, hokej, volejbal aj basketbal.',
+			},
+			forLeagues: {
+				title: 'Aplikácia na správu ligy – rozpis zápasov a tabuľka online',
+				description: 'Vygenerujte rozpis ligy alebo ho nahrajte z Excelu. Tabuľka a štatistiky hráčov sa počítajú samy. Pre hokej, florbal, futbal, volejbal aj basketbal.',
+			},
+			forTournaments: {
+				title: 'Organizácia turnaja online – rozpis, skupiny a pavúk',
+				description: 'Rozdeľte tímy do skupín, vygenerujte rozpis turnaja a pavúka play-off. Výsledky naživo v mobile, prihlášky tímov online. Malý turnaj je zadarmo.',
 			},
 			leagues: {
 				title: 'Amatérske ligy – tabuľky, výsledky a rozpisy',
@@ -349,6 +374,14 @@ export const SEO: Record<'cs' | 'en' | 'sk' | 'pl' | 'de', SeoTexts> = {
 				title: 'Zarządzanie ligą i turniejem online – terminarz, tabela, statystyki',
 				description: 'Prowadź amatorską ligę lub turniej w jednym miejscu: terminarz meczów, tabela na żywo, statystyki zawodników i zgłoszenia drużyn. Piłka nożna, hokej, siatkówka i koszykówka.',
 			},
+			forLeagues: {
+				title: 'Aplikacja do zarządzania ligą – terminarz i tabela online',
+				description: 'Wygeneruj terminarz ligi lub wczytaj go z Excela. Tabela i statystyki zawodników liczą się same. Hokej, unihokej, piłka nożna, siatkówka i koszykówka.',
+			},
+			forTournaments: {
+				title: 'Organizacja turnieju online – terminarz, grupy i drabinka',
+				description: 'Podziel drużyny na grupy, wygeneruj terminarz turnieju i drabinkę play-off. Wyniki na żywo w telefonie, zgłoszenia online. Mały turniej jest bezpłatny.',
+			},
 			leagues: {
 				title: 'Ligi amatorskie – tabele, wyniki i terminarze',
 				description: 'Ligi amatorskie w piłce nożnej, hokeju, siatkówce i innych sportach. Aktualne tabele, wyniki, terminarze i statystyki zawodników bez rejestracji.',
@@ -446,6 +479,14 @@ export const SEO: Record<'cs' | 'en' | 'sk' | 'pl' | 'de', SeoTexts> = {
 			home: {
 				title: 'Liga und Turnier online verwalten – Spielplan, Tabelle, Statistik',
 				description: 'Verwalte deine Amateurliga oder dein Turnier an einem Ort: Spielplan, Live-Tabelle, Spielerstatistiken und Teamanmeldung. Fußball, Eishockey, Volleyball und Basketball.',
+			},
+			forLeagues: {
+				title: 'Liga verwalten – App für Spielplan und Tabelle online',
+				description: 'Erstelle den Spielplan deiner Liga oder lade ihn aus Excel hoch. Tabelle und Statistiken berechnen sich selbst. Für Eishockey, Floorball, Fußball und mehr.',
+			},
+			forTournaments: {
+				title: 'Turnier organisieren – Spielplan, Gruppen und Turnierbaum',
+				description: 'Teil die Teams in Gruppen auf und erstelle Spielplan und Play-off-Baum. Live-Ergebnisse am Handy, Teamanmeldung online. Kleine Turniere sind kostenlos.',
 			},
 			leagues: {
 				title: 'Amateurligen – Tabellen, Ergebnisse und Spielpläne',

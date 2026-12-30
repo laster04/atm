@@ -73,7 +73,8 @@ function written(html, head, { path, language, text, site, negotiated }) {
   const address = `${site}${path}`
   const title = `${head.title} | ATM`
   const image = head.image && /^https:\/\//.test(head.image) ? head.image : `${site}/logo-full.png`
-  const crumbs = path === '/' ? [] : [{ name: text.nav.home, path: '/' }, ...head.crumbs, { name: head.name ?? head.heading, path }]
+  // The home page has no way leading to it.
+  const crumbs = head.crumbs ? [{ name: text.nav.home, path: head.home ?? '/' }, ...head.crumbs, { name: head.name ?? head.heading, path }] : []
   const schemas = [
     crumbs.length > 0 && {
       '@context': 'https://schema.org',
@@ -88,6 +89,7 @@ function written(html, head, { path, language, text, site, negotiated }) {
     meta('name', 'description', head.description),
     ...(head.indexed === false ? [NOINDEX] : []),
     `<link rel="canonical" href="${escapeHtml(address)}" data-seo />`,
+    ...Object.entries(head.languages ?? {}).map(([code, other]) => `<link rel="alternate" hreflang="${code}" href="${site}${other}" data-seo />`),
     meta('property', 'og:type', 'website'),
     meta('property', 'og:site_name', 'ATM'),
     meta('property', 'og:title', title),
@@ -108,7 +110,7 @@ function written(html, head, { path, language, text, site, negotiated }) {
 }
 
 /** The pages that are the same for everyone, and the help articles. */
-function fixedPages({ pages, articles, firstArticle, texts, site }) {
+function fixedPages({ pages, localized, articles, firstArticle, texts, site }) {
   const sections = ['/leagues', '/seasons', '/teams', '/games', '/tournaments', '/stats', '/docs', '/about', '/contact']
   // How Google learns the site's name, which a result shows above the title.
   const siteSchemas = [
@@ -116,20 +118,38 @@ function fixedPages({ pages, articles, firstArticle, texts, site }) {
     { '@context': 'https://schema.org', '@type': 'Organization', name: 'ATM online', url: `${site}/`, logo: `${site}/pwa/icon-512.png` },
   ]
 
-  return (pathname, language) => {
+  const versions = new Map(Object.entries(localized).flatMap(([key, paths]) =>
+    Object.entries(paths).map(([language, path]) => [path, { key, language, paths }])))
+
+  /** A page with an address in each language. "/" is the one that follows the visitor. */
+  const version = ({ key, paths }, pathname, language) => {
+    const text = texts[language]
+    const { title, description } = text.pages[key]
+    const isHome = key === 'home'
+    const home = localized.home[language] ?? '/'
+    const others = Object.keys(localized).filter((other) => other !== key).map((other) => ({ path: localized[other][language] ?? localized[other].en, name: text.nav[other] }))
+    return {
+      path: pathname,
+      head: {
+        title, description, heading: title, name: text.nav[key], home, crumbs: isHome ? null : [],
+        // For everyone else: the address that follows the visitor, or English.
+        languages: { ...paths, 'x-default': isHome ? '/' : paths.en },
+        links: [...others, ...(isHome ? sections.map((path) => ({ path, name: text.nav[path.slice(1)] })) : [])],
+        schemas: pathname === '/' ? siteSchemas : [],
+      },
+    }
+  }
+
+  /** The language an address is written in, if it is written in one. */
+  const languageAt = (pathname) => pathname === '/' ? undefined : versions.get(pathname)?.language
+
+  const at = (pathname, language) => {
+    if (versions.has(pathname)) return version(versions.get(pathname), pathname, language)
     const text = texts[language]
     const key = Object.hasOwn(pages, pathname) ? pages[pathname] : null
     if (key) {
       const { title, description } = text.pages[key]
-      const home = pathname === '/'
-      return {
-        path: pathname,
-        head: {
-          title, description, heading: title, name: text.nav[key], crumbs: [],
-          links: home ? sections.map((path) => ({ path, name: text.nav[path.slice(1)] })) : [],
-          schemas: home ? siteSchemas : [],
-        },
-      }
+      return { path: pathname, head: { title, description, heading: title, name: text.nav[key], crumbs: [] } }
     }
     const slug = pathname === '/docs' ? firstArticle : /^\/docs\/([^/]+)$/.exec(pathname)?.[1]
     if (!slug || !articles.includes(slug)) return null
@@ -144,6 +164,8 @@ function fixedPages({ pages, articles, firstArticle, texts, site }) {
       },
     }
   }
+
+  return { at, languageAt }
 }
 
 /**
@@ -199,9 +221,9 @@ export function pageServer({ html, seo, api, site }) {
     return Object.fromEntries(languages.map((language) => [language, RECORDS[kind].describe(data, texts[language], language)]))
   }, { freshMs: RECORD_FRESH_MS, keep: 1000, stale: true })
 
-  const visitor = (request) => {
-    const language = languageFor(request, texts)
-    return { language, text: texts[language], site, negotiated: asksForLanguage(request) }
+  const visitor = (request, written) => {
+    const language = written ?? languageFor(request, texts)
+    return { language, text: texts[language], site, negotiated: !written && asksForLanguage(request) }
   }
 
   const recordPage = async (address, pathname, request) => {
@@ -220,8 +242,9 @@ export function pageServer({ html, seo, api, site }) {
 
   return async (address, request) => {
     const pathname = address.replace(/\/+$/, '') || '/'
-    const about = visitor(request)
-    const page = fixed(pathname.toLowerCase(), about.language)
+    const lower = pathname.toLowerCase()
+    const about = visitor(request, fixed.languageAt(lower))
+    const page = fixed.at(lower, about.language)
     if (page) return { status: 200, html: written(html, page.head, { path: page.path, ...about }) }
     if (PRIVATE_PATH.test(pathname)) return { status: 200, html: hidden(html) }
     if (!RECORD_PATH.test(pathname)) return missing

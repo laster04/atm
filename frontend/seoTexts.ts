@@ -1,5 +1,6 @@
 import type { Plugin } from 'vite'
 import { LANGUAGES } from './src/i18n/languages'
+import { LOCALIZED } from './src/i18n/localized'
 import { PAGES, SEO, type SeoTexts } from './src/i18n/seo'
 import { DEFAULT_SLUG, PUBLISHED } from './src/content/docs/index'
 import cs from './src/i18n/locales/cs.json'
@@ -34,7 +35,14 @@ export function seoTexts(): Plugin {
           // The app cannot start without it, so the page asks for it at once.
           file: files.find((file) => file.facadeModuleId?.endsWith(`/locales/${code}.json`))?.fileName,
           ...(SEO as Record<string, SeoTexts>)[code],
-          nav: { ...all.public.nav, roadmap: all.public.updates.roadmap, privacy: all.privacy.title, terms: all.terms.title },
+          nav: {
+            ...all.public.nav,
+            roadmap: all.public.updates.roadmap,
+            privacy: all.privacy.title,
+            terms: all.terms.title,
+            forLeagues: all.organisers.leagues.nav,
+            forTournaments: all.organisers.tournaments.nav,
+          },
           sports: Object.fromEntries(Object.entries(all.sports).filter(([, name]) => typeof name === 'string')),
           teams: forms(all.public.teams),
           games: forms(all.public.games),
@@ -45,7 +53,7 @@ export function seoTexts(): Plugin {
         }]
       }))
       const articles = PUBLISHED.map((article) => article.slug)
-      this.emitFile({ type: 'asset', fileName: 'seo.json', source: JSON.stringify({ pages: PAGES, articles, firstArticle: DEFAULT_SLUG, texts }) })
+      this.emitFile({ type: 'asset', fileName: 'seo.json', source: JSON.stringify({ pages: PAGES, localized: LOCALIZED, articles, firstArticle: DEFAULT_SLUG, texts }) })
     },
   }
 }

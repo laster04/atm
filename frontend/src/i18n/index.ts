@@ -2,6 +2,7 @@ import i18n, { type LanguageDetectorModule } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
 import { DEFAULT_LANGUAGE, LANGUAGES, languageOf } from './languages';
+import { languageAt } from './localized';
 
 const STORAGE_KEY = 'i18nextLng';
 
@@ -23,13 +24,16 @@ const stored = (): string | null => {
 };
 
 /**
- * ?lang=xx first (how a language is checked before launch), then the choice
- * remembered from an earlier visit, then the browser's languages, but only
- * live ones: a Slovak browser does not get Slovak before it is checked.
+ * An address written in one language opens in it. Otherwise ?lang=xx first
+ * (how a language is checked before launch), then the choice remembered from an
+ * earlier visit, then the browser's languages, but only live ones: a Slovak
+ * browser does not get Slovak before it is checked.
  */
 const detector: LanguageDetectorModule = {
 	type: 'languageDetector',
 	detect: () => {
+		const written = languageAt(window.location.pathname);
+		if (written) return written;
 		const asked = languageOf(new URLSearchParams(window.location.search).get('lang'));
 		if (asked) return asked.code;
 		const remembered = languageOf(stored());

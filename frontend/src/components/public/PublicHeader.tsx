@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { changeLanguage } from '@/i18n';
+import { localizedPath } from '@/i18n/localized';
+import { useSwitchLanguage } from '@/hooks/useSwitchLanguage';
 import { languageOf, menuLanguages } from '@/i18n/languages';
 import { ChevronDown, LogOut, Menu, UserCircle, X } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
@@ -42,6 +43,7 @@ interface PublicHeaderProps {
 
 export default function PublicHeader({ variant = 'solid' }: PublicHeaderProps) {
 	const { t, i18n } = useTranslation();
+	const switchLanguage = useSwitchLanguage();
 	const { user, logout } = useAuth();
 	const navigate = useNavigate();
 	const [mobileOpen, setMobileOpen] = useState(false);
@@ -71,7 +73,7 @@ export default function PublicHeader({ variant = 'solid' }: PublicHeaderProps) {
 			}
 		>
 			<div className="mx-auto flex h-[68px] max-w-[1600px] items-center gap-6 px-4 py-3 sm:px-8">
-				<Link to="/" className="shrink-0">
+				<Link to={localizedPath('home', i18n.language)} className="shrink-0">
 					<img src={logoImage} alt="ATM" className="h-8 w-auto sm:h-9" />
 				</Link>
 
@@ -117,7 +119,7 @@ export default function PublicHeader({ variant = 'solid' }: PublicHeaderProps) {
 						</DropdownMenuTrigger>
 						<DropdownMenuContent align="end">
 							{menuLanguages(i18n.language).map((language) => (
-								<DropdownMenuItem key={language.code} onClick={() => void changeLanguage(language.code)} lang={language.code}>
+								<DropdownMenuItem key={language.code} onClick={() => switchLanguage(language.code)} lang={language.code}>
 									{language.label}
 								</DropdownMenuItem>
 							))}

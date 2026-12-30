@@ -4459,5 +4459,163 @@
       "note": "You can no longer generate a new schedule after that. Dates and games can still change.",
       "done": "The season is running."
     }
+  },
+  "organisers": {
+    "footer": "For organisers",
+    "features": "What you get in ATM",
+    "steps": "How to start",
+    "faq": "Common questions",
+    "pricing": "Tournament prices",
+    "docs": "Help for organisers",
+    "leagues": {
+      "nav": "Run a league",
+      "title": "Run your league online: schedule, standings and stats in one place",
+      "subtitle": "ATM is an app for people who run amateur leagues. Create a season, add the teams, then generate the schedule or upload it from Excel. Standings and player statistics are worked out from the results.",
+      "cta": "Start a league",
+      "example": "See leagues in ATM",
+      "features": {
+        "schedule": {
+          "title": "Game schedule",
+          "text": "Generate a round-robin schedule with as many rounds as you need, or upload your own from Excel or CSV. Set the dates for a whole round at once."
+        },
+        "table": {
+          "title": "Standings that work themselves out",
+          "text": "The order follows the confirmed results and the points system you set for the season, including the rules for teams level on points."
+        },
+        "results": {
+          "title": "Results from the people who played",
+          "text": "Both team managers send the score, and when they agree the game confirms itself. Or give a scorer a link to enter goals on a phone, with no account."
+        },
+        "stats": {
+          "title": "Player statistics",
+          "text": "Goals, assists, penalty minutes or cards, depending on the sport. They add up from the match reports into the season's leaderboard."
+        },
+        "playoff": {
+          "title": "Groups and playoffs",
+          "text": "Split the season into groups and finish it with playoffs. Teams fill the bracket from the final standings."
+        },
+        "registrations": {
+          "title": "Team applications",
+          "text": "Open applications with a deadline and a number of places, and share a link or a poster with a QR code. You decide on each team; the rest wait on a list."
+        },
+        "public": {
+          "title": "A league page and a website widget",
+          "text": "Anyone can open the standings, schedule and results without an account. You can also put the table and the next games on your own website."
+        },
+        "teams": {
+          "title": "Tools for teams",
+          "text": "Team managers get a roster, a calendar and attendance. Players answer through their own link and need no account."
+        }
+      },
+      "steps": {
+        "first": {
+          "title": "Create the league and a season",
+          "text": "Pick the sport, the name and the dates. The next season can take over the teams from the last one."
+        },
+        "second": {
+          "title": "Add the teams",
+          "text": "Enter them yourself or open applications. Invite the team managers by e-mail."
+        },
+        "third": {
+          "title": "Make the schedule and start",
+          "text": "Generate the games, set the dates and start the season. From then on you only need the results."
+        }
+      },
+      "faq": {
+        "sports": {
+          "q": "Which sports is ATM for?",
+          "a": "Hockey, floorball, football, basketball, volleyball and tennis. Volleyball is counted in sets. For other sports you keep the schedule, results and standings."
+        },
+        "excel": {
+          "q": "My schedule is in Excel. Do I have to retype it?",
+          "a": "No. Upload an XLSX or CSV file, even into a season that is already running."
+        },
+        "results": {
+          "q": "Who enters the results?",
+          "a": "You, the managers of both teams, or a scorer through a link. Only confirmed results count in the standings. In volleyball and tennis the season manager enters them, because the table needs the sets."
+        },
+        "accounts": {
+          "q": "Do players and fans need an account?",
+          "a": "No. The league organiser and the team managers have one. Fans open the public pages without signing in, and players confirm attendance through a link."
+        },
+        "visibility": {
+          "q": "Can a league be private?",
+          "a": "Yes. A season can be open to everyone, only to people with the link, or only to those who manage it. You can change it any time."
+        }
+      },
+      "closing": {
+        "title": "Run your league in ATM",
+        "text": "Create your first season and see what it looks like with your teams."
+      }
+    },
+    "tournaments": {
+      "nav": "Run a tournament",
+      "title": "Run a tournament online: groups, schedule and playoff bracket",
+      "subtitle": "Prepare your tournament in ATM, from applications to the final. Split the teams into groups, have the schedule generated, and everyone sees the results on their phone.",
+      "cta": "Start a tournament",
+      "example": "See tournaments in ATM",
+      "features": {
+        "groups": {
+          "title": "Groups and schedule",
+          "text": "Split the teams into groups and have the round-robin games generated. Group tables update after every result."
+        },
+        "bracket": {
+          "title": "Playoff bracket",
+          "text": "Build the bracket from the group standings. The winner of each game moves on by itself, all the way to the final."
+        },
+        "registrations": {
+          "title": "Team applications",
+          "text": "A form with a deadline, a number of places and a waiting list. Teams apply without an account, and you share a link or a poster with a QR code."
+        },
+        "public": {
+          "title": "Tournament page",
+          "text": "Schedule, tables, bracket and results on one page that spectators open without an account. You can put the table and the games on your club's website too."
+        },
+        "courts": {
+          "title": "A scorer on every court",
+          "text": "With a paid plan each court has its own link. A volunteer enters goals or sets on a phone, without an account, and the table changes at once."
+        },
+        "sponsors": {
+          "title": "Partners and documents",
+          "text": "The Tournament Plus plan adds partner logos and PDF documents to download to the tournament page."
+        }
+      },
+      "steps": {
+        "first": {
+          "title": "Create the tournament",
+          "text": "Add the teams yourself, or open applications and share the link."
+        },
+        "second": {
+          "title": "Make the groups",
+          "text": "Generate the group schedule and fill in times and courts."
+        },
+        "third": {
+          "title": "Enter the results",
+          "text": "The tables work themselves out. After the groups you create the bracket and the playoffs begin."
+        }
+      },
+      "faq": {
+        "price": {
+          "q": "How much does a tournament cost?",
+          "a": "A small tournament is free, and you can run as many as you like. For more teams or partner logos you pay once per tournament, or yearly for all of them. See the price list for prices and team limits."
+        },
+        "accounts": {
+          "q": "Do teams need an account?",
+          "a": "No. An e-mail address is enough to apply, with a roster if you ask for one. Only the organiser needs an account."
+        },
+        "sports": {
+          "q": "Which sports does it work for?",
+          "a": "Football, floorball, hockey, basketball, volleyball, tennis and others. In tennis you add players instead of teams."
+        },
+        "yearly": {
+          "q": "We run a tournament every year. Can we keep it together?",
+          "a": "Yes. The editions belong to one series, so the older results stay together on one page."
+        }
+      },
+      "closing": {
+        "title": "Prepare your tournament in ATM",
+        "text": "Create it, add the teams and look at the schedule before you send it to anyone."
+      }
+    }
   }
 }
