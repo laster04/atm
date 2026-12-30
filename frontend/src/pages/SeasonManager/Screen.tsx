@@ -9,6 +9,7 @@ import type { League, Season } from '@types';
 import SeasonFormModal, { type SeasonFormData } from '@/pages/Admin/components/seasons/SeasonFormModal';
 import { SEASON_ACCENT, SEASON_STATUS_TONE, teamCount } from './components/util';
 import LeaguesSection from './components/LeaguesSection';
+import LeagueLogo from '@/components/LeagueLogo';
 import { VisibilityBadge } from '@/components/public';
 import { seasonGameCount } from '@/utils/season';
 import { strictest } from '@/utils/visibility';
@@ -90,6 +91,7 @@ export default function Screen() {
 								to={`/season-management/${season.id}`}
 								className="flex items-center gap-3 rounded-xl border border-border bg-card p-3.5 shadow-sm transition-colors active:bg-muted"
 							>
+								<LeagueLogo name={season.league?.name ?? season.name} logo={season.league?.logo} />
 								<div className="flex min-w-0 flex-1 flex-col gap-1.5">
 									<div className="flex items-center gap-2">
 										<span className="truncate text-[15.5px] font-semibold leading-tight">

@@ -34,6 +34,10 @@ const detector: LanguageDetectorModule = {
 		if (asked) return asked.code;
 		const remembered = languageOf(stored());
 		if (remembered) return remembered.code;
+		// Set by the server for a visitor who asks for no language, such as a
+		// search engine (seo.mjs).
+		const served = languageOf(document.documentElement.dataset.lang);
+		if (served) return served.code;
 		for (const tag of navigator.languages ?? [navigator.language]) {
 			const language = languageOf(tag);
 			if (language?.live) return language.code;

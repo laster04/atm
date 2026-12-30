@@ -500,6 +500,18 @@ describe('a league', () => {
   });
 });
 
+describe('a season', () => {
+  it('carries its league\'s logo, in the list and on its own', async () => {
+    await setLeague('PUBLIC');
+    await setSeason('PUBLIC');
+    const logo = 'https://files.example.com/logo.webp';
+    await prisma.league.update({ where: { id: leagueId }, data: { logo } });
+    const list = await request(app).get('/api/seasons');
+    expect(list.body.find((season: { id: string }) => season.id === seasonId).league.logo).toBe(logo);
+    expect((await request(app).get(`/api/seasons/${seasonId}`)).body.league.logo).toBe(logo);
+  });
+});
+
 describe('the sitemap', () => {
   const sitemap = async () => (await request(app).get('/api/sitemap.xml')).text;
 
@@ -522,6 +534,14 @@ describe('the sitemap', () => {
     expect(xml).toContain(`/players/${playerId}</loc>`);
     expect(xml).toContain(`/tournaments/${seriesId}</loc>`);
     expect(xml).toContain(`/tournament/${tournamentId}</loc>`);
+  });
+
+  it('dates a season by its latest result, which changes its page', async () => {
+    await setLeague('PUBLIC');
+    await setSeason('PUBLIC');
+    const played = new Date(Date.now() + 60_000);
+    await prisma.game.update({ where: { id: gameId }, data: { updatedAt: played } });
+    expect(await sitemap()).toContain(`/season-detail/${seasonId}</loc><lastmod>${played.toISOString()}</lastmod>`);
   });
 
   it('leaves out what is only reachable by link, and what is private', async () => {

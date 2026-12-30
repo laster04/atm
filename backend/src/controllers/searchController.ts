@@ -53,7 +53,7 @@ export const searchAll = async (req: AuthRequest, res: Response): Promise<void> 
 				where: { AND: [{ name: contains }, listedSeasonWhere(req.user)] },
 				select: {
 					id: true, name: true, status: true, startDate: true, endDate: true,
-					league: { select: { id: true, name: true, sportType: true } }
+					league: { select: { id: true, name: true, sportType: true, logo: true } }
 				},
 				orderBy: { startDate: 'desc' },
 				take: perKind

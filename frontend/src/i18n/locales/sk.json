@@ -291,6 +291,11 @@
     "archived": "Archivovaná"
   },
   "seasonDetail": {
+    "seo": {
+      "title": "{{name}} – tabuľka, výsledky a rozpis",
+      "description": "{{name}}: aktuálna tabuľka, výsledky a rozpis zápasov.",
+      "playing": "Hrajú: {{teams}}."
+    },
     "loading": "Načítavam sezónu…",
     "notFound": "Sezóna sa nenašla.",
     "backToSeasons": "Späť na sezóny",

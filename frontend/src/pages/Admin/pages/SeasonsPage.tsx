@@ -9,6 +9,7 @@ import { SeasonStatus, type League, type Season } from '@types';
 import { cn } from '@/components/utils';
 import { VisibilityBadge } from '@/components/public';
 import { seasonGameCount } from '@/utils/season';
+import LeagueLogo from '@/components/LeagueLogo';
 import { strictest } from '@/utils/visibility';
 import {
 	DropdownMenu,
@@ -179,6 +180,7 @@ export default function SeasonsPage() {
 								onClick={() => navigate(`/season-management/${season.id}`)}
 								className="flex min-w-0 flex-1 items-center gap-3 text-left"
 							>
+								<LeagueLogo name={leagueName(season) ?? season.name} logo={season.league?.logo} />
 								<span className="flex min-w-0 flex-1 flex-col gap-1.5">
 									<span className="flex min-w-0 items-center gap-2">
 										<span className="truncate text-[15.5px] font-semibold leading-tight">

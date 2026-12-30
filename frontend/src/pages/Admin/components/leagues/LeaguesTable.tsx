@@ -13,6 +13,7 @@ import { VisibilityBadge } from '@/components/public';
 import LeagueFormModal, { type LeagueFormData } from './LeagueFormModal.tsx';
 import { AdminTableView, AdminCardView, AdminCard, AdminCardField } from '../shared/AdminList';
 import InviteManagerSheet from '@/components/invite/InviteManagerSheet';
+import LeagueLogo from '@/components/LeagueLogo';
 import LeaguePlanAdminDialog from './LeaguePlanAdminDialog';
 import { invitesByTarget } from '@/components/invite/inviteState';
 import { ADMIN_GOLD, ADMIN_INK } from '../util';
@@ -160,6 +161,7 @@ export default function LeaguesTable({ leagues, onCreateLeague, onUpdateLeague, 
 								<TableRow key={league.id}>
 									<TableCell className="font-medium">
 										<span className="flex items-center gap-2">
+											<LeagueLogo name={league.name} logo={league.logo} className="size-8 rounded-lg text-xs" />
 											<button
 												type="button"
 												onClick={() => navigate(`/admin/seasons?leagueId=${league.id}`)}
@@ -189,6 +191,7 @@ export default function LeaguesTable({ leagues, onCreateLeague, onUpdateLeague, 
 							key={league.id}
 							title={
 								<span className="flex items-center gap-2">
+									<LeagueLogo name={league.name} logo={league.logo} className="size-8 rounded-lg text-xs" />
 									<button
 										type="button"
 										onClick={() => navigate(`/admin/seasons?leagueId=${league.id}`)}

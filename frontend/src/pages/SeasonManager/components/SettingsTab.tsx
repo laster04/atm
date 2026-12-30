@@ -6,14 +6,13 @@ import { AxiosError } from 'axios';
 import { toast } from 'sonner';
 import { seasonApi } from '@/services/api';
 import { SeasonStatus, Visibility, type Season } from '@types';
-import { InitialsMark } from '@/components/manager/ManagerFrame';
 import { card, IconRow, lineButton, rows, Section } from '@/components/manager/ui';
 import ConfirmDialog from '@/pages/Admin/components/list/ConfirmDialog';
 import { formatSeasonDate } from '@/utils/date';
 import { isPlayed, teamsReport } from '../seasonGames';
 import { useSeason } from '../workspace';
 import LeaguePlanCard from './LeaguePlanCard';
-import Shell, { TabHeader, viewPath } from './Shell';
+import Shell, { SeasonMark, TabHeader, viewPath } from './Shell';
 import VisibilityChoice from './VisibilityChoice';
 
 /** How the season is set up: who sees it, how results are settled, its plan and its end. */
@@ -46,7 +45,7 @@ export default function SettingsTab() {
 		<Shell tab="settings" replace header={<TabHeader title={t('seasonHub.nav.settings')} />}>
 			<div className="flex flex-col gap-[22px]">
 				<div className={`${card} flex items-center gap-3.5 p-4`}>
-					<span className="overflow-hidden rounded-lg border border-border"><InitialsMark name={season.league?.name ?? season.name} size={58} /></span>
+					<span className="overflow-hidden rounded-lg border border-border"><SeasonMark size={58} /></span>
 					<div className="min-w-0">
 						<h2 className="text-xl font-extrabold leading-tight tracking-tight">{season.league?.name ?? season.name}</h2>
 						{season.league && <p className="text-sm text-subtle-foreground">{season.name}</p>}

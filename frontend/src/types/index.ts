@@ -171,6 +171,7 @@ export interface LeagueRef {
   id: string;
   name: string;
   sportType: SportType;
+  logo?: string | null;
   managerId?: string | null;
   visibility?: Visibility;
 }

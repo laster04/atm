@@ -13,7 +13,7 @@ WORKDIR /app
 # two libraries `serve` itself is built on.
 RUN npm install --no-save --no-package-lock serve-handler@6 compression@1
 COPY --from=build /app/dist ./dist
-COPY server.mjs ./
+COPY server.mjs seo.mjs ./
 ARG VITE_API_URL
 ENV API_URL=$VITE_API_URL
 EXPOSE 3000

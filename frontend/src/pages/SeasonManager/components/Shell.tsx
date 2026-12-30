@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CalendarDays, Home, ListOrdered, SlidersHorizontal, Users } from 'lucide-react';
 import ManagerFrame, { InitialsMark, PlaceHeader, PlaceSide, TabHeader as FrameTabHeader } from '@/components/manager/ManagerFrame';
+import LogoImage from '@/components/LogoImage';
 import { useAuth } from '@/context/AuthContext';
 import { useGoBack } from '@/hooks';
 import { SeasonStatus, Visibility } from '@types';
@@ -77,6 +78,19 @@ export default function Shell({ tab, ...frame }: ShellProps) {
 }
 
 /** The league and its season, with what a visitor cannot tell: not running yet, over, or out of the lists. */
+/** The season's mark: its league's logo, or the initials when it has none. */
+export function SeasonMark({ size }: { size: number }) {
+	const { season } = useSeason();
+	return (
+		<LogoImage
+			src={season.league?.logo}
+			className="shrink-0 rounded-lg object-cover"
+			style={{ width: size, height: size }}
+			fallback={<InitialsMark name={season.league?.name ?? season.name} size={size} />}
+		/>
+	);
+}
+
 function usePlace() {
 	const { t } = useTranslation();
 	const { season, isOwn, archived } = useSeason();
@@ -93,7 +107,7 @@ function usePlace() {
 	const name = season.league?.name ?? season.name;
 
 	return {
-		mark: <InitialsMark name={name} size={44} />,
+		mark: <SeasonMark size={44} />,
 		name,
 		detail: [season.league && season.name, state].filter(Boolean).join(' · '),
 		switchTo: visitor ? undefined : { to: '/season-management/my-seasons', label: t('seasonHub.switchSeason') },
@@ -109,6 +123,5 @@ export function HomeHeader() {
 
 /** One of the season's main screens: its name and, when there is one, the thing to add there. */
 export function TabHeader(props: { title: string; action?: ReactNode }) {
-	const { season } = useSeason();
-	return <FrameTabHeader mark={<InitialsMark name={season.league?.name ?? season.name} size={36} />} {...props} />;
+	return <FrameTabHeader mark={<SeasonMark size={36} />} {...props} />;
 }

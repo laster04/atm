@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Search, X } from 'lucide-react';
+import LeagueLogo from '@/components/LeagueLogo';
 import { searchApi } from '@/services/api';
 import type { SearchResults } from '@types';
 
@@ -149,6 +150,7 @@ export default function SearchBox({ tone = 'light', className = '' }: SearchBoxP
 						<Group label={t('public.search.seasons')}>
 							{results.seasons.map((season) => (
 								<Row key={season.id} onClick={() => go(`/season-detail/${season.id}`)}>
+									<LeagueLogo name={season.league.name} logo={season.league.logo} className="size-6 rounded-md text-[11px]" />
 									<span className="flex-1 truncate font-medium">{season.name}</span>
 									<span className="truncate text-xs text-muted-foreground">{season.league.name}</span>
 								</Row>
@@ -160,6 +162,7 @@ export default function SearchBox({ tone = 'light', className = '' }: SearchBoxP
 						<Group label={t('public.search.leagues')}>
 							{results.leagues.map((league) => (
 								<Row key={league.id} onClick={() => go(`/leagues/${league.id}`)}>
+									<LeagueLogo name={league.name} logo={league.logo} className="size-6 rounded-md text-[11px]" />
 									<span className="flex-1 truncate font-medium">{league.name}</span>
 									<span className="text-xs text-muted-foreground">
 										{t('public.leagues.seasonCount', { count: league._count.seasons })}

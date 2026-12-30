@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import type { SportType } from '@types';
+import LogoImage from '@/components/LogoImage';
 import { heroImage } from './hero';
 
 export interface Crumb {
@@ -14,6 +15,8 @@ interface PublicHeroProps {
 	subtitle?: string;
 	crumbs?: Crumb[];
 	sport?: SportType | null;
+	/** The competition's own logo, beside the title. */
+	logo?: string | null;
 	/** Status pills, counters — anything that belongs beside the title. */
 	badge?: React.ReactNode;
 	meta?: React.ReactNode;
@@ -31,6 +34,7 @@ export default function PublicHero({
 	subtitle,
 	crumbs,
 	sport,
+	logo,
 	badge,
 	meta,
 	actions,
@@ -88,6 +92,11 @@ export default function PublicHero({
 				)}
 
 				<div className="flex flex-wrap items-center gap-4">
+					<LogoImage
+						src={logo}
+						className="size-14 shrink-0 rounded-2xl object-cover ring-1 ring-white/25 sm:size-[72px]"
+						fallback={null}
+					/>
 					<h1 className="text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-[42px]">
 						{title}
 					</h1>

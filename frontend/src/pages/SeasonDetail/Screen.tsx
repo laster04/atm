@@ -2,7 +2,7 @@ import { JSX, useEffect, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { seasonApi, gameApi, gameStatisticApi } from '@/services/api';
-import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { useSeasonHead } from '@/hooks/useSeasonHead';
 import type { Season, Game, GroupTable, SeasonPlayoff, TopScorer } from '@/types';
 import { mapArchivedPlayerStat } from '@/utils/archivedStats';
 import { LIVE_REFRESH_MS, hasLiveGames } from '@/utils/liveTable';
@@ -47,7 +47,7 @@ export default function SeasonDetailScreen() {
   const [playoff, setPlayoff] = useState<SeasonPlayoff | null>(null);
   const [loading, setLoading] = useState(true);
 
-  useDocumentTitle([season?.league?.name, season?.name]);
+  useSeasonHead(season);
 
   // The table shows where teams would finish if the games in progress ended now,
   // so while any are running it re-reads itself. A settled season polls nothing.
@@ -154,6 +154,7 @@ export default function SeasonDetailScreen() {
         title={season.league?.name ?? season.name}
         subtitle={season.league ? season.name : undefined}
         sport={season.league?.sportType}
+        logo={season.league?.logo}
         actions={isArchived ? undefined : <RegistrationButton kind="season" id={season.id} />}
         badge={
           <>

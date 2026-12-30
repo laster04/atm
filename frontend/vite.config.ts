@@ -4,6 +4,7 @@ import fs from 'fs'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { sitemap } from './sitemap'
+import { seoTexts } from './seoTexts'
 
 /**
  * The embedded widget (celek I) is a second page with its own small bundle.
@@ -42,6 +43,7 @@ export default defineConfig({
   plugins: [
     react(),
     sitemap(),
+    seoTexts(),
     // Installable app: manifest plus a service worker that caches only the app
     // shell. API calls always go to the network - a cached score or table would
     // be worse than none.

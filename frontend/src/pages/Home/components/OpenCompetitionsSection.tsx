@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, ChevronRight } from 'lucide-react';
+import LeagueLogo from '@/components/LeagueLogo';
 import { Panel } from '@/components/public';
 import ApplicationsOpenBadge from '@/components/registrations/ApplicationsOpenBadge';
 import { REGISTRATION_SLUG } from '@/components/registrations/SharePanel';
@@ -30,6 +31,7 @@ export default function OpenCompetitionsSection({ seasons, series, loading }: Op
 			to: `/prihlaska/${REGISTRATION_SLUG.season}/${season.id}`,
 			name: season.league?.name ?? season.name,
 			detail: season.league ? season.name : null,
+			logo: season.league?.logo,
 			kind: t('dashboard.managed.kind.season'),
 		})),
 		...series.filter((row) => row.registrationOpen).map((row) => ({
@@ -37,6 +39,7 @@ export default function OpenCompetitionsSection({ seasons, series, loading }: Op
 			to: `/tournaments/${row.id}`,
 			name: row.name,
 			detail: null,
+			logo: null,
 			kind: t('dashboard.managed.kind.tournament'),
 		})),
 	].slice(0, OPEN_LIMIT);
@@ -63,7 +66,8 @@ export default function OpenCompetitionsSection({ seasons, series, loading }: Op
 						{open.map((row) => (
 							<li key={row.key}>
 								<Link to={row.to} className="flex min-h-[60px] flex-wrap items-center gap-x-3 gap-y-1 px-5 py-3 hover:bg-muted/60">
-									<span className="flex min-w-[12rem] flex-1 flex-col gap-0.5">
+									<LeagueLogo name={row.name} logo={row.logo} className="size-9 rounded-lg text-sm" />
+									<span className="flex min-w-[10rem] flex-1 flex-col gap-0.5">
 										<span className="truncate text-[15px] font-semibold">{row.name}</span>
 										<span className="truncate text-[12.5px] text-muted-foreground">
 											{[row.kind, row.detail].filter(Boolean).join(' · ')}
@@ -92,14 +96,17 @@ export default function OpenCompetitionsSection({ seasons, series, loading }: Op
 					<ul className="divide-y divide-border">
 						{playing.map((season) => (
 							<li key={season.id}>
-								<Link to={`/season-detail/${season.id}`} className="flex min-h-[60px] flex-col justify-center gap-0.5 px-5 py-3 hover:bg-muted/60">
-									<span className="truncate text-[15px] font-semibold">{season.league?.name ?? season.name}</span>
-									<span className="truncate text-[12.5px] text-muted-foreground">
-										{[
-											season.league && season.name,
-											t('dashboard.playing.teams', { count: season._count?.seasonTeams ?? season._count?.teams ?? 0 }),
-											t('dashboard.playing.games', { count: seasonGameCount(season) }),
-										].filter(Boolean).join(' · ')}
+								<Link to={`/season-detail/${season.id}`} className="flex min-h-[60px] items-center gap-3 px-5 py-3 hover:bg-muted/60">
+									<LeagueLogo name={season.league?.name ?? season.name} logo={season.league?.logo} className="size-9 rounded-lg text-sm" />
+									<span className="flex min-w-0 flex-1 flex-col gap-0.5">
+										<span className="truncate text-[15px] font-semibold">{season.league?.name ?? season.name}</span>
+										<span className="truncate text-[12.5px] text-muted-foreground">
+											{[
+												season.league && season.name,
+												t('dashboard.playing.teams', { count: season._count?.seasonTeams ?? season._count?.teams ?? 0 }),
+												t('dashboard.playing.games', { count: seasonGameCount(season) }),
+											].filter(Boolean).join(' · ')}
+										</span>
 									</span>
 								</Link>
 							</li>
