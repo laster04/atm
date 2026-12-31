@@ -2,6 +2,7 @@ import type { Prisma } from '@prisma/client';
 import { partsWon, type PartScore } from '../sports/profile.js';
 import prisma, { type DbClient } from '../../config/database.js';
 import { zonedDateTime } from '../../utils/time.js';
+import { moveFixtureEvents, syncFixtureEvents } from '../teamEvents/mirror.js';
 import type { Cell } from './spreadsheet.js';
 
 /**
@@ -278,7 +279,8 @@ const resultData = (result: ParsedResult, actorId: string) => ({
 /**
  * Carries out a plan: new teams join the season, new games are scheduled,
  * moved ones move, and games with a result in the file are played and
- * confirmed: the file is the federation's official record.
+ * confirmed: the file is the federation's official record. Games still to be
+ * played go into both teams' calendars, as they do when entered by hand.
  */
 export async function applyImport(tx: Prisma.TransactionClient, seasonId: string, plan: ImportPlan, actorId: string): Promise<void> {
   const seasonTeams = await tx.seasonTeam.findMany({ where: { seasonId }, select: { team: { select: { id: true, name: true } } } });
@@ -292,7 +294,7 @@ export async function applyImport(tx: Prisma.TransactionClient, seasonId: string
   for (const fixture of plan.fixtures) {
     const date = fixture.date ? new Date(fixture.date) : null;
     if (fixture.action === 'CREATE') {
-      await tx.game.create({
+      const game = await tx.game.create({
         data: {
           seasonId,
           homeTeamId: teamId.get(normalise(fixture.home))!,
@@ -303,8 +305,11 @@ export async function applyImport(tx: Prisma.TransactionClient, seasonId: string
           ...(fixture.result && resultData(fixture.result, actorId)),
         },
       });
+      // Nobody needs asking whether they will come to a game already played.
+      if (!fixture.result) await syncFixtureEvents(game.id, tx);
     } else if (fixture.action === 'UPDATE' && fixture.gameId) {
-      await tx.game.update({
+      const before = await tx.game.findUniqueOrThrow({ where: { id: fixture.gameId }, select: { location: true } });
+      const game = await tx.game.update({
         where: { id: fixture.gameId },
         data: {
           ...(fixture.changes.includes('date') && { date }),
@@ -312,6 +317,8 @@ export async function applyImport(tx: Prisma.TransactionClient, seasonId: string
           ...(fixture.changes.includes('result') && fixture.result && resultData(fixture.result, actorId)),
         },
       });
+      await moveFixtureEvents(game, before.location, tx);
+      if (!fixture.result || fixture.changes.includes('date')) await syncFixtureEvents(game.id, tx);
     }
   }
 }

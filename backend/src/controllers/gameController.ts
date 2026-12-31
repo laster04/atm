@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import prisma from '../config/database.js';
 import { planRequiredBody, unpaidSeason } from '../services/plans/leaguePlan.js';
 import { auditSnapshot, recordAudit } from '../services/audit/record.js';
-import { syncFixtureEvents } from '../services/teamEvents/mirror.js';
+import { moveFixtureEvents, syncFixtureEvents } from '../services/teamEvents/mirror.js';
 import { playoffResultLock, syncPlayoff } from '../services/playoff/sync.js';
 import { checkParts, partsWon, profileFor } from '../services/sports/profile.js';
 import {
@@ -295,13 +295,7 @@ export const updateGame = async (req: AuthRequest, res: Response): Promise<void>
       });
     }
 
-    // The calendars follow a new place too, except where a team corrected its own copy.
-    if (game.location !== existingGame.location) {
-      await prisma.teamEvent.updateMany({
-        where: { gameId: id, location: existingGame.location },
-        data: { location: game.location },
-      });
-    }
+    await moveFixtureEvents(game, existingGame.location);
     // Rescheduling, postponing or calling a game off all change whether - and
     // when - the two teams are expected somewhere.
     await syncFixtureEvents(game.id);
