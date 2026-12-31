@@ -105,6 +105,11 @@ export function getTodayString(): string {
 	return new Date().toISOString().split('T')[0];
 }
 
+/** A calendar day (YYYY-MM-DD) in full, the same everywhere: "10. února 2027". */
+export function formatLongDate(day: string, language: string): string {
+	return new Date(day).toLocaleDateString(getLocale(language), { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
+}
+
 /**
  * A sign-up deadline in full, in Prague time, as the form and the share
  * messages state it. Example output: "30 June 2027, 18:00"

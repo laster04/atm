@@ -3836,7 +3836,16 @@
           "We update this policy when the service or the law changes. We tell you about substantial changes in advance by e-mail or in the app. The effective date is at the top of this page."
         ]
       }
-    ]
+    ],
+    "change": {
+      "updated": "Effective from {{date}}",
+      "title": "This policy changes on {{date}}",
+      "intro": "We are adding payment through the GoPay payment gateway. Until then the wording below applies.",
+      "texts": {
+        "payments": "Payments and tax documents: billing details (name, address, company ID, VAT number), amount, method and status of the payment, payment reference or number and the documents issued. Payment is through the GoPay payment gateway or by bank transfer. You enter card details directly on the gateway's page; we neither see nor store them. Company IDs are looked up in the Czech ARES register and VAT numbers checked in VIES. Legal basis: performance of a contract and legal obligation (accounting and VAT). A tax document cannot be issued without billing details.",
+        "gateway": "GoPay Czech odštěpný závod (the Czech branch of the Belgian company Worldline NV) as an independent controller: when you pay through the payment gateway, we pass on the amount, the order number and your e-mail; you give it the other payment details directly (see its rules at help.gopay.com),"
+      }
+    }
   },
   "terms": {
     "title": "Terms of service",
@@ -3945,11 +3954,28 @@
           "The contract is governed by Czech law. A consumer from another EU country keeps the protection given by the mandatory law of their country. If any provision is invalid, the others remain in force."
         ]
       }
-    ]
+    ],
+    "change": {
+      "updated": "Effective from {{date}}",
+      "title": "These terms change on {{date}}",
+      "intro": "We are adding payment through the GoPay payment gateway and making complaints clearer. Until then the wording below applies. If you disagree with the change, you can end the contract before that day; a paid plan runs on under the original terms, or we refund its unused part.",
+      "texts": {
+        "payment": "When ordering, you choose from the payment methods on offer: online through the GoPay payment gateway (for example by card), or by bank transfer using the payment details in the order (account number, payment reference, QR code). With the gateway, the plan starts as soon as the gateway confirms the payment to us; with a transfer, once we receive it on our account. We e-mail you the tax document.",
+        "gateway": "The payment gateway is run by GoPay Czech odštěpný závod, company ID 22177469, the Czech branch of the Belgian company Worldline NV. You enter your card details directly on the gateway's page; we neither see nor store them. The payment is one-off, nothing is charged to the card repeatedly.",
+        "delivery": "We deliver a plan electronically, by making it available in the app. We add no charge for delivery or for the payment method you choose.",
+        "complaints": "If a paid service does not work as described, or a payment did not go through correctly, tell us without undue delay through the Contact page. State the e-mail of your account, what the complaint is about (a league, a tournament or an order) and what happened. We confirm by e-mail that we received it, and tell you our decision the same way. We handle complaints within 30 days: we fix the fault or give you a reasonable discount or refund."
+      }
+    }
   },
   "legal": {
     "signupNote": "By creating an account (including with Google) you agree to the <terms>terms of service</terms> and acknowledge the <privacy>privacy policy</privacy>.",
-    "immediateStart": "I want the plan to start as soon as it is paid. I understand that as a consumer I can withdraw within 14 days with a proportional refund, and that the right of withdrawal ends once the service has been fully provided (<terms>terms of service</terms>, section 5)."
+    "immediateStart": "I want the plan to start as soon as it is paid. I understand that as a consumer I can withdraw within 14 days with a proportional refund, and that the right of withdrawal ends once the service has been fully provided (<terms>terms of service</terms>, section 5).",
+    "change": {
+      "replaced": "Section {{number}}, new wording",
+      "added": "Section {{number}}, new point",
+      "dashboardTitle": "The terms of service change on {{date}}",
+      "dashboardText": "We are adding payment through the GoPay payment gateway. You can read the new wording now:"
+    }
   },
   "tournamentGameDetail": {
     "notFound": "Game not found.",

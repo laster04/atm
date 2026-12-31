@@ -3924,7 +3924,16 @@
           "Zásady upravíme, když se změní služba nebo předpisy. O podstatných změnách vás předem informujeme e-mailem nebo v aplikaci. Datum platnosti je nahoře na této stránce."
         ]
       }
-    ]
+    ],
+    "change": {
+      "updated": "Platné od {{date}}",
+      "title": "Od {{date}} se tyto zásady mění",
+      "intro": "Přidáváme placení přes platební bránu GoPay. Do té doby platí znění níže.",
+      "texts": {
+        "payments": "Platby a daňové doklady: fakturační údaje (jméno nebo název, adresa, IČO, DIČ), částka, způsob a stav platby, variabilní symbol nebo číslo platby a vystavené doklady. Platí se přes platební bránu GoPay nebo převodem na účet. Údaje o kartě zadáváte přímo na stránce brány, my je nevidíme ani neukládáme. IČO dohledáváme v registru ARES a DIČ ověřujeme v systému VIES. Právní základ: plnění smlouvy a právní povinnost (účetnictví a DPH). Bez fakturačních údajů nelze vystavit daňový doklad.",
+        "gateway": "GoPay Czech odštěpný závod (odštěpný závod belgické společnosti Worldline NV) jako samostatný správce: když platíte přes platební bránu, předáme jí částku, číslo objednávky a váš e-mail, ostatní údaje k platbě zadáváte přímo jí (její pravidla najdete na help.gopay.com),"
+      }
+    }
   },
   "terms": {
     "title": "Obchodní podmínky",
@@ -4033,11 +4042,28 @@
           "Smlouva se řídí českým právem. Spotřebitel z jiné země EU neztrácí ochranu, kterou mu dávají kogentní předpisy jeho země. Pokud by některé ustanovení bylo neplatné, ostatní platí dál."
         ]
       }
-    ]
+    ],
+    "change": {
+      "updated": "Platné od {{date}}",
+      "title": "Od {{date}} se tyto podmínky mění",
+      "intro": "Přidáváme placení přes platební bránu GoPay a upřesňujeme reklamace. Do té doby platí znění níže. Pokud se změnou nesouhlasíte, můžete smlouvu do té doby ukončit; zaplacený plán vám doběhne za původních podmínek nebo vrátíme jeho nevyčerpanou část.",
+      "texts": {
+        "payment": "Při objednávce si vyberete z nabízených způsobů platby: online přes platební bránu GoPay (například kartou), nebo převodem na účet podle platebních údajů z objednávky (číslo účtu, variabilní symbol, QR kód). Při platbě přes bránu začne plán platit, jakmile nám brána platbu potvrdí, při převodu po přijetí platby na účet. Daňový doklad vám pošleme e-mailem.",
+        "gateway": "Platební bránu provozuje GoPay Czech odštěpný závod, IČO 22177469, odštěpný závod belgické společnosti Worldline NV. Údaje o kartě zadáváte přímo na stránce brány, my je nevidíme ani neukládáme. Platba je jednorázová, z karty se nic nestrhává opakovaně.",
+        "delivery": "Plán dodáváme elektronicky, zpřístupníme ho v aplikaci. Za dodání ani za zvolený způsob platby nic nepřipočítáváme.",
+        "complaints": "Pokud zaplacená služba nefunguje tak, jak je popsaná, nebo platba neproběhla správně, napište nám bez zbytečného odkladu přes stránku Kontakt. Uveďte e-mail svého účtu, čeho se reklamace týká (liga, turnaj nebo objednávka) a co se stalo. Přijetí vám potvrdíme e-mailem a stejně vám dáme vědět, jak jsme rozhodli. Reklamaci vyřídíme do 30 dnů: chybu opravíme, nebo vám poskytneme přiměřenou slevu či vrácení peněz."
+      }
+    }
   },
   "legal": {
     "signupNote": "Založením účtu (i přes Google) souhlasíte s <terms>obchodními podmínkami</terms> a berete na vědomí <privacy>zásady ochrany osobních údajů</privacy>.",
-    "immediateStart": "Chci, aby plán začal platit hned po zaplacení. Beru na vědomí, že jako spotřebitel mohu do 14 dnů odstoupit s vrácením poměrné části ceny a že po úplném poskytnutí služby právo na odstoupení zaniká (<terms>obchodní podmínky</terms>, čl. 5)."
+    "immediateStart": "Chci, aby plán začal platit hned po zaplacení. Beru na vědomí, že jako spotřebitel mohu do 14 dnů odstoupit s vrácením poměrné části ceny a že po úplném poskytnutí služby právo na odstoupení zaniká (<terms>obchodní podmínky</terms>, čl. 5).",
+    "change": {
+      "replaced": "Článek {{number}}, nové znění",
+      "added": "Článek {{number}}, nový bod",
+      "dashboardTitle": "Od {{date}} se mění obchodní podmínky",
+      "dashboardText": "Přidáváme placení přes platební bránu GoPay. Nové znění si můžete přečíst už teď:"
+    }
   },
   "tournamentGameDetail": {
     "notFound": "Zápas nebyl nalezen.",

@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { LEGAL_CHANGE_FROM, LEGAL_EDITS, legalChangeState } from '@/content/legalChange';
+import { formatLongDate } from '@/utils/date';
 import PublicHero from './PublicHero';
 
 type Section = {
@@ -13,13 +15,21 @@ type Section = {
 /**
  * A legal text (privacy policy, terms of service) kept in the locale files as
  * `<ns>.title`, `subtitle`, `updated` and numbered `sections`, so every
- * language gets the same page.
+ * language gets the same page. A change that is announced but not in force yet
+ * is shown above the text (content/legalChange.ts).
  */
 export default function LegalDocument({ ns }: { ns: 'privacy' | 'terms' }) {
-	const { t } = useTranslation();
+	const { t, i18n } = useTranslation();
 	useDocumentTitle([t(`${ns}.title`)]);
 
-	const sections = t(`${ns}.sections`, { returnObjects: true }) as Section[];
+	const change = legalChangeState();
+	const date = LEGAL_CHANGE_FROM ? formatLongDate(LEGAL_CHANGE_FROM, i18n.language) : '';
+	const edits = LEGAL_EDITS[ns].map((edit) => ({ ...edit, text: t(`${ns}.change.texts.${edit.key}`) }));
+
+	const sections = structuredClone(t(`${ns}.sections`, { returnObjects: true }) as Section[]);
+	if (change === 'inForce') {
+		for (const { section, list, at, added, text } of edits) sections[section][list]?.splice(at, added ? 0 : 1, text);
+	}
 
 	return (
 		<>
@@ -31,7 +41,22 @@ export default function LegalDocument({ ns }: { ns: 'privacy' | 'terms' }) {
 			/>
 
 			<div className="mx-auto flex max-w-[800px] flex-col gap-8 px-4 py-10 sm:px-8">
-				<p className="text-sm text-muted-foreground">{t(`${ns}.updated`)}</p>
+				{change === 'announced' && (
+					<aside className="flex flex-col gap-4 rounded-2xl border border-brand/50 bg-brand/10 p-5">
+						<h2 className="text-lg font-extrabold">{t(`${ns}.change.title`, { date })}</h2>
+						<p className="text-[15px] leading-relaxed">{t(`${ns}.change.intro`)}</p>
+						{edits.map(({ key, section, added, text }) => (
+							<div key={key} className="flex flex-col gap-1">
+								<h3 className="text-sm font-bold">{t(added ? 'legal.change.added' : 'legal.change.replaced', { number: section + 1 })}</h3>
+								<p className="text-[15px] leading-relaxed">{text}</p>
+							</div>
+						))}
+					</aside>
+				)}
+
+				<p className="text-sm text-muted-foreground">
+					{change === 'inForce' ? t(`${ns}.change.updated`, { date }) : t(`${ns}.updated`)}
+				</p>
 
 				{sections.map((section, index) => (
 					<section key={section.title} className="flex flex-col gap-3">

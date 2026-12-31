@@ -3836,7 +3836,16 @@
           "Wir aktualisieren diese Erklärung, wenn sich der Dienst oder das Recht ändert. Über wesentliche Änderungen informieren wir Sie vorab per E-Mail oder in der App. Das Datum, ab dem sie gilt, steht oben auf dieser Seite."
         ]
       }
-    ]
+    ],
+    "change": {
+      "updated": "Gültig ab {{date}}",
+      "title": "Ab {{date}} ändert sich diese Erklärung",
+      "intro": "Neu ist die Zahlung über das Zahlungsportal GoPay. Bis dahin gilt die Fassung unten.",
+      "texts": {
+        "payments": "Zahlungen und Steuerbelege: Rechnungsdaten (Name, Anschrift, Unternehmensnummer, USt-IdNr.), Betrag, Art und Stand der Zahlung, Zahlungsreferenz oder Zahlungsnummer und die ausgestellten Belege. Bezahlt wird über das Zahlungsportal GoPay oder per Banküberweisung. Kartendaten geben Sie direkt auf der Seite des Portals ein; wir sehen und speichern sie nicht. Unternehmensnummern werden im tschechischen Register ARES abgefragt, USt-IdNr. in VIES geprüft. Rechtsgrundlage: Vertragserfüllung und rechtliche Verpflichtung (Buchführung und Mehrwertsteuer). Ohne Rechnungsdaten kann kein Steuerbeleg ausgestellt werden.",
+        "gateway": "GoPay Czech odštěpný závod (tschechische Zweigniederlassung der belgischen Gesellschaft Worldline NV) als eigenständiger Verantwortlicher: Wenn Sie über das Zahlungsportal bezahlen, übermitteln wir den Betrag, die Bestellnummer und Ihre E-Mail-Adresse; die übrigen Zahlungsdaten geben Sie dort selbst ein (siehe help.gopay.com),"
+      }
+    }
   },
   "terms": {
     "title": "Nutzungsbedingungen",
@@ -3945,11 +3954,28 @@
           "Für den Vertrag gilt tschechisches Recht. Verbraucher aus einem anderen EU-Land behalten den Schutz, den ihnen die zwingenden Vorschriften ihres Landes geben. Ist eine Bestimmung unwirksam, bleiben die übrigen in Kraft."
         ]
       }
-    ]
+    ],
+    "change": {
+      "updated": "Gültig ab {{date}}",
+      "title": "Ab {{date}} ändern sich diese Bedingungen",
+      "intro": "Neu ist die Zahlung über das Zahlungsportal GoPay, außerdem beschreiben wir Reklamationen genauer. Bis dahin gilt die Fassung unten. Sind Sie nicht einverstanden, können Sie den Vertrag bis dahin beenden; ein kostenpflichtiger Plan läuft nach den ursprünglichen Bedingungen weiter oder wir erstatten den nicht genutzten Teil.",
+      "texts": {
+        "payment": "Bei der Bestellung wählen Sie eine der angebotenen Zahlungsarten: online über das Zahlungsportal GoPay (zum Beispiel mit Karte) oder per Banküberweisung mit den Zahlungsdaten aus der Bestellung (Kontonummer, Zahlungsreferenz, QR-Code). Bei der Zahlung über das Portal beginnt der Plan, sobald uns das Portal die Zahlung bestätigt, bei einer Überweisung, sobald sie auf unserem Konto eingeht. Den Steuerbeleg senden wir Ihnen per E-Mail.",
+        "gateway": "Das Zahlungsportal betreibt GoPay Czech odštěpný závod, Unternehmensnummer 22177469, die tschechische Zweigniederlassung der belgischen Gesellschaft Worldline NV. Ihre Kartendaten geben Sie direkt auf der Seite des Portals ein; wir sehen und speichern sie nicht. Die Zahlung ist einmalig, von der Karte wird nichts wiederholt abgebucht.",
+        "delivery": "Wir liefern einen Plan elektronisch, indem wir ihn in der App freischalten. Für die Lieferung und die gewählte Zahlungsart berechnen wir nichts zusätzlich.",
+        "complaints": "Funktioniert eine kostenpflichtige Leistung nicht wie beschrieben oder ist eine Zahlung nicht richtig durchgeführt worden, teilen Sie es uns bitte ohne unnötige Verzögerung über die Kontaktseite mit. Nennen Sie die E-Mail-Adresse Ihres Kontos, worum es geht (Liga, Turnier oder Bestellung) und was passiert ist. Den Eingang bestätigen wir per E-Mail und teilen Ihnen auf demselben Weg unsere Entscheidung mit. Reklamationen bearbeiten wir innerhalb von 30 Tagen: Wir beheben den Fehler oder gewähren einen angemessenen Nachlass oder eine Erstattung."
+      }
+    }
   },
   "legal": {
     "signupNote": "Mit dem Erstellen eines Kontos (auch über Google) stimmst du den <terms>Nutzungsbedingungen</terms> zu und nimmst die <privacy>Datenschutzerklärung</privacy> zur Kenntnis.",
-    "immediateStart": "Ich möchte, dass der Plan beginnt, sobald er bezahlt ist. Mir ist bekannt, dass ich als Verbraucher innerhalb von 14 Tagen gegen anteilige Erstattung widerrufen kann und dass das Widerrufsrecht erlischt, wenn die Leistung vollständig erbracht ist (<terms>Nutzungsbedingungen</terms>, Abschnitt 5)."
+    "immediateStart": "Ich möchte, dass der Plan beginnt, sobald er bezahlt ist. Mir ist bekannt, dass ich als Verbraucher innerhalb von 14 Tagen gegen anteilige Erstattung widerrufen kann und dass das Widerrufsrecht erlischt, wenn die Leistung vollständig erbracht ist (<terms>Nutzungsbedingungen</terms>, Abschnitt 5).",
+    "change": {
+      "replaced": "Artikel {{number}}, neue Fassung",
+      "added": "Artikel {{number}}, neuer Punkt",
+      "dashboardTitle": "Ab {{date}} ändern sich die Nutzungsbedingungen",
+      "dashboardText": "Neu ist die Zahlung über das Zahlungsportal GoPay. Die neue Fassung können Sie schon jetzt lesen:"
+    }
   },
   "tournamentGameDetail": {
     "notFound": "Spiel nicht gefunden.",

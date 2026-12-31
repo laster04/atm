@@ -14,6 +14,7 @@ import MyPlayerTeamsSection from './components/MyPlayerTeamsSection';
 import MyRegistrationsSection from './components/MyRegistrationsSection';
 import EmailPreferenceCard from './components/EmailPreferenceCard';
 import InstallAppCard from './components/InstallAppCard';
+import LegalChangeNotice from './components/LegalChangeNotice';
 import WorkspacesSection from './components/WorkspacesSection';
 import ManagedRegistrationsSection from './components/ManagedRegistrationsSection';
 import OpenCompetitionsSection from './components/OpenCompetitionsSection';
@@ -124,6 +125,7 @@ export default function HomeScreen() {
 
 			<div className="mx-auto grid max-w-[1200px] gap-6 px-4 py-6 sm:px-8 sm:py-8 lg:grid-cols-[minmax(0,1fr)_340px]">
 				<div className="flex min-w-0 flex-col gap-6">
+					<LegalChangeNotice />
 					<WorkspacesSection managed={managed} onStart={setStarting} />
 					<ManagedRegistrationsSection rows={managed} />
 					{/* Each renders nothing for an account with nothing in it. */}

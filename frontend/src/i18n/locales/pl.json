@@ -3985,7 +3985,16 @@
           "Zasady zmienimy, gdy zmieni się usługa lub przepisy. O istotnych zmianach poinformujemy cię z wyprzedzeniem e-mailem lub w aplikacji. Data obowiązywania jest na górze tej strony."
         ]
       }
-    ]
+    ],
+    "change": {
+      "updated": "Obowiązuje od {{date}}",
+      "title": "Od {{date}} te zasady się zmieniają",
+      "intro": "Dodajemy płatności przez bramkę płatniczą GoPay. Do tego czasu obowiązuje brzmienie poniżej.",
+      "texts": {
+        "payments": "Płatności i dokumenty podatkowe: dane do faktury (imię i nazwisko lub nazwa, adres, IČO, numer VAT), kwota, sposób i stan płatności, symbol zmienny lub numer płatności i wystawione dokumenty. Płaci się przez bramkę płatniczą GoPay albo przelewem na konto. Dane karty podajesz bezpośrednio na stronie bramki, my ich nie widzimy ani nie przechowujemy. IČO wyszukujemy w rejestrze ARES, a numer VAT weryfikujemy w systemie VIES. Podstawa prawna: wykonanie umowy i obowiązek prawny (rachunkowość i VAT). Bez danych do faktury nie można wystawić dokumentu podatkowego.",
+        "gateway": "GoPay Czech odštěpný závod (czeski oddział belgijskiej spółki Worldline NV) jako odrębny administrator: gdy płacisz przez bramkę płatniczą, przekazujemy jej kwotę, numer zamówienia i twój e-mail, a pozostałe dane do płatności podajesz bezpośrednio jej (jej zasady znajdziesz na help.gopay.com),"
+      }
+    }
   },
   "terms": {
     "title": "Regulamin",
@@ -4094,11 +4103,28 @@
           "Umowa podlega prawu czeskiemu. Konsument z innego kraju UE nie traci ochrony, którą zapewniają mu bezwzględnie obowiązujące przepisy jego kraju. Jeśli którekolwiek postanowienie okazałoby się nieważne, pozostałe obowiązują nadal."
         ]
       }
-    ]
+    ],
+    "change": {
+      "updated": "Obowiązuje od {{date}}",
+      "title": "Od {{date}} ten regulamin się zmienia",
+      "intro": "Dodajemy płatności przez bramkę płatniczą GoPay i dokładniej opisujemy reklamacje. Do tego czasu obowiązuje brzmienie poniżej. Jeśli nie zgadzasz się ze zmianą, możesz do tego czasu rozwiązać umowę; opłacony plan dobiegnie końca na dotychczasowych warunkach albo zwrócimy jego niewykorzystaną część.",
+      "texts": {
+        "payment": "Przy zamówieniu wybierasz jeden z oferowanych sposobów płatności: online przez bramkę płatniczą GoPay (na przykład kartą) albo przelewem na konto według danych z zamówienia (numer konta, symbol zmienny, kod QR). Przy płatności przez bramkę plan zacznie obowiązywać, gdy bramka potwierdzi nam płatność, a przy przelewie, gdy wpłynie on na nasze konto. Dokument podatkowy wyślemy ci e-mailem.",
+        "gateway": "Bramkę płatniczą prowadzi GoPay Czech odštěpný závod, IČO 22177469, czeski oddział belgijskiej spółki Worldline NV. Dane karty podajesz bezpośrednio na stronie bramki, my ich nie widzimy ani nie przechowujemy. Płatność jest jednorazowa, z karty nic nie jest pobierane ponownie.",
+        "delivery": "Plan dostarczamy elektronicznie, udostępniając go w aplikacji. Za dostawę ani za wybrany sposób płatności niczego nie doliczamy.",
+        "complaints": "Jeśli opłacona usługa nie działa tak, jak została opisana, albo płatność nie przebiegła prawidłowo, napisz do nas niezwłocznie przez stronę Kontakt. Podaj e-mail swojego konta, czego dotyczy reklamacja (liga, turniej lub zamówienie) i co się stało. Otrzymanie potwierdzimy e-mailem i tak samo poinformujemy cię o decyzji. Reklamację rozpatrzymy w ciągu 30 dni: naprawimy błąd albo udzielimy ci odpowiedniej obniżki ceny lub zwrotu pieniędzy."
+      }
+    }
   },
   "legal": {
     "signupNote": "Zakładając konto (także przez Google), akceptujesz <terms>regulamin</terms> i przyjmujesz do wiadomości <privacy>zasady ochrony danych osobowych</privacy>.",
-    "immediateStart": "Chcę, aby plan zaczął obowiązywać od razu po zapłacie. Przyjmuję do wiadomości, że jako konsument mogę w ciągu 14 dni odstąpić od umowy ze zwrotem proporcjonalnej części ceny i że po pełnym wykonaniu usługi prawo odstąpienia wygasa (<terms>regulamin</terms>, art. 5)."
+    "immediateStart": "Chcę, aby plan zaczął obowiązywać od razu po zapłacie. Przyjmuję do wiadomości, że jako konsument mogę w ciągu 14 dni odstąpić od umowy ze zwrotem proporcjonalnej części ceny i że po pełnym wykonaniu usługi prawo odstąpienia wygasa (<terms>regulamin</terms>, art. 5).",
+    "change": {
+      "replaced": "Punkt {{number}}, nowe brzmienie",
+      "added": "Punkt {{number}}, nowy zapis",
+      "dashboardTitle": "Od {{date}} zmienia się regulamin",
+      "dashboardText": "Dodajemy płatności przez bramkę płatniczą GoPay. Nowe brzmienie możesz przeczytać już teraz:"
+    }
   },
   "tournamentGameDetail": {
     "notFound": "Nie znaleziono meczu.",
