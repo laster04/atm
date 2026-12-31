@@ -23,6 +23,7 @@ import PlayersStatsTable from "@/pages/SeasonDetail/components/PlayersStatsTable
 import { profileFor } from "@/utils/sportProfiles";
 import { leaguePath, seasonPath } from '@/utils/addresses';
 import { useOwnAddress, useRecordId } from '@/hooks/useRecordAddress';
+import { isGone, servedRecord } from '@/utils/servedRecord';
 
 export enum TabSeasonDetailType {
   OVERVIEW = 'overview',
@@ -42,12 +43,14 @@ export default function SeasonDetailScreen() {
   const setActiveTab = (tab: TabSeasonDetailType) => {
     setSearchParams({ tab }, { replace: true });
   };
-  const [season, setSeason] = useState<Season | null>(null);
+  const [season, setSeason] = useState(() => servedRecord<Season>(id));
   const [tables, setTables] = useState<GroupTable[]>([]);
   const [games, setGames] = useState<Game[]>([]);
   const [topScorers, setTopScorers] = useState<TopScorer[]>([]);
   const [playoff, setPlayoff] = useState<SeasonPlayoff | null>(null);
   const [loading, setLoading] = useState(true);
+  // The heading does not wait for the tables and games below it.
+  const [below, setBelow] = useState<'loading' | 'ready' | 'failed'>('loading');
 
   useDocumentTitle([season?.league?.name, season?.name]);
   useOwnAddress(id, season && { id: season.id, path: seasonPath(season) });
@@ -73,7 +76,10 @@ export default function SeasonDetailScreen() {
     const fetchData = async () => {
       setLoading(true);
       try {
-        const seasonRes = await seasonApi.getById(id);
+        const seasonRes = await seasonApi.getById(id).catch((error) => {
+          if (isGone(error)) setSeason(null);
+          throw error;
+        });
         setSeason(seasonRes.data);
 
         if (seasonRes.data.archivedAt) {
@@ -105,8 +111,10 @@ export default function SeasonDetailScreen() {
           setTopScorers(topScorersRes.data);
           setPlayoff(playoffRes.data);
         }
+        setBelow('ready');
       } catch (error) {
         console.error('Failed to fetch season data:', error);
+        setBelow('failed');
       } finally {
         setLoading(false);
       }
@@ -115,21 +123,13 @@ export default function SeasonDetailScreen() {
     fetchData();
   }, [id]);
 
-  if (loading && !season && !missing) {
-    return (
-      <div className="mx-auto max-w-[1600px] px-4 py-16 text-center text-muted-foreground sm:px-8">
-        {t('seasonDetail.loading')}
-      </div>
-    );
-  }
-
-  if (!season || missing) {
-    return (
-      <div className="mx-auto max-w-[1600px] px-4 py-16 text-center text-muted-foreground sm:px-8">
-        {t('seasonDetail.notFound')}
-      </div>
-    );
-  }
+  const note = (text: string) => (
+    <div className="mx-auto max-w-[1600px] px-4 py-16 text-center text-muted-foreground sm:px-8" role="status">
+      {text}
+    </div>
+  );
+  if (loading && !season && !missing) return note(t('seasonDetail.loading'));
+  if (!season || missing) return note(t('seasonDetail.notFound'));
 
   const isArchived = !!season.archivedAt;
 
@@ -190,16 +190,20 @@ export default function SeasonDetailScreen() {
         }
       />
 
-      <SectionTabs tabs={sectionTabs} value={current.id} onChange={setActiveTab} />
+      {below !== 'ready' ? note(t(below === 'failed' ? 'common.loadFailed' : 'seasonDetail.loading')) : (
+        <>
+          <SectionTabs tabs={sectionTabs} value={current.id} onChange={setActiveTab} />
 
-      <div className="mx-auto flex max-w-[1600px] flex-col gap-5 px-4 py-7 sm:px-8">
-        {isArchived && (
-          <div className="rounded-xl border border-warning-soft bg-warning-soft px-4 py-3 text-sm text-warning-strong">
-            {t('seasonDetail.archivedNotice')}
+          <div className="mx-auto flex max-w-[1600px] flex-col gap-5 px-4 py-7 sm:px-8">
+            {isArchived && (
+              <div className="rounded-xl border border-warning-soft bg-warning-soft px-4 py-3 text-sm text-warning-strong">
+                {t('seasonDetail.archivedNotice')}
+              </div>
+            )}
+            {current.content}
           </div>
-        )}
-        {current.content}
-      </div>
+        </>
+      )}
     </>
   );
 }

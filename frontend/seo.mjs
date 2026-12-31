@@ -61,6 +61,11 @@ const withLanguage = (html, language, negotiated) =>
 const withRecord = (html, { id, path }) =>
   html.replace('<html ', () => `<html data-address="${escapeHtml(path)}" data-record="${escapeHtml(id)}" `)
 
+// The part of the record the app draws before the API answers. Last in the
+// page: the files and the photograph are asked for first.
+const withFirstView = (html, first) =>
+  first ? html.replace('</body>', () => `  <script type="application/json" id="first-view">${jsonForScript(first)}</script>\n  </body>`) : html
+
 const NOINDEX = '<meta name="robots" content="noindex" data-seo />'
 const hidden = (html) => html.replace('</head>', () => `  ${NOINDEX}\n  </head>`)
 
@@ -83,7 +88,7 @@ function heroLinks({ sport }, heroes) {
  * marked data-seo once the visitor moves on, and keeps the title until then
  * (src/utils/servedPage.ts).
  */
-function written(html, head, { path, language, text, site, heroes, negotiated }) {
+function written(html, head, { path, language, text, site, heroes, negotiated, code = [] }) {
   const address = `${site}${path}`
   const title = `${head.title} | ATM`
   const image = head.image && /^https:\/\//.test(head.image) ? head.image : `${site}/logo-full.png`
@@ -99,7 +104,7 @@ function written(html, head, { path, language, text, site, heroes, negotiated })
   ].filter(Boolean)
   const meta = (attribute, key, value) => `<meta ${attribute}="${key}" content="${escapeHtml(value)}" data-seo />`
   const tags = [
-    ...(text.file ? [`<link rel="modulepreload" crossorigin href="/${text.file}" />`] : []),
+    ...[text.file, ...code].filter(Boolean).map((file) => `<link rel="modulepreload" crossorigin href="/${file}" />`),
     ...heroLinks(head, heroes),
     meta('name', 'description', head.description),
     ...(head.indexed === false ? [NOINDEX] : []),
@@ -213,7 +218,7 @@ function remembering(load, { freshMs, keep, stale = false }) {
  * redirect to. `seo` is dist/seo.json, written by seoTexts.ts.
  */
 export function pageServer({ html, seo, api, site }) {
-  const { texts, heroes } = seo
+  const { texts, heroes, code } = seo
   const languages = Object.keys(texts)
   const fixed = fixedPages({ ...seo, site })
   const missing = { status: 404, html: hidden(html) }
@@ -229,13 +234,16 @@ export function pageServer({ html, seo, api, site }) {
   }, { freshMs: ADDRESS_FRESH_MS, keep: 5000 })
 
   // Kept as the finished texts, not the API's answer: a team's holds every game.
-  const headsOf = remembering(async (key) => {
+  const aboutRecord = remembering(async (key) => {
     const [kind, id] = key.split(' ')
     const response = await ask(RECORDS[kind].source(id))
     if (response.status === 404 || response.status === 403) return null
     if (!response.ok) throw new Error(`Record answered ${response.status}`)
     const data = await response.json()
-    return Object.fromEntries(languages.map((language) => [language, RECORDS[kind].describe(data, texts[language], language)]))
+    return {
+      first: RECORDS[kind].first?.(data),
+      heads: Object.fromEntries(languages.map((language) => [language, RECORDS[kind].describe(data, texts[language], language)])),
+    }
   }, { freshMs: RECORD_FRESH_MS, keep: 1000, stale: true })
 
   const visitor = (request, written) => {
@@ -249,12 +257,12 @@ export function pageServer({ html, seo, api, site }) {
     if (record.path !== address) return { location: record.path + new URL(request.url, 'http://localhost').search }
     const page = withRecord(html, record)
     if (!RECORDS[record.kind]) return { status: 200, html: hidden(page) }
-    const heads = await headsOf(`${record.kind} ${record.id}`)
-    if (!heads) return missing
+    const known = await aboutRecord(`${record.kind} ${record.id}`)
+    if (!known) return missing
     const about = visitor(request)
-    const head = heads[about.language]
+    const head = known.heads[about.language]
     // An address with an id belongs to a record that is in no public list.
-    return { status: 200, html: written(page, { ...head, indexed: head.indexed && !HAS_ID.test(record.path) }, { path: record.path, ...about }) }
+    return { status: 200, html: written(withFirstView(page, known.first), { ...head, indexed: head.indexed && !HAS_ID.test(record.path) }, { path: record.path, code: code[record.kind], ...about }) }
   }
 
   return async (address, request) => {

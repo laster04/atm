@@ -9,6 +9,7 @@ import { EmptyState, Panel, PublicHero, VisibilityBadge } from '@/components/pub
 import ApplicationsOpenBadge from '@/components/registrations/ApplicationsOpenBadge';
 import { seriesPath, tournamentPath } from '@/utils/addresses';
 import { useOwnAddress, useRecordId } from '@/hooks/useRecordAddress';
+import { isGone, servedRecord } from '@/utils/servedRecord';
 
 /** Same soft/strong badge tones the rest of the public part uses. */
 const STATUS_TONE: Record<TournamentStatus, string> = {
@@ -22,7 +23,7 @@ const STATUS_TONE: Record<TournamentStatus, string> = {
 export default function TournamentSeriesDetail() {
 	const { t } = useTranslation();
 	const { id, missing } = useRecordId();
-	const [series, setSeries] = useState<TournamentSeries | null>(null);
+	const [series, setSeries] = useState(() => servedRecord<TournamentSeries>(id));
 	const [loading, setLoading] = useState(true);
 	const tennisCtx = series?.sportType === 'TENNIS' ? 'TENNIS' : undefined;
 
@@ -33,11 +34,14 @@ export default function TournamentSeriesDetail() {
 		if (!id) return;
 		tournamentSeriesApi.getById(id)
 			.then((res) => setSeries(res.data))
-			.catch((error) => console.error(error))
+			.catch((error) => {
+				console.error(error);
+				if (isGone(error)) setSeries(null);
+			})
 			.finally(() => setLoading(false));
 	}, [id]);
 
-	if (loading && !missing) {
+	if (loading && !series && !missing) {
 		return (
 			<div className="mx-auto max-w-[1600px] px-4 py-16 text-center text-muted-foreground sm:px-8">
 				{t('common.loading')}

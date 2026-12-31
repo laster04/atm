@@ -16,6 +16,7 @@ import { seedLabels, sportContext } from './components/shared';
 import RegistrationButton from '@/components/registrations/RegistrationButton';
 import { seriesPath, tournamentPath } from '@/utils/addresses';
 import { useOwnAddress, useRecordId } from '@/hooks/useRecordAddress';
+import { isGone, servedRecord } from '@/utils/servedRecord';
 
 type TournamentTab = 'groups' | 'schedule' | 'playoff' | 'teams';
 
@@ -31,9 +32,11 @@ export default function TournamentDetailScreen() {
 	const { t, i18n } = useTranslation();
 	const { id, missing } = useRecordId();
 	const [searchParams, setSearchParams] = useSearchParams();
-	const [tournament, setTournament] = useState<Tournament | null>(null);
+	const [tournament, setTournament] = useState(() => servedRecord<Tournament>(id));
 	const [standings, setStandings] = useState<Record<string, TournamentStanding[]>>({});
 	const [loading, setLoading] = useState(true);
+	// The heading does not wait for the groups and games below it.
+	const [below, setBelow] = useState<'loading' | 'ready' | 'failed'>('loading');
 	const context = sportContext(tournament);
 	// Turnaj Plus and Organizátor: no ATM header, menu or footer, only the small credit.
 	const light = tournament?.branding === 'LIGHT';
@@ -47,6 +50,10 @@ export default function TournamentDetailScreen() {
 		setLoading(true);
 		tournamentApi
 			.getById(id)
+			.catch((error) => {
+				if (isGone(error)) setTournament(null);
+				throw error;
+			})
 			.then(async (res) => {
 				const loaded = res.data;
 				setTournament(loaded);
@@ -57,26 +64,22 @@ export default function TournamentDetailScreen() {
 					})
 				);
 				setStandings(byGroup);
+				setBelow('ready');
 			})
-			.catch((error) => console.error(error))
+			.catch((error) => {
+				console.error(error);
+				setBelow('failed');
+			})
 			.finally(() => setLoading(false));
 	}, [id]);
 
-	if (loading && !tournament && !missing) {
-		return (
-			<div className="mx-auto max-w-[1600px] px-4 py-16 text-center text-muted-foreground sm:px-8">
-				{t('tournamentDetail.loading')}
-			</div>
-		);
-	}
-
-	if (!tournament || missing) {
-		return (
-			<div className="mx-auto max-w-[1600px] px-4 py-16 text-center text-muted-foreground sm:px-8">
-				{t('tournamentDetail.notFound')}
-			</div>
-		);
-	}
+	const note = (text: string) => (
+		<div className="mx-auto max-w-[1600px] px-4 py-16 text-center text-muted-foreground sm:px-8" role="status">
+			{text}
+		</div>
+	);
+	if (loading && !tournament && !missing) return note(t('tournamentDetail.loading'));
+	if (!tournament || missing) return note(t('tournamentDetail.notFound'));
 
 	const tabs: SectionTab<TournamentTab>[] = [
 		{ value: 'groups', label: t('tournamentDetail.tabs.groups'), icon: <LayoutGrid className="size-4" /> },
@@ -91,8 +94,8 @@ export default function TournamentDetailScreen() {
 	const series = tournament.series;
 	const start = formatSeasonDate(tournament.startDate, i18n.language);
 	const end = formatSeasonDate(tournament.endDate, i18n.language);
-	const entrants = tournament.teams?.length ?? 0;
-	const gameCount = tournament.games?.length ?? 0;
+	const entrants = tournament.teams?.length ?? tournament._count?.teams ?? 0;
+	const gameCount = tournament.games?.length ?? tournament._count?.games ?? 0;
 
 	return (
 		<>
@@ -152,18 +155,22 @@ export default function TournamentDetailScreen() {
 				}
 			/>
 
-			<ExtrasBand tournament={tournament} />
+			{below !== 'ready' ? note(t(below === 'failed' ? 'common.loadFailed' : 'tournamentDetail.loading')) : (
+				<>
+					<ExtrasBand tournament={tournament} />
 
-			<SectionTabs tabs={tabs} value={activeTab} onChange={setActiveTab} />
+					<SectionTabs tabs={tabs} value={activeTab} onChange={setActiveTab} />
 
-			<div className="mx-auto flex max-w-[1600px] flex-col gap-5 px-4 py-7 sm:px-8">
-				{activeTab === 'groups' && <GroupsTab tournament={tournament} standings={standings} context={context} />}
-				{activeTab === 'schedule' && <ScheduleTab tournament={tournament} />}
-				{activeTab === 'playoff' && (
-					<PlayoffBracket tournament={tournament} seeds={seedLabels(tournament, standings)} />
-				)}
-				{activeTab === 'teams' && <TeamsTab tournament={tournament} standings={standings} context={context} />}
-			</div>
+					<div className="mx-auto flex max-w-[1600px] flex-col gap-5 px-4 py-7 sm:px-8">
+						{activeTab === 'groups' && <GroupsTab tournament={tournament} standings={standings} context={context} />}
+						{activeTab === 'schedule' && <ScheduleTab tournament={tournament} />}
+						{activeTab === 'playoff' && (
+							<PlayoffBracket tournament={tournament} seeds={seedLabels(tournament, standings)} />
+						)}
+						{activeTab === 'teams' && <TeamsTab tournament={tournament} standings={standings} context={context} />}
+					</div>
+				</>
+			)}
 		</>
 	);
 }

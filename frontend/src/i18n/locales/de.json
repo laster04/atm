@@ -2,6 +2,7 @@
   "common": {
     "back": "Zurück",
     "loading": "Wird geladen…",
+    "loadFailed": "Die Seite konnte nicht geladen werden. Prüfe deine Verbindung und versuche es noch einmal.",
     "cancel": "Abbrechen",
     "delete": "Löschen",
     "create": "Erstellen",
@@ -3739,7 +3740,7 @@
     "decline": "Ablehnen",
     "accept": "Zustimmen",
     "settings": "Cookie-Einstellungen",
-    "more": "Mehr Informationen"
+    "more": "So nutzen wir Cookies"
   },
   "privacy": {
     "title": "Datenschutzerklärung",

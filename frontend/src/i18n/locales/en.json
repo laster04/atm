@@ -2,6 +2,7 @@
   "common": {
     "back": "Back",
     "loading": "Loading...",
+    "loadFailed": "The page could not be loaded. Check your connection and try again.",
     "cancel": "Cancel",
     "delete": "Delete",
     "create": "Create",
@@ -3739,7 +3740,7 @@
     "decline": "Decline",
     "accept": "Accept",
     "settings": "Cookie settings",
-    "more": "More information"
+    "more": "How we use cookies"
   },
   "privacy": {
     "title": "Privacy policy",

@@ -8,11 +8,12 @@ import { EmptyState, PublicHero, VisibilityBadge } from '@/components/public';
 import SeasonCard from '@/pages/Seasons/components/SeasonCard';
 import { leaguePath } from '@/utils/addresses';
 import { useOwnAddress, useRecordId } from '@/hooks/useRecordAddress';
+import { isGone, servedRecord } from '@/utils/servedRecord';
 
 export default function LeagueDetailScreen() {
   const { id, missing } = useRecordId();
   const { t } = useTranslation();
-  const [league, setLeague] = useState<League | null>(null);
+  const [league, setLeague] = useState(() => servedRecord<League>(id));
   const [loading, setLoading] = useState(true);
 
   useDocumentTitle([league?.name]);
@@ -23,7 +24,10 @@ export default function LeagueDetailScreen() {
     setLoading(true);
     leagueApi.getById(id)
       .then((res) => setLeague(res.data))
-      .catch((error) => console.error('Failed to fetch league data:', error))
+      .catch((error) => {
+        console.error('Failed to fetch league data:', error);
+        if (isGone(error)) setLeague(null);
+      })
       .finally(() => setLoading(false));
   }, [id]);
 

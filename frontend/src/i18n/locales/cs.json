@@ -1,7 +1,8 @@
 {
   "common": {
     "back": "Zpět",
-    "loading": "Nacitam...",
+    "loading": "Načítám…",
+    "loadFailed": "Stránku se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.",
     "cancel": "Zrušit",
     "delete": "Smazat",
     "create": "Vytvorit",
@@ -263,14 +264,14 @@
   },
   "leagues": {
     "title": "Ligy",
-    "loading": "Nacitam ligy...",
+    "loading": "Načítám ligy…",
     "noLeagues": "Zadne ligy nenalezeny.",
     "filter": {
       "all": "Všechny sporty"
     }
   },
   "leagueDetail": {
-    "loading": "Nacitam ligu...",
+    "loading": "Načítám ligu…",
     "notFound": "Liga nenalezena.",
     "seasons": "Sezony",
     "noSeasons": "V teto lize zatim zadne sezony.",
@@ -278,7 +279,7 @@
   },
   "seasons": {
     "title": "Sezony",
-    "loading": "Nacitam sezony...",
+    "loading": "Načítám sezony…",
     "noSeasons": "Zadne sezony nenalezeny.",
     "filter": {
       "all": "Vse"
@@ -291,7 +292,7 @@
     "archived": "Archivováno"
   },
   "seasonDetail": {
-    "loading": "Nacitam sezonu...",
+    "loading": "Načítám sezonu…",
     "notFound": "Sezona nenalezena.",
     "backToSeasons": "Zpet na sezony",
     "archivedNotice": "Tato sezóna je archivována. K dispozici je jen konečná tabulka a celkové statistiky hráčů — rozpis zápasů a detaily jednotlivých zápasů byly trvale odstraněny.",
@@ -397,7 +398,7 @@
     }
   },
   "teamDetail": {
-    "loading": "Nacitam tym...",
+    "loading": "Načítám tým…",
     "notFound": "Tym nenalezen.",
     "backTo": "Zpet na {{name}}",
     "manager": "Manazer: {{name}}",
@@ -450,7 +451,7 @@
     "manageTeam": "Spravovat tým"
   },
   "playerDetail": {
-    "loading": "Nacitam hrace...",
+    "loading": "Načítám hráče…",
     "notFound": "Hrac nenalezen.",
     "backTo": "Zpet na {{name}}",
     "info": {
@@ -3827,7 +3828,7 @@
     "decline": "Odmítnout",
     "accept": "Přijmout",
     "settings": "Nastavení cookies",
-    "more": "Více informací"
+    "more": "Jak pracujeme s cookies"
   },
   "privacy": {
     "title": "Ochrana osobních údajů",
