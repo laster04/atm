@@ -23,6 +23,8 @@ const ADDRESSES = {
 		en: '/en/run-a-tournament',
 		pl: '/pl/organizacja-turnieju',
 	},
+	// The German one is the "Impressum" people there look for by that name.
+	company: { cs: '/provozovatel', sk: '/sk/prevadzkovatel', de: '/de/impressum', en: '/en/company', pl: '/pl/dane-firmy' },
 } as const;
 
 export type LocalizedPage = keyof typeof ADDRESSES;

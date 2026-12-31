@@ -4879,5 +4879,43 @@
         "text": "Załóż go, dodaj drużyny i obejrzyj terminarz, zanim komukolwiek go wyślesz."
       }
     }
+  },
+  "company": {
+    "nav": "Dane firmy",
+    "title": "Dane firmy",
+    "subtitle": "Kto prowadzi ATM, jak się z nami skontaktować oraz jak działają płatności i reklamacje.",
+    "detailsTitle": "Dane firmy",
+    "write": "Napisz do nas",
+    "country": "Czechy",
+    "registerEntry": "Rejestr handlowy prowadzony przez Sąd Krajowy w Czeskich Budziejowicach, sekcja C, pozycja 36120",
+    "fields": {
+      "operator": "Operator",
+      "address": "Siedziba",
+      "director": "Prezes zarządu",
+      "email": "E-mail",
+      "phone": "Telefon",
+      "ico": "Numer firmy (IČO)",
+      "dic": "Numer VAT (DIČ)",
+      "register": "Wpis do rejestru"
+    },
+    "paymentsTitle": "Płatności i reklamacje",
+    "payments": {
+      "prices": {
+        "title": "Ceny",
+        "text": "Ceny płatnych planów znajdziesz w <pricing>cenniku</pricing>. Są ostateczne, zawierają VAT i są podane w koronach czeskich lub euro."
+      },
+      "delivery": {
+        "title": "Dostawa",
+        "text": "Płatny plan to usługa elektroniczna. Zaczyna działać po otrzymaniu płatności, niczego nie wysyłamy i nie ma kosztów dostawy."
+      },
+      "complaints": {
+        "title": "Reklamacje",
+        "text": "Jeśli opłacona usługa nie działa prawidłowo, <contact>napisz do nas</contact>. Podaj ligę lub turniej, numer referencyjny płatności, co nie działa, oraz e-mail do odpowiedzi. Reklamację rozpatrzymy w ciągu 30 dni."
+      },
+      "withdrawal": {
+        "title": "Odstąpienie od umowy",
+        "text": "Konsument może odstąpić od umowy w ciągu 14 dni bez podania przyczyny. Szczegóły i wyjątki opisuje <terms>regulamin</terms>."
+      }
+    }
   }
 }

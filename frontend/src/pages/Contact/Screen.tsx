@@ -3,9 +3,10 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AxiosError } from 'axios';
 import { CheckCircle2 } from 'lucide-react';
-import { PublicHero } from '@/components/public';
+import { CompanyDetails, PublicHero } from '@/components/public';
 import { useAuth } from '@/context/AuthContext';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { localizedPath } from '@/i18n/localized';
 import { contactApi } from '@/services/api';
 import type { SupportCategory } from '@types';
 
@@ -18,7 +19,7 @@ const newToken = () =>
 		: `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
 export default function ContactScreen() {
-	const { t } = useTranslation();
+	const { t, i18n } = useTranslation();
 	const { user } = useAuth();
 	useDocumentTitle([t('public.contact.title')]);
 
@@ -248,6 +249,13 @@ export default function ContactScreen() {
 				</div>
 
 				<aside className="flex flex-col gap-4">
+					<div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-5">
+						<h2 className="text-[17px] font-bold">{t('company.detailsTitle')}</h2>
+						<CompanyDetails />
+						<Link to={localizedPath('company', i18n.language)} className="text-sm font-semibold text-primary hover:underline">
+							{t('company.paymentsTitle')}
+						</Link>
+					</div>
 					<div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-5">
 						<h2 className="text-[17px] font-bold">{t('public.contact.helpsTitle')}</h2>
 						<ol className="flex flex-col gap-3">

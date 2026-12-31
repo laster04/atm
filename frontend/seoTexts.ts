@@ -43,6 +43,7 @@ export function seoTexts(): Plugin {
             terms: all.terms.title,
             forLeagues: all.organisers.leagues.nav,
             forTournaments: all.organisers.tournaments.nav,
+            company: all.company.nav,
           },
           sports: Object.fromEntries(Object.entries(all.sports).filter(([, name]) => typeof name === 'string')),
           teams: forms(all.public.teams),

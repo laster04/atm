@@ -44,6 +44,7 @@ const Docs = lazy(() => import('./pages/Docs'));
 const Organisers = lazy(() => import('./pages/Organisers'));
 const Updates = lazy(() => import('./pages/Updates'));
 const Contact = lazy(() => import('./pages/Contact'));
+const Company = lazy(() => import('./pages/Company'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -171,6 +172,7 @@ function AppContent() {
             <Route path="/updates" element={<Updates />} />
             <Route path="/updates/roadmap" element={<Updates />} />
             <Route path="/contact" element={<Contact />} />
+            {Object.values(LOCALIZED.company).map((path) => <Route key={path} path={path} element={<Company />} />)}
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/prihlaska/stav/:token" element={<RegistrationStatus />} />

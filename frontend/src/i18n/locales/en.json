@@ -4617,5 +4617,43 @@
         "text": "Create it, add the teams and look at the schedule before you send it to anyone."
       }
     }
+  },
+  "company": {
+    "nav": "Company details",
+    "title": "Company details",
+    "subtitle": "Who runs ATM, how to reach us, and how payments and complaints work.",
+    "detailsTitle": "The company",
+    "write": "Write to us",
+    "country": "Czech Republic",
+    "registerEntry": "Commercial Register kept by the Regional Court in České Budějovice, section C, entry 36120",
+    "fields": {
+      "operator": "Operator",
+      "address": "Registered office",
+      "director": "Managing director",
+      "email": "E-mail",
+      "phone": "Phone",
+      "ico": "Company ID (IČO)",
+      "dic": "VAT number",
+      "register": "Registration"
+    },
+    "paymentsTitle": "Payments and complaints",
+    "payments": {
+      "prices": {
+        "title": "Prices",
+        "text": "The prices of paid plans are in the <pricing>price list</pricing>. They are final, VAT included, in Czech crowns or euros."
+      },
+      "delivery": {
+        "title": "Delivery",
+        "text": "A paid plan is an electronic service. It starts once we receive the payment; nothing is shipped and there is no delivery charge."
+      },
+      "complaints": {
+        "title": "Complaints",
+        "text": "If a paid service does not work as it should, <contact>write to us</contact>. Tell us the league or tournament, the payment reference, what does not work, and an e-mail address for our answer. We settle complaints within 30 days."
+      },
+      "withdrawal": {
+        "title": "Withdrawal",
+        "text": "Consumers can withdraw from the contract within 14 days without giving a reason. The details and exceptions are in the <terms>terms of service</terms>."
+      }
+    }
   }
 }
