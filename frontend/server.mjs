@@ -17,6 +17,19 @@ import { pageServer } from './seo.mjs'
  * public/.htaccess does the same on Apache hosting; keep the two in step.
  */
 
+/**
+ * On every answer. In turn: browsers come back over HTTPS only; a file is only
+ * what its type says it is; other websites learn which site a visitor came
+ * from, not which page (some addresses hold a personal key); no page, nor
+ * anything in it, may ask for the camera, the microphone or the position.
+ */
+const SECURITY_HEADERS = {
+  'Strict-Transport-Security': 'max-age=31536000',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+}
+
 const PUBLIC = 'dist'
 const PORT = Number(process.env.PORT || 3000)
 const API_URL = (process.env.API_URL || process.env.VITE_API_URL || '').replace(/\/+$/, '')
@@ -96,6 +109,7 @@ function pathnameOf(req) {
 
 http
   .createServer((req, res) => {
+    for (const [name, value] of Object.entries(SECURITY_HEADERS)) res.setHeader(name, value)
     compress(req, res, async () => {
       const pathname = pathnameOf(req)
       if (pathname === null) {
@@ -120,7 +134,7 @@ http
           return
         }
       } else {
-        res.setHeader('Content-Security-Policy', "frame-ancestors 'self'")
+        res.setHeader('Content-Security-Policy', "frame-ancestors 'self'; base-uri 'self'; object-src 'none'")
         res.setHeader('X-Frame-Options', 'SAMEORIGIN')
       }
       if (pathname === '/sitemap-data.xml') {

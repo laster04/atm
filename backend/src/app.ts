@@ -32,6 +32,15 @@ import { getSitemap } from './controllers/sitemapController.js';
  */
 const app = express();
 
+// What runs here is nobody's business, the answers are read only as the type
+// they carry, and browsers come back over HTTPS only.
+app.disable('x-powered-by');
+app.use((_req: Request, res: Response, next: NextFunction) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Strict-Transport-Security', 'max-age=31536000');
+  next();
+});
+
 // Behind a reverse proxy, req.ip is the proxy's address unless Express is told
 // to trust it - and the contact form's rate limit would then lump every visitor
 // together. On Railway leave it unset: utils/clientIp reads X-Real-IP there.

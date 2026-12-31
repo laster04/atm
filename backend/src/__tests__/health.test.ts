@@ -13,6 +13,17 @@ describe('Health Check', () => {
   });
 });
 
+describe('Security headers', () => {
+  it('are on every answer, errors included', async () => {
+    for (const path of ['/api/health', '/api/unknown-route']) {
+      const { headers } = await request(app).get(path);
+      expect(headers['x-content-type-options']).toBe('nosniff');
+      expect(headers['strict-transport-security']).toBe('max-age=31536000');
+      expect(headers).not.toHaveProperty('x-powered-by');
+    }
+  });
+});
+
 describe('404 Handling', () => {
   it('should return 404 for unknown routes', async () => {
     const response = await request(app)
