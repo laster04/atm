@@ -2,6 +2,7 @@
   "common": {
     "back": "Wstecz",
     "loading": "Ładowanie...",
+    "loadFailed": "Nie udało się załadować strony. Sprawdź połączenie i spróbuj ponownie.",
     "cancel": "Anuluj",
     "delete": "Usuń",
     "create": "Utwórz",
@@ -3888,7 +3889,7 @@
     "decline": "Odrzuć",
     "accept": "Akceptuj",
     "settings": "Ustawienia cookie",
-    "more": "Więcej informacji"
+    "more": "Jak używamy plików cookie"
   },
   "privacy": {
     "title": "Ochrona danych osobowych",

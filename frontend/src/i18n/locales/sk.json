@@ -2,6 +2,7 @@
   "common": {
     "back": "Späť",
     "loading": "Načítavam…",
+    "loadFailed": "Stránku sa nepodarilo načítať. Skontrolujte pripojenie a skúste to znova.",
     "cancel": "Zrušiť",
     "delete": "Vymazať",
     "create": "Vytvoriť",
@@ -3827,7 +3828,7 @@
     "decline": "Odmietnuť",
     "accept": "Prijať",
     "settings": "Nastavenia cookies",
-    "more": "Viac informácií"
+    "more": "Ako pracujeme s cookies"
   },
   "privacy": {
     "title": "Ochrana osobných údajov",

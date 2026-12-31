@@ -53,6 +53,11 @@ const addressOf = {
   tournament: (tournament) => tournament.path ?? `/tournament/${tournament.id}`,
 }
 
+/** Only the named fields, and of those the ones that hold something. */
+const only = (record, ...keys) =>
+  record && Object.fromEntries(keys.filter((key) => record[key] != null).map((key) => [key, record[key]]))
+const parent = (record) => only(record, 'id', 'name', 'path', 'sportType', 'logo', 'visibility')
+
 const link = (kind, record, name = record.name) => ({ name: clean(name), path: addressOf[kind](record) })
 
 /** "Raketáci – Vylítým 4:2 (20. 12. 2026)"; the score once it is settled. */
@@ -83,10 +88,21 @@ const gameHead = (game, competition, text) => {
  * heading (seo.mjs); `indexed: false` keeps it out of search
  * results. A player has none: a page with a private person's name is not
  * something to offer a search engine.
+ *
+ * `first` is the part of the record sent along with the page, so the app can
+ * draw the heading and its photograph before the API answers
+ * (src/utils/servedRecord.ts). It is readable in the page's source, so the
+ * fields are named one by one and none of them holds a person's name.
  */
 export const RECORDS = {
   league: {
     source: (id) => `/leagues/${id}`,
+    first: (league) => ({
+      ...parent(league),
+      ...only(league, 'description'),
+      seasons: (league.seasons ?? []).map((season) =>
+        only(season, 'id', 'name', 'path', 'startDate', 'endDate', 'status', 'visibility', 'archivedAt', 'archivedGames', 'registrationOpen', '_count')),
+    }),
     describe(league, text) {
       const name = clean(league.name)
       const seasons = newestFirst(league.seasons ?? [])
@@ -106,6 +122,11 @@ export const RECORDS = {
 
   season: {
     source: (id) => `/seasons/${id}`,
+    first: (season) => ({
+      ...only(season, 'id', 'name', 'path', 'startDate', 'endDate', 'status', 'visibility', 'archivedAt', 'archivedGames'),
+      league: parent(season.league),
+      _count: { games: 0, ...season._count, teams: season.teams?.length ?? 0 },
+    }),
     describe(season, text, language) {
       const { league } = season
       const name = under(league?.name, season.name)
@@ -174,6 +195,12 @@ export const RECORDS = {
 
   series: {
     source: (id) => `/tournaments/series/${id}`,
+    first: (series) => ({
+      ...parent(series),
+      ...only(series, 'description'),
+      tournaments: (series.tournaments ?? []).map((tournament) =>
+        only(tournament, 'id', 'name', 'path', 'year', 'status', 'location', 'registrationOpen', '_count')),
+    }),
     describe(series, text) {
       const name = clean(series.name)
       const tournaments = newestFirst(series.tournaments ?? [])
@@ -193,6 +220,11 @@ export const RECORDS = {
 
   tournament: {
     source: (id) => `/tournaments/${id}`,
+    first: (tournament) => ({
+      ...only(tournament, 'id', 'name', 'path', 'status', 'startDate', 'endDate', 'location', 'branding'),
+      series: parent(tournament.series),
+      _count: { teams: tournament.teams?.length ?? 0, games: tournament.games?.length ?? 0 },
+    }),
     describe(tournament, text, language) {
       const { series } = tournament
       const name = under(series?.name, tournament.name)

@@ -12,6 +12,17 @@ import de from './src/i18n/locales/de.json'
 
 const LOCALES: Record<string, typeof en> = { cs, en, sk, pl, de } as never
 
+/** The page of each kind of record (seoRecords.mjs), as src/App.tsx loads it. */
+const RECORD_PAGES = {
+  league: 'LeagueDetail/index.ts',
+  season: 'SeasonDetail/index.ts',
+  team: 'TeamDetail/index.ts',
+  game: 'GameDetail/Screen.tsx',
+  series: 'Tournaments/SeriesDetail.tsx',
+  tournament: 'TournamentDetail/index.ts',
+  tournamentGame: 'TournamentGameDetail/Screen.tsx',
+}
+
 /** count_one, count_few, ... as { one, few, ... }. */
 const forms = (texts: object) => Object.fromEntries(
   Object.entries(texts).filter(([key]) => key.startsWith('count_')).map(([key, text]) => [key.slice('count_'.length), text])
@@ -20,7 +31,9 @@ const forms = (texts: object) => Object.fromEntries(
 /**
  * Hands the web server what it writes into the pages, as dist/seo.json: the
  * texts for search engines (src/i18n/seo.ts), the few names they share with the
- * app, the titles of the help articles, and the photographs behind the headings.
+ * app, the titles of the help articles, the photographs behind the headings,
+ * and the files with the code of each record's page, which the browser would
+ * otherwise find only once the app runs.
  */
 export function seoTexts(): Plugin {
   return {
@@ -54,8 +67,22 @@ export function seoTexts(): Plugin {
           })),
         }]
       }))
+      const withImports = (name: string, seen = new Set<string>()): Set<string> => {
+        const file = files.find((file) => file.fileName === name)
+        if (file && !seen.has(name)) {
+          seen.add(name)
+          file.imports.forEach((other) => withImports(other, seen))
+        }
+        return seen
+      }
+      const app = withImports(files.find((file) => file.facadeModuleId?.endsWith('/index.html'))?.fileName ?? '')
+      const code = Object.fromEntries(Object.entries(RECORD_PAGES).map(([kind, page]) => {
+        const file = files.find((file) => file.facadeModuleId?.endsWith(`/src/pages/${page}`))
+        if (!file) this.error(`No code found for src/pages/${page}`)
+        return [kind, [...withImports(file.fileName)].filter((name) => !app.has(name))]
+      }))
       const articles = PUBLISHED.map((article) => article.slug)
-      this.emitFile({ type: 'asset', fileName: 'seo.json', source: JSON.stringify({ pages: PAGES, localized: LOCALIZED, articles, firstArticle: DEFAULT_SLUG, heroes: HERO_BY_SPORT, texts }) })
+      this.emitFile({ type: 'asset', fileName: 'seo.json', source: JSON.stringify({ pages: PAGES, localized: LOCALIZED, articles, firstArticle: DEFAULT_SLUG, heroes: HERO_BY_SPORT, code, texts }) })
     },
   }
 }
