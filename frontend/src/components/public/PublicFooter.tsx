@@ -85,7 +85,7 @@ export default function PublicFooter() {
 					{COMPANY.email && <a href={`mailto:${COMPANY.email}`} className="hover:text-white">{COMPANY.email}</a>}
 					{COMPANY.phone && <a href={phoneHref(COMPANY.phone)} className="hover:text-white">{COMPANY.phone}</a>}
 				</div>
-				<div className="flex flex-col gap-2 text-xs text-white/45 sm:flex-row sm:items-center">
+				<div className="flex flex-col gap-2 text-xs text-white/60 sm:flex-row sm:items-center">
 					<span className="flex-1">© {new Date().getFullYear()} {t('landing.footer')}</span>
 					<span className="flex flex-wrap gap-3">
 						<Link to={localizedPath('company', i18n.language)} className="self-start hover:text-white/80">
