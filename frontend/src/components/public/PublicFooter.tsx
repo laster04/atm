@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useSwitchLanguage } from '@/hooks/useSwitchLanguage';
 import { menuLanguages } from '@/i18n/languages';
 import { localizedPath, translatedPath } from '@/i18n/localized';
-import logoImage from '@/assets/logo-full.png';
+import logoImage from '@/assets/logo.webp';
 import { openCookieSettings } from '@/components/CookieConsent';
 
 const COLUMNS = [
@@ -60,6 +60,8 @@ export default function PublicFooter() {
 					<img
 						src={logoImage}
 						alt="ATM"
+						width={60}
+						height={36}
 						className="h-9 w-auto self-start"
 						style={{ filter: 'brightness(0) invert(1)' }}
 					/>
@@ -67,7 +69,7 @@ export default function PublicFooter() {
 					</div>
 					{columns.map((column) => (
 						<div key={column.key} className="flex flex-col gap-2.5">
-							<div className="text-[11px] font-bold uppercase tracking-wider text-white/45">
+							<div className="text-[11px] font-bold uppercase tracking-wider text-white/60">
 								{t(column.key)}
 							</div>
 							{column.links.map((link) => (

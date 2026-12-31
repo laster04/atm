@@ -18,7 +18,9 @@ export default function PublicLayout() {
 		<LightChromeContext.Provider value={setLight}>
 			<div className="flex min-h-screen flex-col bg-background">
 				{!light && <PublicHeader />}
-				<main className="flex-1">
+				{/* A screen tall even while the page loads: the footer would otherwise
+				    show up first and jump away once the content arrives. */}
+				<main className="min-h-screen">
 					<ErrorBoundary>
 						<Suspense fallback={<PageLoading />}>
 							<Outlet />

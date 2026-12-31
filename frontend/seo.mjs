@@ -65,11 +65,25 @@ const NOINDEX = '<meta name="robots" content="noindex" data-seo />'
 const hidden = (html) => html.replace('</head>', () => `  ${NOINDEX}\n  </head>`)
 
 /**
+ * The photograph behind the page's heading, asked for early: it is the largest
+ * thing on the page and the app would find it only once it runs. The app's own
+ * files still go first; giving the photograph priority only slowed them. `sport` is null
+ * on a page about no sport in particular, and missing where there is no
+ * photograph. The widths are those of the app (components/public/PublicHero.tsx).
+ */
+function heroLinks({ sport }, heroes) {
+  const name = sport === undefined ? undefined : heroes[sport ?? 'HOCKEY']
+  if (!name) return []
+  const link = (file, media) => `<link rel="preload" as="image" type="image/webp" href="/images/hero/${file}.webp" media="${media}" />`
+  return [link(`${name}-sm`, '(max-width: 640px)'), link(name, '(min-width: 640.02px)')]
+}
+
+/**
  * The page with its title and the rest written in. The app removes everything
  * marked data-seo once the visitor moves on, and keeps the title until then
  * (src/utils/servedPage.ts).
  */
-function written(html, head, { path, language, text, site, negotiated }) {
+function written(html, head, { path, language, text, site, heroes, negotiated }) {
   const address = `${site}${path}`
   const title = `${head.title} | ATM`
   const image = head.image && /^https:\/\//.test(head.image) ? head.image : `${site}/logo-full.png`
@@ -86,6 +100,7 @@ function written(html, head, { path, language, text, site, negotiated }) {
   const meta = (attribute, key, value) => `<meta ${attribute}="${key}" content="${escapeHtml(value)}" data-seo />`
   const tags = [
     ...(text.file ? [`<link rel="modulepreload" crossorigin href="/${text.file}" />`] : []),
+    ...heroLinks(head, heroes),
     meta('name', 'description', head.description),
     ...(head.indexed === false ? [NOINDEX] : []),
     `<link rel="canonical" href="${escapeHtml(address)}" data-seo />`,
@@ -109,6 +124,8 @@ function written(html, head, { path, language, text, site, negotiated }) {
     .replace('<div id="root"></div>', (root) => `${root}\n    ${plain}`)
 }
 
+const WITHOUT_HERO = ['login', 'register']
+
 /** The pages that are the same for everyone, and the help articles. */
 function fixedPages({ pages, localized, articles, firstArticle, texts, site }) {
   const sections = ['/leagues', '/seasons', '/teams', '/games', '/tournaments', '/stats', '/docs', '/about', '/contact']
@@ -131,7 +148,7 @@ function fixedPages({ pages, localized, articles, firstArticle, texts, site }) {
     return {
       path: pathname,
       head: {
-        title, description, heading: title, name: text.nav[key], home, crumbs: isHome ? null : [],
+        title, description, heading: title, sport: null, name: text.nav[key], home, crumbs: isHome ? null : [],
         // For everyone else: the address that follows the visitor, or English.
         languages: { ...paths, 'x-default': isHome ? '/' : paths.en },
         links: [...others, ...(isHome ? sections.map((path) => ({ path, name: text.nav[path.slice(1)] })) : [])],
@@ -149,7 +166,7 @@ function fixedPages({ pages, localized, articles, firstArticle, texts, site }) {
     const key = Object.hasOwn(pages, pathname) ? pages[pathname] : null
     if (key) {
       const { title, description } = text.pages[key]
-      return { path: pathname, head: { title, description, heading: title, name: text.nav[key], crumbs: [] } }
+      return { path: pathname, head: { title, description, heading: title, sport: WITHOUT_HERO.includes(key) ? undefined : null, name: text.nav[key], crumbs: [] } }
     }
     const slug = pathname === '/docs' ? firstArticle : /^\/docs\/([^/]+)$/.exec(pathname)?.[1]
     if (!slug || !articles.includes(slug)) return null
@@ -158,7 +175,7 @@ function fixedPages({ pages, localized, articles, firstArticle, texts, site }) {
       // /docs opens the first article, so that is where it belongs.
       path: `/docs/${slug}`,
       head: {
-        title: fill(text.docsTitle, { title: article.title }), description: article.summary, heading: article.title,
+        title: fill(text.docsTitle, { title: article.title }), description: article.summary, heading: article.title, sport: null,
         crumbs: [{ name: text.nav.docs, path: '/docs' }],
         links: articles.filter((other) => other !== slug).map((other) => ({ path: `/docs/${other}`, name: text.docs[other].title })),
       },
@@ -196,7 +213,7 @@ function remembering(load, { freshMs, keep, stale = false }) {
  * redirect to. `seo` is dist/seo.json, written by seoTexts.ts.
  */
 export function pageServer({ html, seo, api, site }) {
-  const { texts } = seo
+  const { texts, heroes } = seo
   const languages = Object.keys(texts)
   const fixed = fixedPages({ ...seo, site })
   const missing = { status: 404, html: hidden(html) }
@@ -223,7 +240,7 @@ export function pageServer({ html, seo, api, site }) {
 
   const visitor = (request, written) => {
     const language = written ?? languageFor(request, texts)
-    return { language, text: texts[language], site, negotiated: !written && asksForLanguage(request) }
+    return { language, text: texts[language], site, heroes, negotiated: !written && asksForLanguage(request) }
   }
 
   const recordPage = async (address, pathname, request) => {

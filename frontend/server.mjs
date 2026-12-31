@@ -85,6 +85,8 @@ function sendPage(res, status, html) {
 function pathnameOf(req) {
   // Several leading slashes would read the first part as a host name.
   req.url = (req.url ?? '/').replace(/^[/\\]+/, '/')
+  // E-mails sent before January 2027 have their logo at this address.
+  if (req.url === '/assets/logo-full-CODeYc4u.png') req.url = '/logo-full.png'
   try {
     return new URL(req.url, 'http://localhost').pathname
   } catch {
