@@ -1,5 +1,26 @@
 @import '../style/theme.css';
 
+/* Inter 4.001 (SIL Open Font License, assets/fonts/OFL.txt), served from here so
+   that no page waits for Google and Google learns nothing about the visitors.
+   One file covers weights 400-800. The first has the letters of our languages;
+   a browser fetches the second only for a page with others (Cyrillic, Greek,
+   Vietnamese), which can come with a player's name. */
+@font-face {
+  font-family: Inter;
+  src: url('./assets/fonts/inter.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-017F, U+0218-021B, U+2010-2027, U+202F-203A, U+2044, U+20AC, U+2116, U+2122, U+2190-2199, U+2212, U+2215, U+2264-2265, U+FFFD;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url('./assets/fonts/inter-more.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0180-0217, U+021C-02FF, U+0300-036F, U+0370-03FF, U+0400-052F, U+1C80-1C8A, U+1D00-1DBF, U+1E00-1FFF, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+2DE0-2DFF, U+A640-A69F, U+A720-A7FF, U+FE2E-FE2F;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

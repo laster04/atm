@@ -69,23 +69,16 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2,webp}'],
+        // Fetched when a page needs them: the letters few pages have, the
+        // photographs, and the logo for link previews and e-mails.
+        globIgnores: ['**/inter-more-*.woff2', 'images/**', 'logo-full.png'],
         navigateFallback: '/index.html',
         // The sitemaps and robots.txt are for crawlers; a browser opening one
         // should get the file, not the app shell.
         // The widget runs inside other websites and must never be answered with the app shell.
         navigateFallbackDenylist: [/^\/api\//, /^\/sitemap[\w-]*\.xml$/, /^\/robots\.txt$/, /^\/embed[/.]/],
         cleanupOutdatedCaches: true,
-        runtimeCaching: [
-          {
-            urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/,
-            handler: 'StaleWhileRevalidate',
-            options: {
-              cacheName: 'google-fonts',
-              expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 365 },
-            },
-          },
-        ],
       },
     }),
     // After VitePWA: it takes back out of the widget's page what VitePWA added.

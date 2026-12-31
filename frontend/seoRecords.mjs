@@ -79,7 +79,8 @@ const gameHead = (game, competition, text) => {
 /**
  * By kind of record: where the API keeps it, and what its page says in one
  * language. `crumbs` lead to the page, the page itself left out; `links` are
- * for readers that do not run the app; `indexed: false` keeps it out of search
+ * for readers that do not run the app; `sport` picks the photograph behind the
+ * heading (seo.mjs); `indexed: false` keeps it out of search
  * results. A player has none: a page with a private person's name is not
  * something to offer a search engine.
  */
@@ -95,6 +96,7 @@ export const RECORDS = {
         title: fill(text.league.title, { name }),
         description: sentences(description, listed(description, text.league.seasons, 'seasons', seasons.map((season) => season.name))),
         image: league.logo,
+        sport: league.sportType ?? null,
         crumbs: [{ name: text.nav.leagues, path: '/leagues' }],
         links: seasons.map((season) => link('season', season, under(name, season.name))),
         indexed: isPublic(league.visibility),
@@ -123,6 +125,7 @@ export const RECORDS = {
         title: fill(text.season.title, { name }),
         description: sentences(description, listed(description, text.season.playing, 'teams', named.map((team) => team.name))),
         image: league?.logo,
+        sport: league?.sportType ?? null,
         crumbs: [league ? link('league', league) : { name: text.nav.seasons, path: '/seasons' }],
         name: season.name,
         links: named.map((team) => link('team', team)),
@@ -180,6 +183,7 @@ export const RECORDS = {
         title: fill(text.series.title, { name }),
         description: sentences(description, listed(description, text.series.editions, 'tournaments', tournaments.map((tournament) => tournament.name))),
         image: series.logo,
+        sport: series.sportType ?? null,
         crumbs: [{ name: text.nav.tournaments, path: '/tournaments' }],
         links: tournaments.map((tournament) => link('tournament', tournament, under(name, tournament.name))),
         indexed: isPublic(series.visibility),
@@ -207,6 +211,7 @@ export const RECORDS = {
         title: fill(text.tournament.title, { name }),
         description: sentences(description, listed(description, text.tournament.playing, 'teams', named.map((team) => team.name))),
         image: series?.logo,
+        sport: series?.sportType ?? null,
         crumbs: [series ? link('series', series) : { name: text.nav.tournaments, path: '/tournaments' }],
         name: tournament.name,
         links: [],

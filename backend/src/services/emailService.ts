@@ -84,7 +84,7 @@ class EmailService {
   }
 
   private getLogoUrl(): string {
-    return `${this.getAppUrl()}/assets/logo-full-CODeYc4u.png`;
+    return `${this.getAppUrl()}/logo-full.png`;
   }
 
   private p(text: string, opts: { mb?: number; size?: number; color?: string; weight?: number } = {}): string {

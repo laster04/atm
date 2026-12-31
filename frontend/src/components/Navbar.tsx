@@ -15,7 +15,7 @@ import {
 import { LogOut, UserCircle } from "lucide-react";
 import { Badge } from "./base/badge";
 import { Role } from "@types";
-import logoImage from '../assets/logo-full.png';
+import logoImage from '../assets/logo.webp';
 
 export default function Navbar() {
 	const { user, logout } = useAuth();
@@ -55,7 +55,7 @@ export default function Navbar() {
 
 						<Link to="/dashboard">
 						<div className="flex items-center gap-4">
-							<img src={logoImage} alt="ATM - Amateur Team Manager" className="h-10" />
+							<img src={logoImage} alt="ATM - Amateur Team Manager" width={67} height={40} className="h-10 w-auto" />
 							<div className="hidden sm:block border-l pl-4">
 								<h1 className="text-sm sm:text-xl font-medium ">
 									ATM - Amateur Team Manager

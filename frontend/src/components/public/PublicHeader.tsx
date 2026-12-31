@@ -15,7 +15,7 @@ import {
 	DropdownMenuTrigger
 } from '@components/base/dropdown-menu';
 import SearchBox from './SearchBox';
-import logoImage from '@/assets/logo-full.png';
+import logoImage from '@/assets/logo.webp';
 
 /** The competition entries live behind one menu; the rest are flat links. */
 const COMPETITIONS = [
@@ -74,7 +74,7 @@ export default function PublicHeader({ variant = 'solid' }: PublicHeaderProps) {
 		>
 			<div className="mx-auto flex h-[68px] max-w-[1600px] items-center gap-6 px-4 py-3 sm:px-8">
 				<Link to={localizedPath('home', i18n.language)} className="shrink-0">
-					<img src={logoImage} alt="ATM" className="h-8 w-auto sm:h-9" />
+					<img src={logoImage} alt="ATM" width={60} height={36} className="h-8 w-auto sm:h-9" />
 				</Link>
 
 				<nav className="hidden flex-1 items-center gap-1 lg:flex">
