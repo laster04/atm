@@ -108,6 +108,10 @@ export const SEO: Record<'cs' | 'en' | 'sk' | 'pl' | 'de', SeoTexts> = {
 				title: 'Kontakt – dotazy, problémy a nápady',
 				description: 'Napište nám dotaz, nahlaste problém nebo pošlete nápad. Odpovíme e-mailem.',
 			},
+			company: {
+				title: 'Provozovatel ATM – kontaktní a firemní údaje',
+				description: 'Kdo provozuje ATM: název firmy, sídlo, IČO a kontakt. Jak fungují platby, reklamace a odstoupení od smlouvy.',
+			},
 			privacy: {
 				title: 'Ochrana osobních údajů',
 				description: 'Jaké osobní údaje ATM zpracovává, proč, jak dlouho a jaká máte práva.',
@@ -213,6 +217,10 @@ export const SEO: Record<'cs' | 'en' | 'sk' | 'pl' | 'de', SeoTexts> = {
 			contact: {
 				title: 'Contact – questions, problems and ideas',
 				description: 'Ask a question, report a problem or send us an idea. We answer by e-mail.',
+			},
+			company: {
+				title: 'Company details and contact',
+				description: 'Who runs ATM: company name, address, company ID and contact. How payments, complaints and withdrawal work.',
 			},
 			privacy: {
 				title: 'Privacy policy',
@@ -320,6 +328,10 @@ export const SEO: Record<'cs' | 'en' | 'sk' | 'pl' | 'de', SeoTexts> = {
 				title: 'Kontakt – otázky, problémy a nápady',
 				description: 'Napíšte nám otázku, nahláste problém alebo pošlite nápad. Odpovieme e-mailom.',
 			},
+			company: {
+				title: 'Prevádzkovateľ ATM – kontaktné a firemné údaje',
+				description: 'Kto prevádzkuje ATM: názov firmy, sídlo, IČO a kontakt. Ako fungujú platby, reklamácie a odstúpenie od zmluvy.',
+			},
 			privacy: {
 				title: 'Ochrana osobných údajov',
 				description: 'Aké osobné údaje ATM spracúva, prečo, ako dlho a aké máte práva.',
@@ -426,6 +438,10 @@ export const SEO: Record<'cs' | 'en' | 'sk' | 'pl' | 'de', SeoTexts> = {
 				title: 'Kontakt – pytania, problemy i pomysły',
 				description: 'Zadaj pytanie, zgłoś problem lub wyślij pomysł. Odpowiemy e-mailem.',
 			},
+			company: {
+				title: 'Dane firmy i kontakt',
+				description: 'Kto prowadzi ATM: nazwa firmy, siedziba, numer IČO i kontakt. Jak działają płatności, reklamacje i odstąpienie od umowy.',
+			},
 			privacy: {
 				title: 'Ochrona danych osobowych',
 				description: 'Jakie dane osobowe przetwarza ATM, dlaczego, jak długo i jakie masz prawa.',
@@ -531,6 +547,10 @@ export const SEO: Record<'cs' | 'en' | 'sk' | 'pl' | 'de', SeoTexts> = {
 			contact: {
 				title: 'Kontakt – Fragen, Probleme und Ideen',
 				description: 'Stell uns eine Frage, melde ein Problem oder schick uns eine Idee. Wir antworten per E-Mail.',
+			},
+			company: {
+				title: 'Impressum – Angaben zum Betreiber und Kontakt',
+				description: 'Wer ATM betreibt: Firma, Anschrift, Registereintrag und Kontakt. So funktionieren Zahlungen, Reklamationen und Widerruf.',
 			},
 			privacy: {
 				title: 'Datenschutzerklärung',

@@ -4617,5 +4617,43 @@
         "text": "Leg es an, füge die Teams hinzu und sieh dir den Spielplan an, bevor du ihn verschickst."
       }
     }
+  },
+  "company": {
+    "nav": "Impressum",
+    "title": "Impressum",
+    "subtitle": "Wer ATM betreibt, wie du uns erreichst und wie Zahlungen und Reklamationen funktionieren.",
+    "detailsTitle": "Angaben zum Unternehmen",
+    "write": "Schreib uns",
+    "country": "Tschechische Republik",
+    "registerEntry": "Handelsregister beim Kreisgericht in České Budějovice, Abteilung C, Einlage 36120",
+    "fields": {
+      "operator": "Betreiber",
+      "address": "Sitz",
+      "director": "Geschäftsführer",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "ico": "Unternehmensnummer (IČO)",
+      "dic": "USt-IdNr.",
+      "register": "Registereintrag"
+    },
+    "paymentsTitle": "Zahlungen und Reklamationen",
+    "payments": {
+      "prices": {
+        "title": "Preise",
+        "text": "Die Preise der kostenpflichtigen Pläne stehen in der <pricing>Preisliste</pricing>. Es sind Endpreise inklusive MwSt., in tschechischen Kronen oder Euro."
+      },
+      "delivery": {
+        "title": "Lieferung",
+        "text": "Ein kostenpflichtiger Plan ist eine elektronische Leistung. Er beginnt nach dem Zahlungseingang. Es wird nichts verschickt, und es fallen keine Lieferkosten an."
+      },
+      "complaints": {
+        "title": "Reklamationen",
+        "text": "Funktioniert eine bezahlte Leistung nicht richtig, <contact>schreib uns</contact>. Nenne die Liga oder das Turnier, die Zahlungsreferenz, was nicht funktioniert, und eine E-Mail-Adresse für unsere Antwort. Reklamationen bearbeiten wir innerhalb von 30 Tagen."
+      },
+      "withdrawal": {
+        "title": "Widerruf",
+        "text": "Verbraucher können den Vertrag innerhalb von 14 Tagen ohne Angabe von Gründen widerrufen. Einzelheiten und Ausnahmen stehen in den <terms>Nutzungsbedingungen</terms>."
+      }
+    }
   }
 }

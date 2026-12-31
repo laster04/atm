@@ -5,6 +5,7 @@ import { menuLanguages } from '@/i18n/languages';
 import { localizedPath, translatedPath } from '@/i18n/localized';
 import logoImage from '@/assets/logo-full.png';
 import { openCookieSettings } from '@/components/CookieConsent';
+import { COMPANY, phoneHref } from '@/content/company';
 
 const COLUMNS = [
 	{
@@ -78,9 +79,18 @@ export default function PublicFooter() {
 						</div>
 					))}
 				</div>
-				<div className="flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-white/45 sm:flex-row sm:items-center">
+				<div className="flex flex-col gap-x-4 gap-y-1 border-t border-white/10 pt-6 text-[13px] text-white/80 sm:flex-row sm:flex-wrap">
+					<span>{COMPANY.name}, {t('company.fields.ico')} {COMPANY.ico}</span>
+					<span>{COMPANY.street}, {COMPANY.city}</span>
+					{COMPANY.email && <a href={`mailto:${COMPANY.email}`} className="hover:text-white">{COMPANY.email}</a>}
+					{COMPANY.phone && <a href={phoneHref(COMPANY.phone)} className="hover:text-white">{COMPANY.phone}</a>}
+				</div>
+				<div className="flex flex-col gap-2 text-xs text-white/45 sm:flex-row sm:items-center">
 					<span className="flex-1">© {new Date().getFullYear()} {t('landing.footer')}</span>
 					<span className="flex flex-wrap gap-3">
+						<Link to={localizedPath('company', i18n.language)} className="self-start hover:text-white/80">
+							{t('company.nav')}
+						</Link>
 						<Link to="/privacy" className="self-start hover:text-white/80">
 							{t('privacy.footerLink')}
 						</Link>

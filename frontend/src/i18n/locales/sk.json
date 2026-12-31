@@ -4750,5 +4750,43 @@
         "text": "Založte ho, pridajte tímy a pozrite sa na rozpis skôr, než ho niekomu pošlete."
       }
     }
+  },
+  "company": {
+    "nav": "Prevádzkovateľ",
+    "title": "Prevádzkovateľ a firemné údaje",
+    "subtitle": "Kto ATM prevádzkuje, ako nás zastihnete a ako fungujú platby a reklamácie.",
+    "detailsTitle": "Firemné údaje",
+    "write": "Napísať nám",
+    "country": "Česká republika",
+    "registerEntry": "Obchodný register vedený Krajským súdom v Českých Budějoviciach, oddiel C, vložka 36120",
+    "fields": {
+      "operator": "Prevádzkovateľ",
+      "address": "Sídlo",
+      "director": "Konateľ",
+      "email": "E-mail",
+      "phone": "Telefón",
+      "ico": "IČO",
+      "dic": "DIČ",
+      "register": "Zápis v registri"
+    },
+    "paymentsTitle": "Platby a reklamácie",
+    "payments": {
+      "prices": {
+        "title": "Ceny",
+        "text": "Ceny platených plánov nájdete v <pricing>cenníku</pricing>. Sú konečné, vrátane DPH, v českých korunách alebo eurách."
+      },
+      "delivery": {
+        "title": "Dodanie",
+        "text": "Platený plán je elektronická služba. Začne platiť po prijatí platby, nič neposielame a za dodanie nič neplatíte."
+      },
+      "complaints": {
+        "title": "Reklamácie",
+        "text": "Keď zaplatená služba nefunguje, ako má, <contact>napíšte nám</contact>. Uveďte ligu alebo turnaj, variabilný symbol platby, čo nefunguje, a e-mail, na ktorý vám odpovieme. Reklamáciu vybavíme do 30 dní."
+      },
+      "withdrawal": {
+        "title": "Odstúpenie od zmluvy",
+        "text": "Spotrebiteľ môže od zmluvy odstúpiť do 14 dní bez udania dôvodu. Podrobnosti a výnimky sú v <terms>obchodných podmienkach</terms>."
+      }
+    }
   }
 }
