@@ -154,6 +154,10 @@ describe('importing into a season', () => {
   const send = (path: string, file: Buffer, token = owner, name = 'program.xlsx') =>
     request(app).post(`/api/seasons/${seasonId}/${path}`).set(auth(token)).attach('file', file, name);
 
+  const calendar = async (gameId: string) => (await prisma.teamEvent.findMany({
+    where: { gameId }, include: { team: { select: { name: true } } },
+  })).map((e) => `${e.team.name}: ${e.title}, ${e.startsAt.toISOString()}, ${e.location}`).sort();
+
   it('previews without changing anything, and only for the season manager', async () => {
     expect((await send('schedule-import/preview', program(), stranger)).status).toBe(403);
     const res = await send('schedule-import/preview', program());
@@ -174,6 +178,14 @@ describe('importing into a season', () => {
     const games = await prisma.game.findMany({ where: { seasonId }, include: { homeTeam: true, awayTeam: true }, orderBy: { date: 'asc' } });
     expect(games.map((g) => `${g.round} ${g.homeTeam.name}-${g.awayTeam.name}`)).toEqual(['4 Volejbal Alfa-tj beta', '5 tj beta-SK Gama', '5 SK Gama-Volejbal Alfa']);
     expect(await prisma.seasonTeam.count({ where: { seasonId } })).toBe(3);
+    // Both teams find each game in their calendar, as when it is entered by hand.
+    expect(await calendar(games[0].id)).toEqual([
+      'tj beta: Volejbal Alfa - tj beta, 2026-11-23T18:30:00.000Z, Hala A',
+      'Volejbal Alfa: Volejbal Alfa - tj beta, 2026-11-23T18:30:00.000Z, Hala A',
+    ].sort());
+    expect(await prisma.teamEvent.count({ where: { game: { seasonId } } })).toBe(6);
+    // One team writes its own place; the program must not overwrite it.
+    await prisma.teamEvent.updateMany({ where: { gameId: games[1].id, team: { name: 'SK Gama' } }, data: { location: 'Hala B, back door' } });
 
     // Round 4 is played; the program moves it and round 5's first game.
     await prisma.game.update({ where: { id: games[0].id }, data: { status: 'COMPLETED', homeScore: 3, awayScore: 1 } });
@@ -193,6 +205,10 @@ describe('importing into a season', () => {
     const after = await prisma.game.findUniqueOrThrow({ where: { id: games[1].id } });
     expect(after.date?.toISOString()).toBe('2026-12-04T17:00:00.000Z');
     expect(after.location).toBe('Hala C');
+    expect(await calendar(after.id)).toEqual([
+      'SK Gama: tj beta - SK Gama, 2026-12-04T17:00:00.000Z, Hala B, back door',
+      'tj beta: tj beta - SK Gama, 2026-12-04T17:00:00.000Z, Hala C',
+    ]);
     expect((await prisma.game.findUniqueOrThrow({ where: { id: games[0].id } })).date?.toISOString()).toBe(games[0].date?.toISOString());
     expect(await prisma.auditLog.count({ where: { entityType: 'Season', entityId: seasonId } })).toBe(2);
   });
@@ -218,6 +234,8 @@ describe('importing into a season', () => {
     expect(game.periodScores).toEqual([{ home: 25, away: 20 }, { home: 20, away: 25 }, { home: 25, away: 20 }, { home: 20, away: 25 }, { home: 15, away: 13 }]);
     const created = await prisma.game.findFirstOrThrow({ where: { seasonId, round: 6, homeTeam: { name: 'tj beta' } } });
     expect(created).toMatchObject({ status: 'COMPLETED', homeScore: 3, awayScore: 0 });
+    // Already played when it arrived: nothing to turn up to.
+    expect(await calendar(created.id)).toEqual([]);
     // The table counts them: Gama won 3:2, Beta 3:0 against Alfa.
     const standings = await request(app).get(`/api/seasons/${seasonId}/standings`).set(auth(owner));
     expect(standings.status).toBe(200);

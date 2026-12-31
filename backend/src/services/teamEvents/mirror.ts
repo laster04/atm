@@ -1,4 +1,4 @@
-import prisma from '../../config/database.js';
+import prisma, { type DbClient } from '../../config/database.js';
 
 /**
  * Keeps each side's calendar in step with a league fixture.
@@ -12,8 +12,8 @@ import prisma from '../../config/database.js';
  * The event is a mirror, never the fixture itself: the season still owns its
  * schedule, and a player sees one list instead of two.
  */
-export const syncFixtureEvents = async (gameId: string): Promise<void> => {
-  const game = await prisma.game.findUnique({
+export const syncFixtureEvents = async (gameId: string, db: DbClient = prisma): Promise<void> => {
+  const game = await db.game.findUnique({
     where: { id: gameId },
     select: {
       id: true,
@@ -32,7 +32,7 @@ export const syncFixtureEvents = async (gameId: string): Promise<void> => {
   // Removing the mirror drops the answers with it, which is the point: nobody
   // should still be marked as attending a game that is no longer happening.
   if (!game.date || game.status === 'CANCELLED') {
-    await prisma.teamEvent.deleteMany({ where: { gameId } });
+    await db.teamEvent.deleteMany({ where: { gameId } });
     return;
   }
 
@@ -41,7 +41,7 @@ export const syncFixtureEvents = async (gameId: string): Promise<void> => {
   const title = `${game.homeTeam.name} - ${game.awayTeam.name}`;
 
   for (const teamId of [game.homeTeamId, game.awayTeamId]) {
-    await prisma.teamEvent.upsert({
+    await db.teamEvent.upsert({
       where: { teamId_gameId: { teamId, gameId } },
       create: {
         teamId,
@@ -59,4 +59,17 @@ export const syncFixtureEvents = async (gameId: string): Promise<void> => {
       },
     });
   }
+};
+
+/** The calendars follow a fixture to its new place too, except where a team corrected its own copy. */
+export const moveFixtureEvents = async (
+  game: { id: string; location: string | null },
+  previousLocation: string | null,
+  db: DbClient = prisma
+): Promise<void> => {
+  if (game.location === previousLocation) return;
+  await db.teamEvent.updateMany({
+    where: { gameId: game.id, location: previousLocation },
+    data: { location: game.location },
+  });
 };
