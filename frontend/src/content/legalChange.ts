@@ -11,7 +11,7 @@
  * Set `from` to a day at least one month after the deployment, never earlier.
  * Once it has passed, the texts can be moved into the sections and this emptied.
  */
-export const LEGAL_CHANGE_FROM: string | undefined = undefined; // 'YYYY-MM-DD'
+export const LEGAL_CHANGE_FROM: string | undefined = '2027-02-10'; // 'YYYY-MM-DD'
 
 export interface LegalEdit {
 	/** The text's name in `<ns>.change.texts`. */
