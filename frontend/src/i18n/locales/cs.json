@@ -5,15 +5,15 @@
     "loadFailed": "Stránku se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.",
     "cancel": "Zrušit",
     "delete": "Smazat",
-    "create": "Vytvorit",
+    "create": "Vytvořit",
     "edit": "Upravit",
     "save": "Uložit",
     "vs": "vs",
-    "teams": "tymu",
-    "games": "zapasu",
-    "players": "hracu",
-    "seasons": "sezon",
-    "all": "Vse",
+    "teams": "týmů",
+    "games": "zápasů",
+    "players": "hráčů",
+    "seasons": "sezón",
+    "all": "Vše",
     "close": "Zavřít",
     "name": "Jméno",
     "unknown": "Neznámý",
@@ -30,10 +30,10 @@
     "brand": "Amateur Team Manager",
     "tagline": "Správa sezón a týmů",
     "leagues": "Ligy",
-    "seasons": "Sezony",
-    "login": "Prihlasit",
+    "seasons": "Sezóny",
+    "login": "Přihlásit",
     "register": "Registrovat",
-    "logout": "Odhlasit",
+    "logout": "Odhlásit",
     "menu": "Menu",
     "toggleMenu": "Přepnout menu",
     "loggedInAs": "Přihlášen jako"
@@ -66,16 +66,16 @@
   "home": {
     "features": {
       "leagueManagement": {
-        "title": "Sprava Ligy",
-        "description": "Vytvarejte a spravujte vice sezon s tymy, hraci a rozpisy."
+        "title": "Správa ligy",
+        "description": "Vytvářejte a spravujte více sezón s týmy, hráči a rozpisy."
       },
       "autoScheduling": {
-        "title": "Automaticke Planovani",
-        "description": "Generujte rozpisy kazdy s kazdym automaticky na par kliknuti."
+        "title": "Automatické plánování",
+        "description": "Generujte rozpisy každý s každým automaticky na pár kliknutí."
       },
       "liveStandings": {
-        "title": "Zive Tabulky",
-        "description": "Sledujte tabulky v realnem case s pridavanim vysledku zapasu."
+        "title": "Živé tabulky",
+        "description": "Sledujte tabulky v reálném čase s přidáváním výsledků zápasů."
       }
     },
     "viewAllSeasons": "Zobrazit všechny sezóny",
@@ -175,16 +175,16 @@
   "auth": {
     "tooManyAttempts": "Příliš mnoho pokusů. Zkuste to znovu za {{minutes}} minut.",
     "login": {
-      "title": "Prihlaseni",
+      "title": "Přihlášení",
       "description": "Přihlaste se pro správu vaší sportovní sezóny",
       "email": "E-mail",
       "password": "Heslo",
-      "submit": "Prihlasit",
-      "submitting": "Prihlasuji...",
-      "noAccount": "Nemate ucet?",
+      "submit": "Přihlásit",
+      "submitting": "Přihlašuji...",
+      "noAccount": "Nemáte účet?",
       "registerLink": "Registrovat",
       "forgotPassword": "Zapomenuté heslo?",
-      "failed": "Prihlaseni selhalo"
+      "failed": "Přihlášení selhalo"
     },
     "google": {
       "or": "nebo",
@@ -222,32 +222,32 @@
     },
     "register": {
       "title": "Registrace",
-      "name": "Jmeno",
+      "name": "Jméno",
       "email": "E-mail",
       "password": "Heslo",
-      "confirmPassword": "Potvrzeni hesla",
+      "confirmPassword": "Potvrzení hesla",
       "submit": "Registrovat",
       "submitting": "Registruji...",
-      "hasAccount": "Uz mate ucet?",
-      "loginLink": "Prihlasit",
-      "passwordMismatch": "Hesla se neshoduji",
-      "passwordTooShort": "Heslo musi mit alespon 6 znaku",
+      "hasAccount": "Už máte účet?",
+      "loginLink": "Přihlásit",
+      "passwordMismatch": "Hesla se neshodují",
+      "passwordTooShort": "Heslo musí mít alespoň 6 znaků",
       "failed": "Registrace selhala",
-      "success": "Registrace uspesna!",
-      "checkEmail": "Poslali jsme aktivacni odkaz na:",
-      "activationNote": "Zkontrolujte svuj e-mail a kliknete na aktivacni odkaz pro dokonceni registrace.",
+      "success": "Registrace úspěšná!",
+      "checkEmail": "Poslali jsme aktivační odkaz na:",
+      "activationNote": "Zkontrolujte svůj e-mail a klikněte na aktivační odkaz pro dokončení registrace.",
       "forApplication": "Pro přihlášku týmu si založte účet. Po aktivaci se vrátíte rovnou k přihlášce.",
       "returnNote": "Aktivační odkaz vás vrátí k formuláři přihlášky."
     },
     "activate": {
-      "title": "Aktivace uctu",
-      "activating": "Aktivuji vas ucet...",
-      "success": "Ucet aktivovan!",
-      "successMessage": "Vas ucet byl uspesne aktivovan. Nyni se muzete prihlasit.",
+      "title": "Aktivace účtu",
+      "activating": "Aktivuji váš účet...",
+      "success": "Účet aktivován!",
+      "successMessage": "Váš účet byl úspěšně aktivován. Nyní se můžete přihlásit.",
       "error": "Aktivace selhala",
-      "invalidToken": "Neplatny aktivacni odkaz",
-      "failed": "Aktivace uctu selhala",
-      "goToLogin": "Prejit na prihlaseni",
+      "invalidToken": "Neplatný aktivační odkaz",
+      "failed": "Aktivace účtu selhala",
+      "goToLogin": "Přejít na přihlášení",
       "registerAgain": "Registrovat znovu"
     }
   },
@@ -265,7 +265,7 @@
   "leagues": {
     "title": "Ligy",
     "loading": "Načítám ligy…",
-    "noLeagues": "Zadne ligy nenalezeny.",
+    "noLeagues": "Žádné ligy nenalezeny.",
     "filter": {
       "all": "Všechny sporty"
     }
@@ -273,34 +273,34 @@
   "leagueDetail": {
     "loading": "Načítám ligu…",
     "notFound": "Liga nenalezena.",
-    "seasons": "Sezony",
-    "noSeasons": "V teto lize zatim zadne sezony.",
-    "seasonsCount": "Celkem sezon"
+    "seasons": "Sezóny",
+    "noSeasons": "V této lize zatím žádné sezóny.",
+    "seasonsCount": "Celkem sezón"
   },
   "seasons": {
-    "title": "Sezony",
+    "title": "Sezóny",
     "loading": "Načítám sezony…",
-    "noSeasons": "Zadne sezony nenalezeny.",
+    "noSeasons": "Žádné sezóny nenalezeny.",
     "filter": {
-      "all": "Vse"
+      "all": "Vše"
     },
     "status": {
       "DRAFT": "KONCEPT",
-      "ACTIVE": "AKTIVNI",
-      "COMPLETED": "DOKONCENA"
+      "ACTIVE": "AKTIVNÍ",
+      "COMPLETED": "DOKONČENÁ"
     },
     "archived": "Archivováno"
   },
   "seasonDetail": {
     "loading": "Načítám sezonu…",
-    "notFound": "Sezona nenalezena.",
-    "backToSeasons": "Zpet na sezony",
+    "notFound": "Sezóna nenalezena.",
+    "backToSeasons": "Zpět na sezóny",
     "archivedNotice": "Tato sezóna je archivována. K dispozici je jen konečná tabulka a celkové statistiky hráčů — rozpis zápasů a detaily jednotlivých zápasů byly trvale odstraněny.",
     "tabs": {
       "overview": "Přehled",
       "standings": "Tabulka",
       "schedule": "Rozpis",
-      "teams": "Tymy",
+      "teams": "Týmy",
       "players": "Hráči"
     },
     "overview": {
@@ -314,9 +314,9 @@
       "avgGoalsPerGame": "Průměr gólů/zápas",
       "thisSeason": "Tato sezóna",
       "upcomingGames": "Nadcházející zápasy",
-      "topScorers": "Nejlepsi strelci",
-      "leagueLeadersDescription": "Lidri ligy v bodech",
-      "noTopScorers": "Zatim zadne zaznamenane statistiky.",
+      "topScorers": "Nejlepší střelci",
+      "leagueLeadersDescription": "Lídři ligy v bodech",
+      "noTopScorers": "Zatím žádné zaznamenané statistiky.",
       "goalsShort": "G",
       "assistsShort": "A",
       "pointsShort": "B",
@@ -326,10 +326,10 @@
       "recentResults": "Poslední výsledky"
     },
     "playersStats": {
-      "title": "Statistiky hracu",
-      "noStats": "Zatim zadne statistiky hracu.",
+      "title": "Statistiky hráčů",
+      "noStats": "Zatím žádné statistiky hráčů.",
       "rank": "#",
-      "player": "Hrac",
+      "player": "Hráč",
       "team": "Tym",
       "gamesPlayed": "Z",
       "goals": "G",
@@ -348,7 +348,7 @@
       "goalsAgainst": "OG",
       "goalDifference": "RG",
       "points": "B",
-      "noData": "Zatim zadna data v tabulce.",
+      "noData": "Zatím žádná data v tabulce.",
       "tableTitle": "Tabulka po {{count}} zápasech",
       "liveHint": "Některé výsledky se zatím nepočítají. Šipky ukazují, kde by tým stál po dohrání a potvrzení všech výsledků.",
       "liveTag": "Živě",
@@ -374,7 +374,7 @@
       }
     },
     "schedule": {
-      "noGames": "Zatim zadne naplanovanene zapasy.",
+      "noGames": "Zatím žádné naplánované zápasy.",
       "round": "Kolo {{round}}",
       "recent": "Uplynulé",
       "today": "Dnes",
@@ -393,28 +393,28 @@
       }
     },
     "teams": {
-      "noTeams": "V teto sezone zatim zadne tymy.",
-      "manager": "Manazer: {{name}}"
+      "noTeams": "V této sezóně zatím žádné týmy.",
+      "manager": "Manažer: {{name}}"
     }
   },
   "teamDetail": {
     "loading": "Načítám tým…",
-    "notFound": "Tym nenalezen.",
-    "backTo": "Zpet na {{name}}",
-    "manager": "Manazer: {{name}}",
-    "roster": "Soupiska ({{count}} hracu)",
-    "noPlayers": "Zatim zadni hraci.",
-    "addPlayer": "+ Pridat hrace",
+    "notFound": "Tým nenalezen.",
+    "backTo": "Zpět na {{name}}",
+    "manager": "Manažer: {{name}}",
+    "roster": "Soupiska ({{count}} hráčů)",
+    "noPlayers": "Zatím žádní hráči.",
+    "addPlayer": "+ Přidat hráče",
     "playerTable": {
       "number": "#",
-      "name": "Jmeno",
+      "name": "Jméno",
       "position": "Pozice",
       "actions": "Akce"
     },
     "games": {
-      "title": "Zapasy",
-      "upcoming": "NADCHAZEJICI",
-      "recentResults": "POSLEDNI VYSLEDKY",
+      "title": "Zápasy",
+      "upcoming": "NADCHÁZEJÍCÍ",
+      "recentResults": "POSLEDNÍ VÝSLEDKY",
       "noGames": "Žádné naplánované zápasy.",
       "win": "V",
       "loss": "P",
@@ -429,13 +429,13 @@
       }
     },
     "confirm": {
-      "deletePlayer": "Opravdu chcete smazat tohoto hrace?"
+      "deletePlayer": "Opravdu chcete smazat tohoto hráče?"
     },
     "modal": {
-      "addPlayer": "Pridat hrace",
-      "editPlayer": "Upravit hrace",
-      "name": "Jmeno",
-      "number": "Cislo",
+      "addPlayer": "Přidat hráče",
+      "editPlayer": "Upravit hráče",
+      "name": "Jméno",
+      "number": "Číslo",
       "position": "Pozice"
     },
     "noPosition": "Pozice neuvedena",
@@ -452,41 +452,41 @@
   },
   "playerDetail": {
     "loading": "Načítám hráče…",
-    "notFound": "Hrac nenalezen.",
-    "backTo": "Zpet na {{name}}",
+    "notFound": "Hráč nenalezen.",
+    "backTo": "Zpět na {{name}}",
     "info": {
-      "title": "Informace o hraci",
-      "name": "Jmeno",
-      "number": "Cislo",
+      "title": "Informace o hráči",
+      "name": "Jméno",
+      "number": "Číslo",
       "position": "Pozice",
-      "bornYear": "Rocnik narozeni",
-      "note": "Poznamka"
+      "bornYear": "Ročník narození",
+      "note": "Poznámka"
     },
     "statistics": {
       "title": "Statistiky",
-      "gamesPlayed": "Odehranych zapasu",
-      "goals": "Goly",
+      "gamesPlayed": "Odehraných zápasů",
+      "goals": "Góly",
       "assists": "Asistence",
-      "gameByGame": "Po zapasech",
+      "gameByGame": "Po zápasech",
       "date": "Datum",
-      "game": "Zapas",
-      "noStatistics": "Zatim zadne zaznamenane statistiky.",
+      "game": "Zápas",
+      "noStatistics": "Zatím žádné zaznamenané statistiky.",
       "penaltyMinutes": "Trestné minuty",
       "penaltyMinutesShort": "TM"
     },
     "team": {
-      "title": "Aktualni tym"
+      "title": "Aktuální tým"
     },
     "teamGames": {
-      "title": "Zapasy tymu",
+      "title": "Zápasy týmu",
       "noGames": "Žádné naplánované zápasy pro tento tým."
     }
   },
   "myTeams": {
-    "title": "Moje Tymy",
-    "accessDenied": "Pristup odepren",
-    "noPrivileges": "Pro pristup na tuto stranku musite byt manazer tymu.",
-    "noTeams": "Zatim nespravujete zadne tymy."
+    "title": "Moje týmy",
+    "accessDenied": "Přístup odepřen",
+    "noPrivileges": "Pro přístup na tuto stránku musíte být manažer týmu.",
+    "noTeams": "Zatím nespravujete žádné týmy."
   },
   "teamManagement": {
     "title": "Správa týmů",
@@ -1119,18 +1119,18 @@
         "IDEA": "Nápad"
       }
     },
-    "accessDenied": "Pristup odepren",
-    "noPrivileges": "Pro pristup na tuto stranku potrebujete administratorska opravneni.",
+    "accessDenied": "Přístup odepřen",
+    "noPrivileges": "Pro přístup na tuto stránku potřebujete administrátorská oprávnění.",
     "tabs": {
       "league": {
         "title": "Ligy",
-        "addLeague": "Pridat ligu",
-        "th-name": "Nazev",
+        "addLeague": "Přidat ligu",
+        "th-name": "Název",
         "th-sportType": "Sport",
         "th-logo": "Logo",
         "th-description": "Popis",
-        "th-manager": "Manazer",
-        "th-seasons-c": "Sezon",
+        "th-manager": "Manažer",
+        "th-seasons-c": "Sezón",
         "th-actions": "Akce",
         "goToSeasons": "Zobrazit sezóny"
       },
@@ -1237,20 +1237,20 @@
       }
     },
     "seasons": {
-      "title": "Sezony",
-      "new": "+ Nova",
-      "noSeasons": "Zatim zadne sezony",
-      "teamsIn": "Tymy v {{name}}",
-      "selectSeason": "Vyberte sezonu pro spravu tymu",
+      "title": "Sezóny",
+      "new": "+ Nová",
+      "noSeasons": "Zatím žádné sezóny",
+      "teamsIn": "Týmy v {{name}}",
+      "selectSeason": "Vyberte sezónu pro správu týmů",
       "allLeagues": "Všechny ligy",
       "empty": "V tomto výběru nejsou žádné sezóny",
       "rowActions": "Akce sezóny"
     },
     "teams": {
-      "addTeam": "+ Pridat tym",
+      "addTeam": "+ Přidat tým",
       "generateSchedule": "Generovat rozpis",
-      "noTeams": "Zatim zadne tymy",
-      "managedBy": "Manazer: {{name}}"
+      "noTeams": "Zatím žádné týmy",
+      "managedBy": "Manažer: {{name}}"
     },
     "modal": {
       "createLeague": "Vytvořit ligu",
