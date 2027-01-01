@@ -11,10 +11,9 @@ interface Company {
 	city: string;
 	ico: string;
 	dic: string;
-	/** Left out of the pages until it is filled in. */
-	director?: string;
-	email?: string;
-	/** International form with spaces, e.g. "+420 123 456 789". */
+	director: string;
+	email: string;
+	/** Not published, by the owner's choice; the pages leave it out. International form with spaces, e.g. "+420 123 456 789". */
 	phone?: string;
 }
 
@@ -24,8 +23,8 @@ export const COMPANY: Company = {
 	city: '377 01 Jindřichův Hradec',
 	ico: '24359114',
 	dic: 'CZ24359114',
-	director: undefined,
-	email: undefined,
+	director: 'Lukáš Širhal',
+	email: 'info@atm-online.cz',
 	phone: undefined,
 };
 
