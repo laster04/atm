@@ -18,7 +18,11 @@ function settle(): void {
 	if (consent === 'denied') waiting = false;
 	if (!waiting || consent !== 'granted' || !window.atmGoogleTagReady) return;
 	waiting = false;
-	window.gtag?.('event', 'conversion', { send_to: SIGN_UP, value: 1.0, currency: 'CZK' });
+	try {
+		window.gtag?.('event', 'conversion', { send_to: SIGN_UP, value: 1.0, currency: 'CZK' });
+	} catch {
+		// The account exists by now: a broken tag must not turn it into a failed sign-up.
+	}
 }
 
 // Fired by index.html once gtag.js runs, which is never before the consent.
