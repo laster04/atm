@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
@@ -86,14 +86,35 @@ export default function CookieConsent() {
 
 	// A player's personal page never loads the tag (see index.html), so there is
 	// nothing to agree to; the question waits for the next page.
-	if (!open || pathname.startsWith('/dochazka/')) return null;
+	const shown = open && !pathname.startsWith('/dochazka/');
+
+	// On a phone the banner lies across the page. The page grows by its height
+	// (index.css), so whatever it covers, such as the sign-up button, can be
+	// scrolled out from under it. On wider screens it is a card in the corner.
+	const banner = useRef<HTMLElement>(null);
+	useLayoutEffect(() => {
+		if (!shown || !banner.current) return;
+		const root = document.documentElement.style;
+		const observer = new ResizeObserver(([entry]) => {
+			const across = window.matchMedia('(max-width: 639px)').matches;
+			root.setProperty('--cookie-banner', across ? `${Math.ceil(entry.target.getBoundingClientRect().height)}px` : '0px');
+		});
+		observer.observe(banner.current);
+		return () => {
+			observer.disconnect();
+			root.removeProperty('--cookie-banner');
+		};
+	}, [shown]);
+
+	if (!shown) return null;
 
 	return (
 		<section
+			ref={banner}
 			aria-label={t('cookieConsent.title')}
-			className="fixed inset-x-0 bottom-0 z-50 p-4 print:hidden sm:inset-x-auto sm:right-4 sm:bottom-4 sm:max-w-md sm:p-0"
+			className="fixed inset-x-0 bottom-0 z-50 p-3 print:hidden sm:inset-x-auto sm:right-4 sm:bottom-4 sm:max-w-md sm:p-0"
 		>
-			<div className="flex flex-col gap-3 rounded-2xl bg-navy p-5 text-white shadow-2xl">
+			<div className="flex flex-col gap-3 rounded-2xl bg-navy p-4 text-white shadow-2xl sm:p-5">
 				<h2 className="text-base font-bold">{t('cookieConsent.title')}</h2>
 				<p className="text-sm leading-relaxed text-white/80">
 					{t('cookieConsent.text')}{' '}
@@ -101,18 +122,18 @@ export default function CookieConsent() {
 						{t('cookieConsent.more')}
 					</Link>
 				</p>
-				<div className="flex flex-col gap-2 sm:flex-row">
+				<div className="flex gap-2">
 					<button
 						type="button"
 						onClick={() => choose('denied')}
-						className="h-11 flex-1 rounded-lg border border-white/40 px-4 text-sm font-bold hover:bg-white/10"
+						className="h-11 flex-1 rounded-lg border border-white/40 px-2 text-sm font-bold hover:bg-white/10"
 					>
 						{t('cookieConsent.decline')}
 					</button>
 					<button
 						type="button"
 						onClick={() => choose('granted')}
-						className="h-11 flex-1 rounded-lg bg-brand px-4 text-sm font-bold text-brand-ink hover:opacity-90"
+						className="h-11 flex-1 rounded-lg bg-brand px-2 text-sm font-bold text-brand-ink hover:opacity-90"
 					>
 						{t('cookieConsent.accept')}
 					</button>
