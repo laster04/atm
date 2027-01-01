@@ -4,19 +4,15 @@ import { useTranslation } from 'react-i18next';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { useAuth } from '@/context/AuthContext';
 import { gameStatisticApi, playerApi, seasonApi, teamApi } from '@/services/api';
-import { GameStatus, type Player, type Standing, type Team, type TopScorer } from '@types';
-import { Panel } from '@/components/public';
+import type { Player, Standing, Team, TopScorer } from '@types';
+import { EmptyState } from '@/components/public';
 import TeamHeroBand from '@/components/public/TeamHeroBand';
 import RosterTable from './components/RosterTable';
-import GamesList, { resultOf } from './components/GamesList';
+import NextMatch from './components/NextMatch';
+import TeamGames from './components/TeamGames';
+import { byDate, byDateDesc, isPast, isUndated } from '@/utils/form';
 import { seasonPath, teamPath } from '@/utils/addresses';
 import { useOwnAddress, useRecordId } from '@/hooks/useRecordAddress';
-
-const FORM_TONE: Record<string, string> = {
-  W: 'bg-success-soft text-success-strong',
-  D: 'bg-muted text-subtle-foreground',
-  L: 'bg-destructive-soft text-destructive-strong',
-};
 
 export default function TeamDetailScreen() {
   const { id, missing } = useRecordId();
@@ -73,10 +69,10 @@ export default function TeamDetailScreen() {
   }
 
   const games = team.games || [];
-  const form = games
-    .filter((game) => game.status === GameStatus.COMPLETED)
-    .slice(-6)
-    .map((game) => resultOf(game, team.id));
+  const sport = team.season?.league?.sportType ?? (team.sportTypes?.length === 1 ? team.sportTypes[0] : undefined);
+  const past = games.filter(isPast).sort(byDateDesc);
+  const undated = games.filter(isUndated).length;
+  const [next, ...later] = games.filter((game) => !isPast(game) && !isUndated(game)).sort(byDate);
 
   const figures = standing
     ? [
@@ -102,81 +98,55 @@ export default function TeamDetailScreen() {
         ]}
         subtitle={
           <>
-            {team.season?.league?.name && <span>{team.season.league.name}</span>}
-            {team.season && <span className="text-white/40">·</span>}
-            {team.season && <span>{team.season.name}</span>}
-            <span className="text-white/40">·</span>
-            <span>{t('public.players.count', { count: players.length || team.players?.length || 0 })}</span>
-            {team.manager && (
-              <>
-                <span className="text-white/40">·</span>
-                <span>{t('teamDetail.manager', { name: team.manager.name })}</span>
-              </>
+            {team.season && (
+              <Link to={seasonPath(team.season)} className="inline-flex min-h-8 items-center underline decoration-white/50 underline-offset-2 hover:decoration-white">
+                {[team.season.league?.name, team.season.name].filter(Boolean).join(' · ')}
+              </Link>
             )}
+            {team.manager && <span className="hidden sm:inline">{t('teamDetail.manager', { name: team.manager.name })}</span>}
           </>
         }
         figures={figures}
       />
 
-      <div className="mx-auto flex max-w-[1600px] flex-col gap-5 px-4 py-7 sm:px-8">
+      <div className="mx-auto flex max-w-[1600px] flex-col gap-3.5 px-3 py-3.5 sm:gap-5 sm:px-8 sm:py-6">
         {/* Inviting a manager lives in team management, next to the rest of
             running the team; the public page only points there. */}
         {canManageTeam(team.managerId) && (
           <Link
             to={`/team-management/${team.id}`}
-            className="flex h-10 items-center self-start rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+            className="flex h-11 items-center self-start rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
           >
             {t('teamDetail.manageTeam')}
           </Link>
         )}
 
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
-          <Panel title={t('teamDetail.form.title', { count: form.length })}>
-            {form.length === 0 ? (
-              <p className="py-4 text-sm text-muted-foreground">{t('teamDetail.form.none')}</p>
-            ) : (
-              <div className="flex flex-col gap-4">
-                <div className="flex items-center gap-2">
-                  {form.map((result, index) => (
-                    <span
-                      key={index}
-                      className={`flex size-9 items-center justify-center rounded-lg text-sm font-extrabold ${FORM_TONE[result]}`}
-                    >
-                      {t(`teamDetail.games.result.${result}`).charAt(0)}
-                    </span>
-                  ))}
-                </div>
-                {standing && (
-                  <div className="flex items-center gap-6 border-t border-border-subtle pt-4">
-                    <Figure value={standing.played} label={t('seasonDetail.standings.played')} />
-                    <Figure value={standing.wins} label={t('seasonDetail.standings.wins')} tone="text-success-strong" />
-                    <Figure value={standing.draws} label={t('seasonDetail.standings.draws')} />
-                    <Figure value={standing.losses} label={t('seasonDetail.standings.losses')} tone="text-destructive-strong" />
-                  </div>
-                )}
-              </div>
-            )}
-          </Panel>
+        <div className="grid items-start gap-3.5 sm:gap-5 lg:grid-cols-2">
+          {games.length === 0 ? (
+            <EmptyState title={t('teamDetail.games.none')} />
+          ) : (
+            <div className="flex min-w-0 flex-col gap-3.5 sm:gap-5">
+              {next && <NextMatch game={next} teamId={team.id} />}
+              {past.length > 0 && <TeamGames title={t('public.games.scope.results')} games={past} teamId={team.id} />}
+              {(later.length > 0 || undated > 0) && (
+                <TeamGames
+                  title={t('teamDetail.games.later')}
+                  games={later}
+                  teamId={team.id}
+                  note={undated > 0 ? t('teamDetail.games.undated', { count: undated }) : undefined}
+                />
+              )}
+            </div>
+          )}
 
-          <GamesList games={games} teamId={team.id} season={team.season} />
+          <RosterTable
+            team={team}
+            topScorers={topScorers}
+            players={players.length > 0 ? players : team.players || []}
+            sport={sport}
+          />
         </div>
-
-        <RosterTable
-          team={team}
-          topScorers={topScorers}
-          players={players.length > 0 ? players : team.players || []}
-        />
       </div>
-
     </>
-  );
-}
-
-function Figure({ value, label, tone = '' }: { value: React.ReactNode; label: string; tone?: string }) {
-  return (
-    <div className="flex flex-col gap-0.5">
-      <span className={`text-xl font-extrabold leading-none ${tone}`}>{value}</span>
-      <span className="text-xs text-muted-foreground">{label}</span>
-    </div>
   );
 }

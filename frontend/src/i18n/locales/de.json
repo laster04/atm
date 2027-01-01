@@ -299,34 +299,25 @@
     "tabs": {
       "overview": "Übersicht",
       "standings": "Tabelle",
-      "schedule": "Spielplan",
+      "schedule": "Spiele",
       "teams": "Teams",
       "players": "Spieler"
     },
     "overview": {
       "gamePlayed": "Gespielte Spiele",
-      "outOfTotal": "Von insgesamt {{count}}",
-      "seasonFinished": "Saison beendet",
-      "leader": "Tabellenführer",
-      "leaderPoints": "{{points}} Punkte",
       "scoredTotal": "Erzielte Tore",
-      "leagueWide": "Ganze Liga",
       "avgGoalsPerGame": "Ø Tore pro Spiel",
-      "thisSeason": "Diese Saison",
       "upcomingGames": "Nächste Spiele",
-      "topScorers": "Topscorer",
-      "leagueLeadersDescription": "Die Besten der Liga nach Punkten",
-      "noTopScorers": "Noch keine Statistiken erfasst.",
-      "goalsShort": "T",
-      "assistsShort": "A",
-      "pointsShort": "Pkt",
-      "viewFullSchedule": "Ganzer Spielplan →",
       "setsTotal": "Gespielte Sätze",
       "avgSetsPerGame": "Ø Sätze pro Spiel",
-      "recentResults": "Letzte Ergebnisse"
+      "recentResults": "Letzte Ergebnisse",
+      "playedOf": "{{played}} von {{total}}",
+      "dates": "Saison",
+      "details": "Details",
+      "allPlayers": "Alle"
     },
     "playersStats": {
-      "title": "Spielerstatistiken",
+      "title": "Beste Spieler",
       "noStats": "Noch keine Spielerstatistiken erfasst.",
       "rank": "#",
       "player": "Spieler",
@@ -348,7 +339,7 @@
       "goalsAgainst": "GT",
       "goalDifference": "TD",
       "points": "Pkt",
-      "noData": "Noch keine Tabelle vorhanden.",
+      "noData": "Noch keine Tabelle.",
       "tableTitle": "Tabelle nach {{count}} Spielen",
       "liveHint": "Manche Ergebnisse zählen noch nicht. Die Pfeile zeigen, wo ein Team stünde, sobald die laufenden Spiele zu Ende und alle Ergebnisse bestätigt sind.",
       "liveTag": "Live",
@@ -371,62 +362,56 @@
         "setsTitle": "Gewonnene und verlorene Sätze",
         "balls": "Bälle",
         "ballsTitle": "Gewonnene und verlorene Ballpunkte"
-      }
+      },
+      "score": "Tore",
+      "form": "Letzte 5"
     },
     "schedule": {
-      "noGames": "Noch keine Spiele angesetzt.",
+      "noGames": "Noch keine Spiele.",
       "round": "Runde {{round}}",
-      "recent": "Gespielt",
-      "today": "Heute",
-      "upcoming": "Kommend",
-      "recentGames": "Letzte Spiele",
-      "recentGamesDescription": "Endstände der vergangenen Tage",
-      "todaysSchedule": "Heutige Spiele",
-      "todaysGamesDescription": "Spiele, die heute stattfinden",
-      "upcomingGames": "Nächste Spiele",
-      "upcomingGamesDescription": "Spielplan der nächsten Tage",
-      "pastGames": "Gespielte Spiele",
       "empty": {
         "upcoming": "Kein kommendes Spiel angesetzt.",
         "today": "Heute steht nichts an.",
         "recent": "Es wurde noch kein Spiel gespielt."
-      }
+      },
+      "view": {
+        "upcoming": "Programm",
+        "recent": "Ergebnisse"
+      },
+      "team": "Team",
+      "allTeams": "Alle Teams",
+      "undated": "Noch ohne Termin"
     },
     "teams": {
       "noTeams": "In dieser Saison gibt es noch keine Teams.",
-      "manager": "Manager: {{name}}"
-    }
+      "place": "Platz {{rank}}",
+      "next": "nächstes Spiel {{date}}"
+    },
+    "otherSeasons": "Weitere Saisons"
   },
   "teamDetail": {
     "loading": "Team wird geladen…",
     "notFound": "Team nicht gefunden.",
     "backTo": "Zurück zu {{name}}",
     "manager": "Manager: {{name}}",
-    "roster": "Kader ({{count}} Spieler)",
     "noPlayers": "Noch keine Spieler hinzugefügt.",
     "addPlayer": "+ Spieler hinzufügen",
     "playerTable": {
       "number": "#",
       "name": "Name",
       "position": "Position",
-      "actions": "Aktionen"
+      "actions": "Aktionen",
+      "numberLong": "Trikotnummer"
     },
     "games": {
-      "title": "Spiele",
-      "upcoming": "KOMMEND",
-      "recentResults": "LETZTE ERGEBNISSE",
-      "noGames": "Keine Spiele angesetzt.",
       "win": "S",
       "loss": "N",
       "draw": "U",
-      "home": "vs.",
-      "away": "bei",
       "none": "Noch keine Spiele.",
-      "result": {
-        "W": "SIEG",
-        "D": "UNENTSCHIEDEN",
-        "L": "NIEDERLAGE"
-      }
+      "next": "Nächstes Spiel",
+      "later": "Weitere Spiele",
+      "undated": "Noch ohne Termin: {{count}}",
+      "follow": "Spiel verfolgen"
     },
     "confirm": {
       "deletePlayer": "Möchtest du diesen Spieler wirklich löschen?"
@@ -438,17 +423,13 @@
       "number": "Nummer",
       "position": "Position"
     },
-    "noPosition": "Keine Position angegeben",
     "figures": {
       "rank": "Platz",
       "points": "Punkte",
       "record": "Tore"
     },
-    "form": {
-      "title": "Form – letzte {{count}} Spiele",
-      "none": "Noch kein Spiel gespielt."
-    },
-    "manageTeam": "Team verwalten"
+    "manageTeam": "Team verwalten",
+    "showAll": "Alle anzeigen ({{count}})"
   },
   "playerDetail": {
     "loading": "Spieler wird geladen…",
@@ -1445,36 +1426,8 @@
     "LIBERO": "Libero"
   },
   "landing": {
-    "tagline": "Amateursport einfach verwalten",
-    "nav": {
-      "tournaments": "Turniere",
-      "seasons": "Saisons",
-      "signIn": "Einloggen",
-      "getStarted": "Loslegen",
-      "dashboard": "Übersicht"
-    },
     "hero": {
-      "title": "Verwalte deine Liga.\nVeranstalte dein Turnier.",
-      "subtitle": "Die komplette Plattform für den Amateursport. Saisons anlegen, Teams verwalten, Spiele planen, Statistiken verfolgen und ganze Turniere austragen – alles an einem Ort.",
-      "ctaStarted": "Kostenlos starten",
-      "ctaDashboard": "Zur Übersicht",
-      "ctaSignIn": "Einloggen",
-      "ctaTournaments": "Turniere ansehen"
-    },
-    "stats": {
-      "teams": "Teams",
-      "teamsLabel": "einfach verwaltet",
-      "schedules": "Spielpläne",
-      "schedulesLabel": "automatisch erstellt",
-      "stats": "Statistiken",
-      "statsLabel": "in Echtzeit"
-    },
-    "tournamentCta": {
-      "title": "Du veranstaltest ein Turnier?",
-      "description": "Gruppen anlegen, Spielpläne erstellen, Play-offs verwalten und Torschützen verfolgen – alles, was ein richtiges Turnier braucht.",
-      "explore": "Turniere entdecken",
-      "register": "Als Turniermanager registrieren",
-      "createAccount": "Konto erstellen"
+      "ctaStarted": "Kostenlos starten"
     },
     "footer": "Amateur Team Manager. Alle Rechte vorbehalten."
   },
@@ -1973,14 +1926,12 @@
     "teams": {
       "title": "Teams",
       "subtitle": "Alle Teams in der App: Kader, Farben und die Saison, in der sie spielen.",
-      "view": "Ansehen",
       "searchPlaceholder": "Team suchen…",
       "leagueFilter": "Liga",
       "allLeagues": "Alle Ligen",
       "empty": "Kein Team gefunden",
       "emptyHint": "Versuch einen kürzeren Namen oder setz den Ligafilter zurück.",
       "noLeague": "Noch keine Liga",
-      "noSeason": "Noch keine Saison",
       "count_one": "{{count}} Team",
       "count_other": "{{count}} Teams"
     },
@@ -1990,9 +1941,6 @@
       "searchPlaceholder": "Spieler suchen…",
       "sortPoints": "Nach Punkten",
       "sortName": "Nach Name",
-      "tableTitle": "Spielerstatistiken",
-      "player": "Spieler",
-      "team": "Team",
       "empty": "Kein Spieler gefunden",
       "emptyHint": "Versuch einen kürzeren Namen oder setz den Ligafilter zurück.",
       "count_one": "{{count}} Spieler",
@@ -2001,7 +1949,6 @@
     "games": {
       "title": "Spiele",
       "subtitle": "Was gerade gespielt wird, was als Nächstes kommt und wie die letzte Runde ausging.",
-      "round": "Runde {{round}}",
       "noTime": "offen",
       "undated": "Termin wird noch bestätigt",
       "emptyHint": "Vielleicht findest du etwas in einer anderen Liga oder Ansicht.",
@@ -2032,7 +1979,6 @@
       "seasonFilter": "Saison",
       "allSeasons": "Alle Saisons",
       "scope": "Top 50 nach Punkten",
-      "tableTitle": "Scorerliste",
       "empty": "Noch keine Statistiken",
       "emptyHint": "Die Zahlen erscheinen, sobald die ersten Spiele gespielt sind.",
       "sportFilter": "Sportart"
@@ -2044,63 +1990,8 @@
       "ctaText": "Leg eine Saison an, füge die Teams hinzu und lass Spielplan, Tabelle und Spielerstatistiken für sich selbst sorgen."
     },
     "landing": {
-      "browse": "Wettbewerbe ansehen",
       "todayTitle": "Läuft gerade",
-      "allGames": "Alle Spiele →",
-      "exploreTitle": "Wohin als Nächstes",
-      "exploreSubtitle": "Öffentliche Ergebnisse, ohne Konto.",
-      "cards": {
-        "seasons": {
-          "title": "Saisons und Ligen",
-          "text": "Tabellen, Spielpläne und die Ergebnisse jeder Runde, von der Kreisliga bis zur Hobbyliga.",
-          "action": "Saisons ansehen"
-        },
-        "tournaments": {
-          "title": "Turniere",
-          "text": "Gruppen, K.-o.-Baum und Live-Ergebnisse an einem einzigen Wochenende.",
-          "action": "Turniere ansehen"
-        },
-        "teams": {
-          "title": "Teams und Spieler",
-          "text": "Kader, Form und persönliche Statistiken: eine Seite, die du jedem schicken kannst.",
-          "action": "Team finden"
-        }
-      },
-      "organisers": {
-        "kicker": "Für Veranstalter",
-        "title": "Den Spielplan erstellst du in einer Minute. Den Rest rechnet die App aus.",
-        "text": "Leg eine Saison an, füge die Teams hinzu und lass den Spielplan erstellen. Tabelle, Spielerstatistiken und Verlauf ergeben sich aus den Ergebnissen, die du bei den Spielen einträgst.",
-        "points": {
-          "schedule": "Hin- und Rückrunde werden automatisch erstellt",
-          "liveTable": "Eine Live-Tabelle, während gespielt wird",
-          "playerStats": "Tore, Assists und Strafminuten für jeden Spieler"
-        },
-        "cta": "Saison anlegen",
-        "secondary": "So funktioniert es",
-        "previewUrl": "atm.cz/seasons/2026-2027",
-        "previewTitle": "Tabelle nach 12 Spielen",
-        "previewNote": "Beispiel einer öffentlichen Saisonseite."
-      },
       "nextTitle": "Nächste Spiele",
-      "registrations": {
-        "kicker": "Teamanmeldungen",
-        "title": "Öffne die Anmeldung für deine nächste Saison oder dein nächstes Turnier.",
-        "text": "Leg Anmeldeschluss, Plätze, Regeln und Startgeld fest. Teile einen öffentlichen Link und bearbeite alle Anmeldungen in einem Postfach.",
-        "steps": {
-          "setup": "Richte das Anmeldeformular ein.",
-          "share": "Teile den öffentlichen Link oder den QR-Code.",
-          "approve": "Nimm Teams an und stell den Wettbewerb zusammen."
-        },
-        "cta": "Anmeldung öffnen",
-        "secondary": "So funktioniert es",
-        "previewTitle": "Anmeldungen · Frühlingscup",
-        "previewPlaces": "3 von 8 Plätzen",
-        "status": {
-          "new": "Neu",
-          "waiting": "Warteliste",
-          "approved": "Angenommen"
-        }
-      },
       "pricing": {
         "kicker": "Preise",
         "title": "Kleine Turniere sind kostenlos. Größere kosten eine einmalige Gebühr.",
@@ -2210,6 +2101,50 @@
         "GROUP_STAGE": "GRUPPENPHASE",
         "PLAYOFF": "PLAY-OFFS",
         "COMPLETED": "BEENDET"
+      }
+    },
+    "match": {
+      "live": "live",
+      "finished": "beendet",
+      "postponed": "verlegt",
+      "cancelled": "abgesagt",
+      "noResult": "kein Ergebnis",
+      "noDate": "Ohne Datum",
+      "home": "zu Hause",
+      "away": "auswärts",
+      "result": {
+        "W": "Sieg",
+        "D": "Unentschieden",
+        "L": "Niederlage"
+      }
+    },
+    "home": {
+      "title": "Finde dein Team",
+      "subtitle": "Spielpläne, Ergebnisse und Tabellen im Amateursport. Ohne Registrierung.",
+      "search": "Team, Spieler oder Liga",
+      "all": "Alle",
+      "tournaments": "Gruppen, Turnierbaum und Ergebnisse",
+      "organisers": {
+        "title": "Du organisierst eine Liga oder ein Turnier?",
+        "text": "Du trägst die Teams ein. ATM erstellt den Spielplan und berechnet aus den Ergebnissen die Tabelle und die Spielerstatistik.",
+        "league": {
+          "title": "Liga",
+          "points": [
+            "Spielplan automatisch erstellt oder aus Excel geladen",
+            "Tabelle, Play-offs und Spielerstatistik",
+            "Teamanmeldungen über einen Link"
+          ],
+          "action": "So funktioniert eine Liga"
+        },
+        "tournament": {
+          "title": "Turnier",
+          "points": [
+            "Gruppen und Turnierbaum mit wenigen Klicks",
+            "Laufende Ergebnisse auf einer öffentlichen Seite",
+            "Kleine Turniere sind kostenlos"
+          ],
+          "action": "So funktioniert ein Turnier"
+        }
       }
     }
   },

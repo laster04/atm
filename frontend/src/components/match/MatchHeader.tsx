@@ -1,8 +1,7 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Check, ChevronRight, Share2 } from 'lucide-react';
-import { TeamCrest } from '@/components/public';
+import { ChevronRight } from 'lucide-react';
+import { ShareButton, TeamCrest } from '@/components/public';
 import { formatGameDateTime } from '@/utils/date';
 import type { PartScore, Team } from '@types';
 
@@ -37,25 +36,7 @@ interface MatchHeaderProps {
  */
 export default function MatchHeader({ crumbs, home, away, homeScore, awayScore, scored, parts, status, date, location }: MatchHeaderProps) {
 	const { t, i18n } = useTranslation();
-	const [copied, setCopied] = useState(false);
 	const when = formatGameDateTime(date, i18n.language);
-
-	// The phone's own share sheet where there is one, else the link on the clipboard.
-	const share = async () => {
-		const url = window.location.href;
-		const title = `${home.team.name} ${scored ? `${homeScore}:${awayScore}` : '–'} ${away.team.name}`;
-		try {
-			if (navigator.share) {
-				await navigator.share({ title, url });
-				return;
-			}
-			await navigator.clipboard.writeText(url);
-			setCopied(true);
-			setTimeout(() => setCopied(false), 2000);
-		} catch {
-			// The share sheet was closed; nothing to do.
-		}
-	};
 
 	const side = ({ team, href, note }: MatchSide) => {
 		const content = (
@@ -86,15 +67,7 @@ export default function MatchHeader({ crumbs, home, away, homeScore, awayScore, 
 							</span>
 						))}
 					</nav>
-					<button
-						type="button"
-						onClick={share}
-						className="flex h-11 shrink-0 items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3.5 text-sm font-semibold hover:bg-white/15"
-					>
-						{copied ? <Check className="size-4" aria-hidden /> : <Share2 className="size-4" aria-hidden />}
-						<span className="hidden sm:inline">{copied ? t('gameDetail.copied') : t('gameDetail.share')}</span>
-						<span className="sr-only sm:hidden">{copied ? t('gameDetail.copied') : t('gameDetail.share')}</span>
-					</button>
+					<ShareButton title={`${home.team.name} ${scored ? `${homeScore}:${awayScore}` : '–'} ${away.team.name}`} />
 				</div>
 
 				<div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 sm:gap-6">

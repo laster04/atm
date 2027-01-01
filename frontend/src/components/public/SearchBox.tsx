@@ -8,8 +8,8 @@ import type { SearchResults } from '@types';
 import { leaguePath, playerPath, seasonPath, teamPath } from '@/utils/addresses';
 
 interface SearchBoxProps {
-	/** Header search sits on the navy hero on the landing page. */
-	tone?: 'light' | 'dark';
+	/** Dark sits in the navy header; large is the home page's own search. */
+	tone?: 'light' | 'dark' | 'large';
 	className?: string;
 }
 
@@ -64,6 +64,7 @@ export default function SearchBox({ tone = 'light', className = '' }: SearchBoxP
 	};
 
 	const dark = tone === 'dark';
+	const large = tone === 'large';
 	const hasResults =
 		results.teams.length + results.players.length + results.seasons.length + results.leagues.length > 0;
 	const tooShort = query.trim().length > 0 && query.trim().length < 2;
@@ -71,20 +72,20 @@ export default function SearchBox({ tone = 'light', className = '' }: SearchBoxP
 	return (
 		<div ref={boxRef} className={`relative ${className}`}>
 			<div
-				className={`flex h-10 items-center gap-2.5 rounded-lg border px-3.5 ${
+				className={`flex items-center border ${large ? 'h-14 gap-3 rounded-2xl px-4 shadow-lg' : 'h-10 gap-2.5 rounded-lg px-3.5'} ${
 					dark
 						? 'border-white/30 bg-white/10 text-white'
-						: 'border-border bg-background text-foreground'
+						: `border-border text-foreground ${large ? 'bg-card' : 'bg-background'}`
 				}`}
 			>
-				<Search className={`size-4 shrink-0 ${dark ? 'text-white/70' : 'text-muted-foreground'}`} />
+				<Search className={`${large ? 'size-5' : 'size-4'} shrink-0 ${dark ? 'text-white/70' : 'text-muted-foreground'}`} />
 				<input
 					value={query}
 					onChange={(e) => { setQuery(e.target.value); setOpen(true); }}
 					onFocus={() => setOpen(true)}
-					placeholder={t('public.search.placeholder')}
+					placeholder={t(large ? 'public.home.search' : 'public.search.placeholder')}
 					aria-label={t('public.search.placeholder')}
-					className={`w-full bg-transparent text-sm outline-none ${
+					className={`w-full bg-transparent outline-none ${large ? 'text-[17px]' : 'text-sm'} ${
 						dark ? 'placeholder:text-white/60' : 'placeholder:text-muted-foreground'
 					}`}
 				/>
@@ -101,7 +102,7 @@ export default function SearchBox({ tone = 'light', className = '' }: SearchBoxP
 			</div>
 
 			{open && query.trim().length > 0 && (
-				<div className="absolute left-0 right-0 top-12 z-50 max-h-[70vh] overflow-y-auto rounded-xl border border-border bg-card p-2 shadow-lg">
+				<div className={`absolute left-0 right-0 z-50 max-h-[70vh] text-foreground ${large ? 'top-16' : 'top-12'} overflow-y-auto rounded-xl border border-border bg-card p-2 shadow-lg`}>
 					{tooShort && (
 						<div className="px-3 py-6 text-center text-sm text-muted-foreground">
 							{t('public.search.tooShort')}

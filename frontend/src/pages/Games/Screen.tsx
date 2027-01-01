@@ -4,11 +4,11 @@ import { useTranslation } from 'react-i18next';
 import { CalendarDays } from 'lucide-react';
 import { gameApi, leagueApi } from '@/services/api';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
-import { formatDateShort } from '@/utils/date';
-import type { Game, League, PublicGameQuery } from '@types';
-import { EmptyState, PublicHero } from '@/components/public';
-import FilterTabs, { type FilterTab } from '@/components/public/FilterTabs';
-import GameRow from './components/GameRow';
+import { formatDateShort, zonedDayKey } from '@/utils/date';
+import { seasonPath } from '@/utils/addresses';
+import { formatParts, profileFor } from '@/utils/sportProfiles';
+import { GameStatus, type Game, type League, type PublicGameQuery } from '@types';
+import { EmptyState, ListHeader, MatchRow, Panel, Segments, SelectField } from '@/components/public';
 
 const PAGE_SIZE = 40;
 type Scope = NonNullable<PublicGameQuery['scope']>;
@@ -25,6 +25,8 @@ export default function GamesScreen() {
 	const [games, setGames] = useState<Game[]>([]);
 	const [total, setTotal] = useState(0);
 	const [leagues, setLeagues] = useState<League[]>([]);
+	const [loading, setLoading] = useState(true);
+	const [loadingMore, setLoadingMore] = useState(false);
 
 	const updateFilter = (key: 'scope' | 'league', value: string, fallback = '') => {
 		setSearchParams((current) => {
@@ -34,10 +36,6 @@ export default function GamesScreen() {
 			return next;
 		}, { replace: true });
 	};
-	const setScope = (value: Scope) => updateFilter('scope', value, 'upcoming');
-	const setLeagueId = (value: string) => updateFilter('league', value);
-	const [loading, setLoading] = useState(true);
-	const [loadingMore, setLoadingMore] = useState(false);
 
 	useDocumentTitle([t('public.games.title')]);
 
@@ -48,14 +46,18 @@ export default function GamesScreen() {
 	}, []);
 
 	useEffect(() => {
+		// A slow answer to the previous choice must not replace the current list.
+		let current = true;
 		setLoading(true);
 		gameApi.getPublic({ scope, leagueId: leagueId || undefined, take: PAGE_SIZE })
 			.then((res) => {
+				if (!current) return;
 				setGames(res.data.items);
 				setTotal(res.data.total);
 			})
 			.catch((error) => console.error(error))
-			.finally(() => setLoading(false));
+			.finally(() => { if (current) setLoading(false); });
+		return () => { current = false; };
 	}, [scope, leagueId]);
 
 	const loadMore = () => {
@@ -71,46 +73,42 @@ export default function GamesScreen() {
 	const days = useMemo(() => {
 		const groups = new Map<string, Game[]>();
 		for (const game of games) {
-			const key = game.date ? game.date.slice(0, 10) : '';
-			const bucket = groups.get(key);
-			if (bucket) bucket.push(game);
-			else groups.set(key, [game]);
+			const key = game.date ? zonedDayKey(game.date) : '';
+			groups.set(key, [...(groups.get(key) ?? []), game]);
 		}
-		return Array.from(groups.entries());
+		return [...groups];
 	}, [games]);
 
-	const tabs: FilterTab<Scope>[] = [
-		{ value: 'upcoming', label: t('public.games.scope.upcoming') },
-		{ value: 'live', label: t('public.games.scope.live'), dot: 'rgb(var(--destructive))' },
-		{ value: 'results', label: t('public.games.scope.results') },
-	];
+	const caption = (game: Game) => [
+		game.season?.league?.name,
+		game.status === GameStatus.COMPLETED
+			? formatParts(game.periodScores, profileFor(game.season?.league?.sportType)).replace(/[()]/g, '')
+			: game.location,
+	].filter(Boolean).join(' · ');
 
 	return (
 		<>
-			<PublicHero
-				kicker={t('public.hero.kicker')}
+			<ListHeader
 				title={t('public.games.title')}
 				subtitle={t('public.games.subtitle')}
 				crumbs={[{ label: t('public.nav.home'), to: '/' }, { label: t('public.games.title') }]}
 			/>
 
-			<div className="mx-auto flex max-w-[1600px] flex-col gap-6 px-4 py-7 sm:px-8">
-				<div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-					<FilterTabs tabs={tabs} value={scope} onChange={setScope} />
-					<select
+			<div className="mx-auto flex max-w-[1600px] flex-col gap-3.5 px-3 py-3.5 sm:gap-5 sm:px-8 sm:py-6">
+				<div className="flex flex-col gap-3.5 sm:flex-row sm:items-center">
+					<Segments
+						options={SCOPES.map((value) => ({ value, label: t(`public.games.scope.${value}`) }))}
+						value={scope}
+						onChange={(value) => updateFilter('scope', value, 'upcoming')}
+					/>
+					<SelectField
+						label={t('public.teams.leagueFilter')}
+						all={t('public.teams.allLeagues')}
+						options={leagues.map((league) => ({ value: league.id, label: league.name }))}
 						value={leagueId}
-						onChange={(event) => setLeagueId(event.target.value)}
-						aria-label={t('public.teams.leagueFilter')}
-						className="h-10 rounded-lg border border-border bg-card px-3 text-sm font-medium text-subtle-foreground outline-none sm:ml-auto sm:w-56"
-					>
-						<option value="">{t('public.teams.allLeagues')}</option>
-						{leagues.map((league) => (
-							<option key={league.id} value={league.id}>{league.name}</option>
-						))}
-					</select>
-					<span className="text-sm text-muted-foreground">
-						{t('public.games.count', { count: total })}
-					</span>
+						onChange={(value) => updateFilter('league', value)}
+						className="sm:ml-auto sm:w-64"
+					/>
 				</div>
 
 				{loading ? (
@@ -123,22 +121,24 @@ export default function GamesScreen() {
 					/>
 				) : (
 					<>
-						<div className="flex flex-col gap-5">
-							{days.map(([day, dayGames]) => (
-								<div key={day || 'undated'} className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-									<div className="flex items-center gap-3 border-b border-border bg-muted/50 px-5 py-3">
-										<CalendarDays className="size-4 text-muted-foreground" />
-										<h2 className="text-sm font-bold">
-											{day ? formatDateShort(day, i18n.language) : t('public.games.undated')}
-										</h2>
-										<span className="ml-auto text-xs text-muted-foreground">
-											{t('public.games.count', { count: dayGames.length })}
-										</span>
-									</div>
-									{dayGames.map((game) => (
-										<GameRow key={game.id} game={game} />
+						<div className="grid items-start gap-3.5 sm:gap-5 lg:grid-cols-2">
+							{days.map(([day, some]) => (
+								<Panel
+									key={day || 'undated'}
+									flush
+									title={day ? formatDateShort(some[0].date, i18n.language) : t('public.games.undated')}
+									action={<span className="text-[13px] text-subtle-foreground">{t('public.games.count', { count: some.length })}</span>}
+								>
+									{some.map((game) => (
+										<MatchRow
+											key={game.id}
+											game={game}
+											caption={caption(game)}
+											fallback={`${seasonPath(game.season ?? { id: game.seasonId })}?tab=schedule`}
+											timeOnly
+										/>
 									))}
-								</div>
+								</Panel>
 							))}
 						</div>
 						{games.length < total && (
@@ -146,9 +146,9 @@ export default function GamesScreen() {
 								type="button"
 								onClick={loadMore}
 								disabled={loadingMore}
-								className="mx-auto flex h-11 items-center rounded-xl border border-border bg-card px-6 text-sm font-semibold shadow-sm transition-opacity hover:opacity-90 disabled:opacity-60"
+								className="h-12 rounded-xl border border-border bg-card px-6 text-[15px] font-semibold shadow-sm hover:bg-muted disabled:opacity-60 sm:mx-auto"
 							>
-								{loadingMore ? t('common.loading') : t('public.loadMore')}
+								{t(loadingMore ? 'common.loading' : 'public.loadMore')}
 							</button>
 						)}
 					</>

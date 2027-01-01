@@ -146,7 +146,6 @@ export const RECORDS = {
         title: fill(text.season.title, { name }),
         description: sentences(description, listed(description, text.season.playing, 'teams', named.map((team) => team.name))),
         image: league?.logo,
-        sport: league?.sportType ?? null,
         crumbs: [league ? link('league', league) : { name: text.nav.seasons, path: '/seasons' }],
         name: season.name,
         links: named.map((team) => link('team', team)),
