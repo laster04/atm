@@ -298,35 +298,26 @@
     "archivedNotice": "This season is archived. Only final standings and player totals are available — per-game schedule and box scores were permanently removed.",
     "tabs": {
       "overview": "Overview",
-      "standings": "Standings",
-      "schedule": "Schedule",
+      "standings": "Table",
+      "schedule": "Games",
       "teams": "Teams",
       "players": "Players"
     },
     "overview": {
       "gamePlayed": "Games played",
-      "outOfTotal": "Out of {{count}} total",
-      "seasonFinished": "Season finished",
-      "leader": "Leading team",
-      "leaderPoints": "{{points}} points",
       "scoredTotal": "Goals scored",
-      "leagueWide": "League-wide",
       "avgGoalsPerGame": "Avg Goals/Game",
-      "thisSeason": "This season",
-      "upcomingGames": "Upcoming Games",
-      "topScorers": "Top Scorers",
-      "leagueLeadersDescription": "League leaders in points",
-      "noTopScorers": "No statistics recorded yet.",
-      "goalsShort": "G",
-      "assistsShort": "A",
-      "pointsShort": "Pts",
-      "viewFullSchedule": "Full schedule →",
+      "upcomingGames": "Next games",
       "setsTotal": "Sets played",
       "avgSetsPerGame": "Average sets/game",
-      "recentResults": "Latest results"
+      "recentResults": "Latest results",
+      "playedOf": "{{played}} of {{total}}",
+      "dates": "Season dates",
+      "details": "Details",
+      "allPlayers": "All"
     },
     "playersStats": {
-      "title": "Player Statistics",
+      "title": "Best players",
       "noStats": "No player statistics recorded yet.",
       "rank": "#",
       "player": "Player",
@@ -348,7 +339,7 @@
       "goalsAgainst": "GA",
       "goalDifference": "GD",
       "points": "Pts",
-      "noData": "No standings data yet.",
+      "noData": "No table yet.",
       "tableTitle": "Standings after {{count}} games",
       "liveHint": "Some results are not counted yet. Arrows show where each team would stand once the games in progress finish and every result is confirmed.",
       "liveTag": "Live",
@@ -371,62 +362,56 @@
         "setsTitle": "Sets won and lost",
         "balls": "Points",
         "ballsTitle": "Rally points won and lost"
-      }
+      },
+      "score": "Goals",
+      "form": "Last 5"
     },
     "schedule": {
-      "noGames": "No games scheduled yet.",
+      "noGames": "No games yet.",
       "round": "Round {{round}}",
-      "recent": "Recent",
-      "today": "Today",
-      "upcoming": "Upcoming",
-      "recentGames": "Recent Games",
-      "recentGamesDescription": "Final scores from past",
-      "todaysSchedule": "Today's Schedule",
-      "todaysGamesDescription": "Games scheduled for today",
-      "upcomingGames": "Upcoming Games",
-      "upcomingGamesDescription": "Schedule for the next few days",
-      "pastGames": "Played Games",
       "empty": {
         "upcoming": "No upcoming game scheduled.",
         "today": "Nothing on today.",
         "recent": "No game has been played yet."
-      }
+      },
+      "view": {
+        "upcoming": "Upcoming",
+        "recent": "Results"
+      },
+      "team": "Team",
+      "allTeams": "All teams",
+      "undated": "Date not set yet"
     },
     "teams": {
       "noTeams": "No teams in this season yet.",
-      "manager": "Manager: {{name}}"
-    }
+      "place": "No. {{rank}}",
+      "next": "next game {{date}}"
+    },
+    "otherSeasons": "Other seasons"
   },
   "teamDetail": {
     "loading": "Loading team...",
     "notFound": "Team not found.",
     "backTo": "Back to {{name}}",
     "manager": "Manager: {{name}}",
-    "roster": "Roster ({{count}} players)",
     "noPlayers": "No players added yet.",
     "addPlayer": "+ Add Player",
     "playerTable": {
       "number": "#",
       "name": "Name",
       "position": "Position",
-      "actions": "Actions"
+      "actions": "Actions",
+      "numberLong": "Shirt number"
     },
     "games": {
-      "title": "Games",
-      "upcoming": "UPCOMING",
-      "recentResults": "RECENT RESULTS",
-      "noGames": "No games scheduled.",
       "win": "W",
       "loss": "L",
       "draw": "D",
-      "home": "vs",
-      "away": "at",
       "none": "No games yet.",
-      "result": {
-        "W": "WIN",
-        "D": "DRAW",
-        "L": "LOSS"
-      }
+      "next": "Next game",
+      "later": "Coming up",
+      "undated": "Without a date: {{count}}",
+      "follow": "Follow the game"
     },
     "confirm": {
       "deletePlayer": "Are you sure you want to delete this player?"
@@ -438,17 +423,13 @@
       "number": "Number",
       "position": "Position"
     },
-    "noPosition": "Position not set",
     "figures": {
       "rank": "Rank",
       "points": "Points",
       "record": "Goals"
     },
-    "form": {
-      "title": "Form — last {{count}} games",
-      "none": "No game played yet."
-    },
-    "manageTeam": "Manage team"
+    "manageTeam": "Manage team",
+    "showAll": "Show all ({{count}})"
   },
   "playerDetail": {
     "loading": "Loading player...",
@@ -1445,36 +1426,8 @@
     "LIBERO": "Libero"
   },
   "landing": {
-    "tagline": "Amateur sports management made simple",
-    "nav": {
-      "tournaments": "Tournaments",
-      "seasons": "Seasons",
-      "signIn": "Sign In",
-      "getStarted": "Get Started",
-      "dashboard": "Dashboard"
-    },
     "hero": {
-      "title": "Manage your league.\nRun your tournament.",
-      "subtitle": "All-in-one platform for amateur sports organizations. Create seasons, manage teams, schedule games, track stats, and run full tournaments — all in one place.",
-      "ctaStarted": "Get Started Free",
-      "ctaDashboard": "Go to Dashboard",
-      "ctaSignIn": "Sign In",
-      "ctaTournaments": "Browse Tournaments"
-    },
-    "stats": {
-      "teams": "Teams",
-      "teamsLabel": "managed with ease",
-      "schedules": "Schedules",
-      "schedulesLabel": "auto-generated",
-      "stats": "Stats",
-      "statsLabel": "tracked in real time"
-    },
-    "tournamentCta": {
-      "title": "Running a tournament?",
-      "description": "Create groups, generate round-robin schedules, manage playoff brackets, and track top scorers — everything you need for a full tournament.",
-      "explore": "Explore Tournaments",
-      "register": "Register as Tournament Manager",
-      "createAccount": "Create Account"
+      "ctaStarted": "Get Started Free"
     },
     "footer": "Amateur Team Manager. All rights reserved."
   },
@@ -1973,14 +1926,12 @@
     "teams": {
       "title": "Teams",
       "subtitle": "Every team in the app — squad, colours and the season it is playing.",
-      "view": "View",
       "searchPlaceholder": "Search a team…",
       "leagueFilter": "League",
       "allLeagues": "All leagues",
       "empty": "No team matches",
       "emptyHint": "Try a shorter name, or clear the league filter.",
       "noLeague": "No league yet",
-      "noSeason": "No season yet",
       "count_one": "{{count}} team",
       "count_other": "{{count}} teams"
     },
@@ -1990,9 +1941,6 @@
       "searchPlaceholder": "Search a player…",
       "sortPoints": "By points",
       "sortName": "By name",
-      "tableTitle": "Player statistics",
-      "player": "Player",
-      "team": "Team",
       "empty": "No player matches",
       "emptyHint": "Try a shorter name, or clear the league filter.",
       "count_one": "{{count}} player",
@@ -2001,7 +1949,6 @@
     "games": {
       "title": "Games",
       "subtitle": "What is being played now, what comes next and how the last round ended.",
-      "round": "Round {{round}}",
       "noTime": "TBC",
       "undated": "Date to be confirmed",
       "emptyHint": "Another league or another view may have something.",
@@ -2032,7 +1979,6 @@
       "seasonFilter": "Season",
       "allSeasons": "All seasons",
       "scope": "Top 50 by points",
-      "tableTitle": "Scoring leaders",
       "empty": "No statistics yet",
       "emptyHint": "Numbers appear once the first games have been played.",
       "sportFilter": "Sport"
@@ -2044,63 +1990,8 @@
       "ctaText": "Create a season, add the teams and let the schedule, the table and the player statistics take care of themselves."
     },
     "landing": {
-      "browse": "Browse competitions",
       "todayTitle": "Being played now",
-      "allGames": "All games →",
-      "exploreTitle": "Where to next",
-      "exploreSubtitle": "Public results, no account needed.",
-      "cards": {
-        "seasons": {
-          "title": "Seasons and leagues",
-          "text": "Tables, schedules and the result of every round — from a district league to a hobby one.",
-          "action": "Browse seasons"
-        },
-        "tournaments": {
-          "title": "Tournaments",
-          "text": "Groups, the play-off bracket and live results over a single weekend.",
-          "action": "Browse tournaments"
-        },
-        "teams": {
-          "title": "Teams and players",
-          "text": "Roster, form and personal statistics — a page you can send to anyone.",
-          "action": "Find a team"
-        }
-      },
-      "organisers": {
-        "kicker": "For organisers",
-        "title": "Generate the schedule in a minute. The app works out the rest.",
-        "text": "Create a season, add the teams and let the schedule be generated. The table, the player statistics and the history all follow from the results you enter at each game.",
-        "points": {
-          "schedule": "Rounds and return fixtures generated automatically",
-          "liveTable": "A live table while games are being played",
-          "playerStats": "Goals, assists and penalty minutes per player"
-        },
-        "cta": "Create a season",
-        "secondary": "How it works",
-        "previewUrl": "atm.cz/seasons/2026-2027",
-        "previewTitle": "Table after 12 games",
-        "previewNote": "Example of a public season page."
-      },
       "nextTitle": "Next games",
-      "registrations": {
-        "kicker": "Team applications",
-        "title": "Open registrations for your next season or tournament.",
-        "text": "Set a deadline, capacity, rules and entry fee. Share one public link and manage every application from a single inbox.",
-        "steps": {
-          "setup": "Set up the application form.",
-          "share": "Share the public link or QR code.",
-          "approve": "Approve teams and build the competition."
-        },
-        "cta": "Open applications",
-        "secondary": "See how it works",
-        "previewTitle": "Applications · Spring Cup",
-        "previewPlaces": "3 of 8 places",
-        "status": {
-          "new": "New",
-          "waiting": "Waiting list",
-          "approved": "Approved"
-        }
-      },
       "pricing": {
         "kicker": "Pricing",
         "title": "Small tournaments are free. Bigger ones cost a one-off fee.",
@@ -2210,6 +2101,50 @@
         "GROUP_STAGE": "GROUP STAGE",
         "PLAYOFF": "PLAY-OFF",
         "COMPLETED": "FINISHED"
+      }
+    },
+    "match": {
+      "live": "live",
+      "finished": "final",
+      "postponed": "postponed",
+      "cancelled": "cancelled",
+      "noResult": "no result",
+      "noDate": "No date",
+      "home": "home",
+      "away": "away",
+      "result": {
+        "W": "Win",
+        "D": "Draw",
+        "L": "Loss"
+      }
+    },
+    "home": {
+      "title": "Find your team",
+      "subtitle": "Schedules, results and tables of amateur competitions. No account needed.",
+      "search": "Team, player or competition",
+      "all": "All",
+      "tournaments": "Groups, bracket and results",
+      "organisers": {
+        "title": "Running a league or a tournament?",
+        "text": "You enter the teams. ATM makes the schedule and works out the table and the player statistics from the results.",
+        "league": {
+          "title": "League",
+          "points": [
+            "A schedule generated here or uploaded from Excel",
+            "Table, play-offs and player statistics",
+            "Team applications through one link"
+          ],
+          "action": "How a league works"
+        },
+        "tournament": {
+          "title": "Tournament",
+          "points": [
+            "Groups and bracket in a few clicks",
+            "Live results on a public page",
+            "Small tournaments are free"
+          ],
+          "action": "How a tournament works"
+        }
       }
     }
   },

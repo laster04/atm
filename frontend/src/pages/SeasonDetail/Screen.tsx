@@ -1,9 +1,9 @@
 import { JSX, useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { seasonApi, gameApi, gameStatisticApi } from '@/services/api';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
-import type { Season, Game, GroupTable, SeasonPlayoff, TopScorer } from '@/types';
+import { SeasonStatus, type Season, type Game, type GroupTable, type SeasonPlayoff, type TopScorer } from '@/types';
 import { mapArchivedPlayerStat } from '@/utils/archivedStats';
 import { LIVE_REFRESH_MS, hasLiveGames } from '@/utils/liveTable';
 
@@ -11,32 +11,22 @@ import StandingsTable from './components/StandingsTable';
 import ScheduleList from './components/ScheduleList';
 import TeamsGrid from './components/TeamsGrid';
 import { BarChart3, CalendarDays, Trophy, Users, LayoutGrid, Swords } from 'lucide-react';
-import { formatSeasonDate } from '@/utils/date';
-import { Panel, PublicHero, SectionTabs, SeasonStatusBadge, VisibilityBadge, type SectionTab } from '@/components/public';
+import { CompetitionHeader, Panel, SectionTabs, SeasonStatusBadge, VisibilityBadge, type SectionTab } from '@/components/public';
 import SeasonPlayoffBracket from '@/components/playoff/SeasonPlayoffBracket';
 import RegistrationButton from '@/components/registrations/RegistrationButton';
-import { seasonGameCount } from '@/utils/season';
 import { strictest } from '@/utils/visibility';
 
-import { StatsOverview } from "@/pages/SeasonDetail/components/StatsOverview.tsx";
+import Overview from './components/Overview';
+import { TabSeasonDetailType } from './tabs';
 import PlayersStatsTable from "@/pages/SeasonDetail/components/PlayersStatsTable.tsx";
 import { profileFor } from "@/utils/sportProfiles";
 import { leaguePath, seasonPath } from '@/utils/addresses';
 import { useOwnAddress, useRecordId } from '@/hooks/useRecordAddress';
 import { isGone, servedRecord } from '@/utils/servedRecord';
 
-export enum TabSeasonDetailType {
-  OVERVIEW = 'overview',
-  STANDINGS = 'standings',
-  PLAYOFF = 'playoff',
-  SCHEDULE = 'schedule',
-  TEAMS = 'teams',
-  PLAYERS = 'players'
-}
-
 export default function SeasonDetailScreen() {
   const { id, missing } = useRecordId();
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const activeTab = searchParams.get('tab') || TabSeasonDetailType.OVERVIEW;
 
@@ -96,13 +86,13 @@ export default function SeasonDetailScreen() {
             group: null,
             standings: standingsRes.data.map((row) => ({ ...row, inPlay: false, live: null })),
           }]);
-          setTopScorers(playerStatsRes.data.slice(0, 20).map(mapArchivedPlayerStat));
+          setTopScorers(playerStatsRes.data.map(mapArchivedPlayerStat));
           setPlayoff(playoffRes.data);
         } else {
           const [gamesRes, standingsRes, topScorersRes, playoffRes] = await Promise.all([
             gameApi.getBySeason(id),
             seasonApi.getStandingsByGroup(id),
-            gameStatisticApi.getTopScorersBySeason(id, 20),
+            gameStatisticApi.getTopScorersBySeason(id, 300),
             seasonApi.getPlayoff(id)
           ]);
           // The links to the games are made from their season.
@@ -134,67 +124,60 @@ export default function SeasonDetailScreen() {
   const isArchived = !!season.archivedAt;
 
   const tabs: { id: TabSeasonDetailType; label: string; icon: JSX.Element; content: JSX.Element }[] = [
-    { id: TabSeasonDetailType.OVERVIEW, label: t('seasonDetail.tabs.overview'), icon: <BarChart3 className="size-4" />, content: <StatsOverview seasonId={season.id} standings={standings} games={games} archived={isArchived} archivedGames={season.archivedGames} archivedGoals={season.archivedGoals} sport={season.league?.sportType} /> },
+    { id: TabSeasonDetailType.OVERVIEW, label: t('seasonDetail.tabs.overview'), icon: <BarChart3 className="size-4" />, content: <Overview season={season} tables={tables} games={games} topScorers={topScorers} /> },
+    ...(isArchived ? [] : [{ id: TabSeasonDetailType.SCHEDULE, label: t('seasonDetail.tabs.schedule'), icon: <CalendarDays className="size-4" />, content: <ScheduleList games={games} sport={season.league?.sportType} /> }]),
     { id: TabSeasonDetailType.STANDINGS, label: t('seasonDetail.tabs.standings'), icon: <Trophy className="size-4" />, content: <StandingsTable tables={tables} games={games} sport={season.league?.sportType} archived={isArchived} /> },
     // Only a season that has drawn its play-off gets the tab.
     ...(playoff ? [{ id: TabSeasonDetailType.PLAYOFF, label: t('playoff.title'), icon: <Swords className="size-4" />, content: <Panel flush title={t('playoff.title')}><SeasonPlayoffBracket playoff={playoff} /></Panel> }] : []),
-    ...(isArchived ? [] : [{ id: TabSeasonDetailType.SCHEDULE, label: t('seasonDetail.tabs.schedule'), icon: <CalendarDays className="size-4" />, content: <ScheduleList games={games} sport={season.league?.sportType} /> }]),
-    // A season with no teams (an archived one keeps none) gets no empty tab.
-    ...(season.teams?.length ? [{ id: TabSeasonDetailType.TEAMS, label: t('seasonDetail.tabs.teams'), icon: <LayoutGrid className="size-4" />, content: <TeamsGrid teams={season.teams} /> }] : []),
     // A sport that keeps no player numbers (volleyball) has nothing to list here.
     ...(profileFor(season.league?.sportType).stats.length
       ? [{ id: TabSeasonDetailType.PLAYERS, label: t('seasonDetail.tabs.players'), icon: <Users className="size-4" />, content: <PlayersStatsTable topScorers={topScorers || []} sport={season.league?.sportType} /> }]
       : []),
+    // A season with no teams (an archived one keeps none) gets no empty tab.
+    ...(season.teams?.length ? [{ id: TabSeasonDetailType.TEAMS, label: t('seasonDetail.tabs.teams'), icon: <LayoutGrid className="size-4" />, content: <TeamsGrid teams={season.teams} tables={tables} games={games} /> }] : []),
   ];
 
   const sectionTabs: SectionTab<TabSeasonDetailType>[] = tabs.map(({ id, label, icon }) => ({ value: id, label, icon }));
   const current = tabs.find((tab) => tab.id === activeTab) ?? tabs[0];
-  const teamCount = season._count?.seasonTeams ?? season._count?.teams ?? season.teams?.length ?? 0;
+  const sport = season.league && season.league.sportType !== 'OTHER' ? t(`sports.${season.league.sportType}`) : null;
 
   return (
     <>
       {/* The league is what people look for; the season name is usually just its years. */}
-      <PublicHero
+      <CompetitionHeader
         title={season.league?.name ?? season.name}
-        subtitle={season.league ? season.name : undefined}
-        sport={season.league?.sportType}
         logo={season.league?.logo}
-        actions={isArchived ? undefined : <RegistrationButton kind="season" id={season.id} />}
+        line={
+          <>
+            <span>{[sport, season.league && season.name].filter(Boolean).join(' · ')}</span>
+            {season.league && (
+              <Link to={leaguePath(season.league)} className="inline-flex min-h-8 items-center underline decoration-white/40 underline-offset-2 hover:decoration-white sm:hidden">
+                {t('seasonDetail.otherSeasons')}
+              </Link>
+            )}
+          </>
+        }
         badge={
           <>
-            <SeasonStatusBadge status={season.status} archived={isArchived} />
+            {/* A season being played needs no label; one that is not does. */}
+            {(isArchived || season.status !== SeasonStatus.ACTIVE) && <SeasonStatusBadge status={season.status} archived={isArchived} />}
             <VisibilityBadge visibility={strictest(season.league?.visibility, season.visibility)} />
           </>
         }
+        actions={isArchived ? undefined : <RegistrationButton kind="season" id={season.id} />}
         crumbs={[
           { label: t('public.nav.home'), to: '/' },
           { label: t('public.seasons.title'), to: '/seasons' },
           ...(season.league ? [{ label: season.league.name, to: leaguePath(season.league) }] : []),
           { label: season.name },
         ]}
-        meta={
-          <>
-            <span className="flex items-center gap-2">
-              <CalendarDays className="size-4 text-brand" />
-              {formatSeasonDate(season.startDate, i18n.language)} – {formatSeasonDate(season.endDate, i18n.language)}
-            </span>
-            <span className="flex items-center gap-2">
-              <Users className="size-4 text-brand" />
-              {t('public.teams.count', { count: teamCount })}
-            </span>
-            <span className="flex items-center gap-2">
-              <Trophy className="size-4 text-brand" />
-              {t('public.games.count', { count: isArchived ? seasonGameCount(season) : season._count?.games ?? games.length })}
-            </span>
-          </>
-        }
       />
 
       {below !== 'ready' ? note(t(below === 'failed' ? 'common.loadFailed' : 'seasonDetail.loading')) : (
         <>
           <SectionTabs tabs={sectionTabs} value={current.id} onChange={setActiveTab} />
 
-          <div className="mx-auto flex max-w-[1600px] flex-col gap-5 px-4 py-7 sm:px-8">
+          <div className="mx-auto flex max-w-[1600px] flex-col gap-3.5 px-3 py-3.5 sm:gap-5 sm:px-8 sm:py-6">
             {isArchived && (
               <div className="rounded-xl border border-warning-soft bg-warning-soft px-4 py-3 text-sm text-warning-strong">
                 {t('seasonDetail.archivedNotice')}

@@ -1,85 +1,45 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TopScorer, type SportType } from '@types';
-import { profileFor, rankColumn } from '@/utils/sportProfiles';
-import { EmptyState, Panel, TeamCrest, Th, Td, TableShell, HeadRow, TeamRow } from '@/components/public';
-import { playerPath, teamPath } from '@/utils/addresses';
+import { EmptyState, PlayerTable } from '@/components/public';
+import { profileFor } from '@/utils/sportProfiles';
+import type { SportType, TopScorer } from '@types';
+import TeamSelect from './TeamSelect';
 
-/** Gold, silver, bronze for the first three; the rest take the quiet chip. */
-const MEDALS = ['bg-brand text-brand-ink', 'bg-border text-subtle-foreground', 'bg-warning-soft text-warning-strong'];
+interface PlayersStatsTableProps {
+	topScorers: TopScorer[];
+	sport?: SportType;
+	/** The first five only, for the overview. */
+	compact?: boolean;
+	action?: React.ReactNode;
+}
 
-export default function PlayersStatsTable({ topScorers, sport }: { topScorers: TopScorer[]; sport?: SportType }) {
+const STEP = 20;
+
+/** The season's best players, all of them or one team's. */
+export default function PlayersStatsTable({ topScorers, sport, compact = false, action }: PlayersStatsTableProps) {
 	const { t } = useTranslation();
-	const profile = profileFor(sport);
-	const rank = rankColumn(profile);
-	// The ranked number is bold; hockey adds a points column of its own for it.
-	const columns = rank.key === 'rankTotal' ? [...profile.stats, 'rankTotal' as const] : profile.stats;
+	const [teamId, setTeamId] = useState('');
+	const [count, setCount] = useState(compact ? 5 : STEP);
 
-	if (profile.stats.length === 0) {
-		return <EmptyState title={t('stats.none')} />;
-	}
+	if (profileFor(sport).stats.length === 0) return <EmptyState title={t('stats.none')} />;
+	if (topScorers.length === 0) return <EmptyState title={t('seasonDetail.playersStats.noStats')} />;
 
-	if (topScorers.length === 0) {
-		return <EmptyState title={t('seasonDetail.playersStats.noStats')} />;
-	}
+	const teams = new Map(topScorers.flatMap(({ player }) => (player.team ? [[player.team.id, player.team] as const] : [])));
+	const shown = teamId ? topScorers.filter(({ player }) => player.team?.id === teamId) : topScorers;
 
 	return (
-		<Panel flush title={t('seasonDetail.playersStats.title')}>
-			<TableShell minWidth={720}>
-				<thead>
-					<HeadRow>
-						<Th className="w-14 text-center">{t('seasonDetail.playersStats.rank')}</Th>
-						<Th className="text-left">{t('seasonDetail.playersStats.player')}</Th>
-						<Th className="text-left">{t('seasonDetail.playersStats.team')}</Th>
-						<Th className="text-center">{t('seasonDetail.playersStats.gamesPlayed')}</Th>
-						{columns.map((key) => (
-							<Th key={key} className={`text-center ${key === rank.key ? 'text-foreground' : ''}`}>
-								{t(`stats.short.${key}`)}
-							</Th>
-						))}
-					</HeadRow>
-				</thead>
-				<tbody>
-					{topScorers.map((scorer, index) => (
-						<TeamRow key={scorer.player.id} color={scorer.player.team?.primaryColor}>
-							<Td className="text-center">
-								<span
-									className={`inline-flex size-6 items-center justify-center rounded-full text-xs font-extrabold ${
-										MEDALS[index] ?? ''
-									}`}
-								>
-									{index + 1}
-								</span>
-							</Td>
-							<Td className="text-left">
-								<Link to={playerPath(scorer.player, scorer.player.team)} className="font-semibold hover:text-primary">
-									{scorer.player.name}
-								</Link>
-								{scorer.player.number != null && (
-									<span className="ml-2 text-xs text-muted-foreground">#{scorer.player.number}</span>
-								)}
-							</Td>
-							<Td className="text-left">
-								{scorer.player.team && (
-									<Link
-										to={teamPath(scorer.player.team)}
-										className="flex items-center gap-2.5 text-subtle-foreground hover:text-foreground"
-									>
-										<TeamCrest team={scorer.player.team} size={24} />
-										<span className="truncate">{scorer.player.team.name}</span>
-									</Link>
-								)}
-							</Td>
-							<Td className="text-center">{scorer.gamesPlayed}</Td>
-							{columns.map((key) => (
-								<Td key={key} className={`text-center ${key === rank.key ? 'text-[15px] font-extrabold' : ''}`}>
-									{scorer[key] ?? 0}
-								</Td>
-							))}
-						</TeamRow>
-					))}
-				</tbody>
-			</TableShell>
-		</Panel>
+		<div className="flex flex-col gap-3.5">
+			{!compact && teams.size > 1 && (
+				<TeamSelect teams={[...teams.values()]} value={teamId} onChange={(team) => { setTeamId(team); setCount(STEP); }} />
+			)}
+			<PlayerTable
+				title={t('seasonDetail.playersStats.title')}
+				rows={shown.slice(0, count)}
+				sport={sport}
+				compact={compact}
+				action={action}
+				onMore={!compact && shown.length > count ? () => setCount((value) => value + STEP) : undefined}
+			/>
+		</div>
 	);
 }

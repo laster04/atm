@@ -74,13 +74,13 @@ const hidden = (html) => html.replace('</head>', () => `  ${NOINDEX}\n  </head>`
  * thing on the page and the app would find it only once it runs. The app's own
  * files still go first; giving the photograph priority only slowed them. `sport` is null
  * on a page about no sport in particular, and missing where there is no
- * photograph. The widths are those of the app (components/public/PublicHero.tsx).
+ * photograph; `wideOnly` marks the home page, which shows none on a phone. The widths are those of the app (components/public/PublicHero.tsx).
  */
-function heroLinks({ sport }, heroes) {
+function heroLinks({ sport, wideOnly }, heroes) {
   const name = sport === undefined ? undefined : heroes[sport ?? 'HOCKEY']
   if (!name) return []
   const link = (file, media) => `<link rel="preload" as="image" type="image/webp" href="/images/hero/${file}.webp" media="${media}" />`
-  return [link(`${name}-sm`, '(max-width: 640px)'), link(name, '(min-width: 640.02px)')]
+  return [...(wideOnly ? [] : [link(`${name}-sm`, '(max-width: 640px)')]), link(name, '(min-width: 640.02px)')]
 }
 
 /**
@@ -129,7 +129,8 @@ function written(html, head, { path, language, text, site, heroes, negotiated, c
     .replace('<div id="root"></div>', (root) => `${root}\n    ${plain}`)
 }
 
-const WITHOUT_HERO = ['login', 'register']
+/** Pages whose heading stands on a plain band, or has none: no photograph to ask for. */
+const WITHOUT_HERO = ['login', 'register', 'leagues', 'seasons', 'teams', 'games', 'tournaments', 'stats', 'players']
 
 /** The pages that are the same for everyone, and the help articles. */
 function fixedPages({ pages, localized, articles, firstArticle, texts, site }) {
@@ -153,7 +154,7 @@ function fixedPages({ pages, localized, articles, firstArticle, texts, site }) {
     return {
       path: pathname,
       head: {
-        title, description, heading: title, sport: null, name: text.nav[key], home, crumbs: isHome ? null : [],
+        title, description, heading: title, sport: null, wideOnly: isHome, name: text.nav[key], home, crumbs: isHome ? null : [],
         // For everyone else: the address that follows the visitor, or English.
         languages: { ...paths, 'x-default': isHome ? '/' : paths.en },
         links: [...others, ...(isHome ? sections.map((path) => ({ path, name: text.nav[path.slice(1)] })) : [])],

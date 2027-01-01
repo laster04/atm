@@ -4,7 +4,8 @@ import { ArrowDown, ArrowUp, Radio } from 'lucide-react';
 import { Game, GameStatus, GroupTable, SportType } from '@types';
 import { hasLiveGames, liveTone } from '@/utils/liveTable';
 import { volleyballSplit } from '@/utils/volleyballTable';
-import { EmptyState, Panel, TeamCrest, Th, Td, TableShell, HeadRow } from '@/components/public';
+import { EmptyState, FormMarks, Panel, TeamCrest, Th, Td, TableShell, HeadRow } from '@/components/public';
+import { lastResults } from '@/utils/form';
 import { teamPath } from '@/utils/addresses';
 
 interface StandingsTableProps {
@@ -15,9 +16,16 @@ interface StandingsTableProps {
 	sport?: SportType;
 	/** An archived season has no games left, only its frozen table. */
 	archived?: boolean;
+	/** The short table of the overview, on every screen width. */
+	compact?: boolean;
+	action?: React.ReactNode;
 }
 
-export default function StandingsTable({ tables, games, sport, archived }: StandingsTableProps) {
+/**
+ * On a phone the table keeps the place, the team, the games played, the score
+ * and the points, so nothing has to be scrolled sideways to see who leads.
+ */
+export default function StandingsTable({ tables, games, sport, archived, compact = false, action }: StandingsTableProps) {
 	const { t } = useTranslation();
 	const volleyball = sport === SportType.VOLLEYBALL;
 	const standings = tables.flatMap((table) => table.standings);
@@ -35,10 +43,15 @@ export default function StandingsTable({ tables, games, sport, archived }: Stand
 		return <EmptyState title={t('seasonDetail.standings.noData')} />;
 	}
 
+	const wide = compact ? 'hidden' : 'hidden md:table-cell';
+	const narrow = compact ? '' : 'md:hidden';
+	const showForm = !compact && played > 0 && !archived;
+
 	return (
 		<Panel
 			flush
-			title={t('seasonDetail.standings.tableTitle', { count: played })}
+			title={compact ? t('seasonDetail.tabs.standings') : t('seasonDetail.standings.tableTitle', { count: played })}
+			action={action}
 			description={
 				live ? (
 					<span className="flex items-center gap-2">
@@ -48,27 +61,27 @@ export default function StandingsTable({ tables, games, sport, archived }: Stand
 				) : undefined
 			}
 		>
-			<TableShell minWidth={760}>
+			<TableShell minWidth={0}>
 				<thead>
 					<HeadRow>
-						<Th className="w-14 text-center">{t('seasonDetail.standings.rank')}</Th>
-						<Th className="text-left">{t('seasonDetail.standings.team')}</Th>
-						<Th className="text-center">{t('seasonDetail.standings.played')}</Th>
+						<Th className="w-10 !px-1 text-center sm:w-14">{t('seasonDetail.standings.rank')}</Th>
+						<Th className="!pl-1 text-left">{t('seasonDetail.standings.team')}</Th>
+						<Th className="w-8 !px-1 text-center sm:w-12">{t('seasonDetail.standings.played')}</Th>
 						{volleyball ? (
 							<>
 								{(['v3', 'v2', 'p1', 'p0'] as const).map((key) => (
-									<Th key={key} className="text-center">
+									<Th key={key} className={`text-center ${wide}`}>
 										<abbr title={t(`seasonDetail.standings.volleyball.${key}Title`)} className="no-underline">
 											{t(`seasonDetail.standings.volleyball.${key}`)}
 										</abbr>
 									</Th>
 								))}
-								<Th className="text-center">
+								<Th className="w-16 !px-1 text-center">
 									<abbr title={t('seasonDetail.standings.volleyball.setsTitle')} className="no-underline">
 										{t('seasonDetail.standings.volleyball.sets')}
 									</abbr>
 								</Th>
-								<Th className="text-center">
+								<Th className={`text-center ${wide}`}>
 									<abbr title={t('seasonDetail.standings.volleyball.ballsTitle')} className="no-underline">
 										{t('seasonDetail.standings.volleyball.balls')}
 									</abbr>
@@ -76,15 +89,17 @@ export default function StandingsTable({ tables, games, sport, archived }: Stand
 							</>
 						) : (
 							<>
-								<Th className="text-center">{t('seasonDetail.standings.wins')}</Th>
-								<Th className="text-center">{t('seasonDetail.standings.draws')}</Th>
-								<Th className="text-center">{t('seasonDetail.standings.losses')}</Th>
-								<Th className="text-center">{t('seasonDetail.standings.goalsFor')}</Th>
-								<Th className="text-center">{t('seasonDetail.standings.goalsAgainst')}</Th>
-								<Th className="text-center">{t('seasonDetail.standings.goalDifference')}</Th>
+								<Th className={`text-center ${wide}`}>{t('seasonDetail.standings.wins')}</Th>
+								<Th className={`text-center ${wide}`}>{t('seasonDetail.standings.draws')}</Th>
+								<Th className={`text-center ${wide}`}>{t('seasonDetail.standings.losses')}</Th>
+								<Th className={`text-center ${wide}`}>{t('seasonDetail.standings.goalsFor')}</Th>
+								<Th className={`text-center ${wide}`}>{t('seasonDetail.standings.goalsAgainst')}</Th>
+								<Th className={`text-center ${wide}`}>{t('seasonDetail.standings.goalDifference')}</Th>
+								<Th className={`w-16 !px-1 text-center ${narrow}`}>{t('seasonDetail.standings.score')}</Th>
 							</>
 						)}
-						<Th className="text-center text-foreground">{t('seasonDetail.standings.points')}</Th>
+						{showForm && <Th className={`w-32 ${wide}`}>{t('seasonDetail.standings.form')}</Th>}
+						<Th className="w-14 !px-1 !pr-3 text-center text-foreground sm:w-20">{t('seasonDetail.standings.points')}</Th>
 					</HeadRow>
 				</thead>
 				<tbody>
@@ -94,7 +109,7 @@ export default function StandingsTable({ tables, games, sport, archived }: Stand
 						...(divided
 							? [
 									<tr key={`head-${table.group?.id ?? 'unplaced'}`} className="border-t border-border-subtle">
-										<Td colSpan={volleyball ? 9 : 10} className="bg-muted/60 text-[11px] font-bold uppercase tracking-wide">
+										<Td colSpan={12} className="bg-muted/60 text-[11px] font-bold uppercase tracking-wide">
 											{table.group?.name ?? t('seasonDetail.standings.unplaced')}
 										</Td>
 									</tr>,
@@ -103,6 +118,7 @@ export default function StandingsTable({ tables, games, sport, archived }: Stand
 						...table.standings.map((row) => {
 							const tone = liveTone(row);
 							const color = row.team.primaryColor;
+							const form = showForm ? lastResults(games, row.team.id, 5) : [];
 							return (
 								<tr
 									key={row.team.id}
@@ -112,7 +128,7 @@ export default function StandingsTable({ tables, games, sport, archived }: Stand
 										boxShadow: color ? `inset 4px 0 0 ${color}` : undefined,
 									}}
 								>
-									<Td className="text-center">
+									<Td className="!px-1 text-center">
 										<span className="inline-flex items-center gap-1 font-bold">
 											{row.rank}
 											{tone.direction !== 0 && (
@@ -133,11 +149,14 @@ export default function StandingsTable({ tables, games, sport, archived }: Stand
 											)}
 										</span>
 									</Td>
-									<Td className="text-left">
-										<div className="flex items-center gap-2.5">
-											<TeamCrest team={row.team} size={26} />
-											<Link to={teamPath(row.team)} className="font-semibold hover:text-primary">
-												{row.team.name}
+									<Td className="!py-0.5 !pl-1 text-left">
+										<div className="flex items-center gap-2">
+											<Link to={teamPath(row.team)} className="flex min-h-11 items-center gap-2.5 py-1 text-[15px] font-semibold leading-tight hover:text-primary">
+												<TeamCrest team={row.team} size={26} />
+												<span className="flex flex-col gap-1">
+													{row.team.name}
+													<FormMarks results={form} className={narrow} />
+												</span>
 											</Link>
 											{tone.inPlay && (
 												<span
@@ -157,23 +176,23 @@ export default function StandingsTable({ tables, games, sport, archived }: Stand
 											)}
 										</div>
 									</Td>
-									<Td className="text-center">{row.played}</Td>
+									<Td className="!px-1 text-center">{row.played}</Td>
 									{volleyball ? (
 										<>
 											{Object.values(volleyballSplit(row)).map((count, index) => (
-												<Td key={index} className="text-center">{count}</Td>
+												<Td key={index} className={`text-center ${wide}`}>{count}</Td>
 											))}
-											<Td className="text-center tabular-nums">{row.goalsFor}:{row.goalsAgainst}</Td>
-											<Td className="text-center tabular-nums">{row.partPointsFor}:{row.partPointsAgainst}</Td>
+											<Td className="!px-1 text-center tabular-nums">{row.goalsFor}:{row.goalsAgainst}</Td>
+											<Td className={`text-center tabular-nums ${wide}`}>{row.partPointsFor}:{row.partPointsAgainst}</Td>
 										</>
 									) : (
 										<>
-											<Td className="text-center">{row.wins}</Td>
-											<Td className="text-center">{row.draws}</Td>
-											<Td className="text-center">{row.losses}</Td>
-											<Td className="text-center">{row.goalsFor}</Td>
-											<Td className="text-center">{row.goalsAgainst}</Td>
-											<Td className="text-center">
+											<Td className={`text-center ${wide}`}>{row.wins}</Td>
+											<Td className={`text-center ${wide}`}>{row.draws}</Td>
+											<Td className={`text-center ${wide}`}>{row.losses}</Td>
+											<Td className={`text-center ${wide}`}>{row.goalsFor}</Td>
+											<Td className={`text-center ${wide}`}>{row.goalsAgainst}</Td>
+											<Td className={`text-center ${wide}`}>
 												<span
 													className={`font-semibold ${
 														row.goalDifference > 0 ? 'text-success-strong' : row.goalDifference < 0 ? 'text-destructive-strong' : ''
@@ -182,9 +201,11 @@ export default function StandingsTable({ tables, games, sport, archived }: Stand
 													{row.goalDifference > 0 ? '+' : ''}{row.goalDifference}
 												</span>
 											</Td>
+											<Td className={`!px-1 text-center tabular-nums text-subtle-foreground ${narrow}`}>{row.goalsFor}:{row.goalsAgainst}</Td>
 										</>
 									)}
-									<Td className="text-center text-[15px] font-extrabold">
+									{showForm && <Td className={wide}><FormMarks results={form} /></Td>}
+									<Td className="!px-1 !pr-3 text-center text-base font-extrabold">
 										{row.points}
 										{row.live && row.live.points !== row.points && (
 											<span className="ml-1 text-[11px] font-semibold text-muted-foreground">→ {row.live.points}</span>

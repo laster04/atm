@@ -1,7 +1,7 @@
-import { Link } from 'react-router-dom';
-import { ChevronRight } from 'lucide-react';
 import type { Team } from '@types';
 import TeamCrest from './TeamCrest';
+import Crumbs from './Crumbs';
+import ShareButton from './ShareButton';
 import type { Crumb } from './PublicHero';
 
 interface TeamHeroBandProps {
@@ -26,53 +26,32 @@ export default function TeamHeroBand({ team, subtitle, crumbs, figures, children
 	return (
 		<section className="relative overflow-hidden" style={{ backgroundColor: color }}>
 			<div className="absolute inset-0 bg-navy/35" aria-hidden />
-			<span
-				aria-hidden
-				className="absolute -right-20 -top-32 size-[420px] rounded-full bg-white/[0.07]"
-			/>
-			<div className="relative mx-auto flex max-w-[1600px] flex-col gap-5 px-4 pb-6 pt-7 sm:px-8">
-				{crumbs && crumbs.length > 0 && (
-					<nav className="flex flex-wrap items-center gap-1.5 text-xs text-white/60">
-						{crumbs.map((crumb, index) => (
-							<span key={`${crumb.label}-${index}`} className="flex items-center gap-1.5">
-								{crumb.to ? (
-									<Link to={crumb.to} className="hover:text-white">{crumb.label}</Link>
-								) : (
-									<span className="text-white/90">{crumb.label}</span>
-								)}
-								{index < crumbs.length - 1 && <ChevronRight className="size-3" />}
-							</span>
-						))}
-					</nav>
-				)}
+			<div className="relative mx-auto flex max-w-[1600px] flex-col gap-4 px-4 pb-4 pt-4 sm:px-8 sm:pb-6 sm:pt-5">
+				{crumbs && crumbs.length > 0 && <Crumbs crumbs={crumbs} />}
 
-				<div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-					<div className="flex min-w-0 items-center gap-4 sm:gap-6">
-						<span className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-white shadow-lg sm:size-20">
-							<TeamCrest team={team} size={56} className="!bg-transparent !text-current" />
+				<div className="flex flex-col gap-4 md:flex-row md:items-center">
+					<div className="flex min-w-0 flex-1 items-center gap-3.5 sm:gap-5">
+						<span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white shadow-lg sm:size-20">
+							<TeamCrest team={team} size={44} className="sm:!size-14" />
 						</span>
-						<div className="flex min-w-0 flex-col gap-1.5">
-							<h1 className="truncate text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-[38px]">
+						<div className="flex min-w-0 flex-1 flex-col gap-1">
+							<h1 className="text-[22px] font-extrabold leading-tight tracking-tight text-white [overflow-wrap:anywhere] sm:text-[36px]">
 								{team.name}
 							</h1>
-							{subtitle && <div className="flex flex-wrap items-center gap-3 text-sm text-white/80">{subtitle}</div>}
+							{subtitle && <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-white/90">{subtitle}</div>}
 						</div>
+						<ShareButton title={team.name} />
 					</div>
 
 					{figures && figures.length > 0 && (
-						<div className="flex gap-3 sm:ml-auto">
+						<dl className="grid auto-cols-fr grid-flow-col gap-2 sm:gap-3">
 							{figures.map((figure) => (
-								<div
-									key={figure.label}
-									className="flex min-w-20 flex-col items-center gap-0.5 rounded-xl bg-white/15 px-4 py-3"
-								>
-									<span className="text-xl font-extrabold leading-tight text-white sm:text-2xl">{figure.value}</span>
-									<span className="text-[10px] font-semibold uppercase tracking-wider text-white/75">
-										{figure.label}
-									</span>
+								<div key={figure.label} className="flex flex-col gap-0.5 rounded-xl bg-black/20 px-3 py-2 sm:min-w-24 sm:px-4 sm:py-3">
+									<dt className="text-xs text-white/90">{figure.label}</dt>
+									<dd className="text-lg font-extrabold leading-tight text-white sm:text-2xl">{figure.value}</dd>
 								</div>
 							))}
-						</div>
+						</dl>
 					)}
 				</div>
 

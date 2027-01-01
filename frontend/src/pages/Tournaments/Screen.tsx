@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Search, Trophy } from 'lucide-react';
+import { ArrowRight, Trophy } from 'lucide-react';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { tournamentSeriesApi } from '@/services/api';
 import type { TournamentSeries } from '@types';
-import { EmptyState, PublicHero } from '@/components/public';
+import { EmptyState, ListHeader, SearchField } from '@/components/public';
 import FilterTabs, { type FilterTab } from '@/components/public/FilterTabs';
 import ApplicationsOpenBadge from '@/components/registrations/ApplicationsOpenBadge';
 import LogoImage from '@/components/LogoImage';
@@ -46,34 +46,23 @@ export default function TournamentsScreen() {
 
 	return (
 		<>
-			<PublicHero
-				kicker={t('public.hero.kicker')}
+			<ListHeader
 				title={t('public.tournaments.title')}
 				subtitle={t('public.tournaments.subtitle')}
 				crumbs={[{ label: t('public.nav.home'), to: '/' }, { label: t('public.nav.tournaments') }]}
-				sport={series[0]?.sportType}
 			/>
 
-			<div className="mx-auto flex max-w-[1600px] flex-col gap-6 px-4 py-7 sm:px-8">
-				<div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+			<div className="mx-auto flex max-w-[1600px] flex-col gap-3.5 px-3 py-3.5 sm:gap-5 sm:px-8 sm:py-6">
+				<div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3.5">
 					{series.some((row) => row.registrationOpen) && <FilterTabs tabs={tabs} value={filter} onChange={setFilter} />}
-					<div className="flex h-10 items-center gap-2.5 rounded-lg border border-border bg-card px-3.5 sm:w-72">
-						<Search className="size-4 shrink-0 text-muted-foreground" />
-						<input
-							value={search}
-							onChange={(event) => setSearch(event.target.value)}
-							placeholder={t('public.tournaments.searchPlaceholder')}
-							aria-label={t('public.tournaments.searchPlaceholder')}
-							className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
-						/>
-					</div>
-					<span className="text-sm text-muted-foreground sm:ml-auto">
+					<SearchField label={t('public.tournaments.searchPlaceholder')} value={search} onChange={setSearch} />
+					<span className="px-1 text-sm text-subtle-foreground sm:ml-auto">
 						{t('public.tournaments.count', { count: visible.length })}
 					</span>
 				</div>
 
 				{loading ? (
-					<div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+					<div className="grid gap-3.5 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
 						{[0, 1, 2].map((key) => (
 							<div key={key} className="h-44 animate-pulse rounded-2xl border border-border bg-card" />
 						))}
@@ -85,7 +74,7 @@ export default function TournamentsScreen() {
 						hint={t('public.tournaments.emptyHint')}
 					/>
 				) : (
-					<div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+					<div className="grid gap-3.5 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
 						{visible.map((row) => (
 							<Link
 								key={row.id}
@@ -104,7 +93,7 @@ export default function TournamentsScreen() {
 												</span>
 											}
 										/>
-										<h2 className="truncate text-xl font-bold leading-tight">{row.name}</h2>
+										<h2 className="text-xl font-bold leading-tight [overflow-wrap:anywhere]">{row.name}</h2>
 									</div>
 									<div className="flex shrink-0 flex-col items-end gap-1.5">
 										<span className="rounded-full bg-accent px-2.5 py-1 text-[11px] font-bold tracking-wide text-accent-foreground">

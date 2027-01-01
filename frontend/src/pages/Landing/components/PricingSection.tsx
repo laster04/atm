@@ -40,7 +40,7 @@ export default function PricingSection({ signedIn }: { signedIn: boolean }) {
 	const currency = languageOf(i18n.language)?.code === 'de' ? 'EUR' : 'CZK';
 
 	return (
-		<section ref={section} id="cenik" className="mx-auto w-full max-w-[1600px] px-4 py-14 sm:px-8">
+		<section ref={section} id="cenik" className="mx-auto w-full max-w-[1600px] scroll-mt-14 px-4 py-10 sm:scroll-mt-[68px] sm:px-8 sm:py-14">
 			<div className="flex max-w-3xl flex-col gap-3">
 				<span className="text-xs font-bold uppercase tracking-[0.08em] text-primary">{t('public.landing.pricing.kicker')}</span>
 				<h2 className="text-[28px] font-extrabold leading-tight tracking-tight sm:text-[34px]">{t('public.landing.pricing.title')}</h2>

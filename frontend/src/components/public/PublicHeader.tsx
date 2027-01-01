@@ -15,7 +15,7 @@ import {
 	DropdownMenuTrigger
 } from '@components/base/dropdown-menu';
 import SearchBox from './SearchBox';
-import logoImage from '@/assets/logo.webp';
+import markImage from '@/assets/mark.png';
 
 /** The competition entries live behind one menu; the rest are flat links. */
 const COMPETITIONS = [
@@ -33,22 +33,13 @@ const SECTIONS = [
 	{ to: '/docs', key: 'public.nav.docs' },
 ];
 
-interface PublicHeaderProps {
-	/**
-	 * The landing page puts the header on top of its hero, where a white bar
-	 * would cut the photograph in half.
-	 */
-	variant?: 'solid' | 'overlay';
-}
-
-export default function PublicHeader({ variant = 'solid' }: PublicHeaderProps) {
+/** One dark bar on every public page; the phone menu opens under it. */
+export default function PublicHeader() {
 	const { t, i18n } = useTranslation();
 	const switchLanguage = useSwitchLanguage();
 	const { user, logout } = useAuth();
 	const navigate = useNavigate();
 	const [mobileOpen, setMobileOpen] = useState(false);
-
-	const overlay = variant === 'overlay';
 
 	const handleLogout = () => {
 		logout();
@@ -60,30 +51,22 @@ export default function PublicHeader({ variant = 'solid' }: PublicHeaderProps) {
 		[
 			'rounded-lg px-3 py-2 text-sm transition-colors',
 			isActive
-				? overlay ? 'bg-white/15 font-semibold text-white' : 'bg-accent font-semibold text-accent-foreground'
-				: overlay ? 'font-medium text-white/85 hover:text-white' : 'font-medium text-subtle-foreground hover:text-foreground',
+				? 'bg-white/15 font-semibold text-white'
+				: 'font-medium text-white/85 hover:text-white',
 		].join(' ');
 
 	return (
-		<header
-			className={
-				overlay
-					? 'absolute inset-x-0 top-0 z-30'
-					: 'sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur-sm'
-			}
-		>
-			<div className="mx-auto flex h-[68px] max-w-[1600px] items-center gap-6 px-4 py-3 sm:px-8">
-				<Link to={localizedPath('home', i18n.language)} className="shrink-0">
-					<img src={logoImage} alt="ATM" width={60} height={36} className="h-8 w-auto sm:h-9" />
+		<header className="sticky top-0 z-30 bg-navy text-white">
+			<div className="mx-auto flex h-14 max-w-[1600px] items-center gap-6 px-4 sm:h-[68px] sm:px-8">
+				<Link to={localizedPath('home', i18n.language)} className="flex shrink-0 items-center gap-2.5">
+					<img src={markImage} alt="" width={200} height={158} className="h-7 w-auto sm:h-8" />
+					<span className="text-xl font-extrabold tracking-tight">ATM</span>
 				</Link>
 
 				<nav className="hidden flex-1 items-center gap-1 lg:flex">
 					<DropdownMenu>
 						<DropdownMenuTrigger
-							className={[
-								'flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium outline-none transition-colors',
-								overlay ? 'text-white/85 hover:text-white' : 'text-subtle-foreground hover:text-foreground',
-							].join(' ')}
+							className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium outline-none transition-colors text-white/85 hover:text-white"
 						>
 							{t('public.nav.competitions')}
 							<ChevronDown className="size-3.5" />
@@ -104,16 +87,13 @@ export default function PublicHeader({ variant = 'solid' }: PublicHeaderProps) {
 					))}
 				</nav>
 
-				<SearchBox tone={overlay ? 'dark' : 'light'} className="ml-auto hidden w-64 xl:block" />
+				<SearchBox tone="dark" className="ml-auto hidden w-64 xl:block" />
 
 				<div className="ml-auto flex items-center gap-2 xl:ml-0">
 					<DropdownMenu>
 						<DropdownMenuTrigger
 							aria-label={t('language.choose')}
-							className={[
-								'hidden h-10 items-center rounded-lg px-3 text-sm font-semibold outline-none transition-colors sm:flex',
-								overlay ? 'text-white/85 hover:text-white' : 'text-subtle-foreground hover:text-foreground',
-							].join(' ')}
+							className="hidden h-10 items-center rounded-lg px-3 text-sm font-semibold outline-none transition-colors sm:flex text-white/85 hover:text-white"
 						>
 							{languageOf(i18n.language)?.short ?? 'EN'}
 						</DropdownMenuTrigger>
@@ -129,10 +109,7 @@ export default function PublicHeader({ variant = 'solid' }: PublicHeaderProps) {
 					{user ? (
 						<DropdownMenu>
 							<DropdownMenuTrigger
-								className={[
-									'flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold outline-none transition-colors',
-									overlay ? 'text-white hover:bg-white/10' : 'text-foreground hover:bg-muted',
-								].join(' ')}
+								className="flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold outline-none transition-colors text-white hover:bg-white/10"
 							>
 								<UserCircle className="size-5" />
 								<span className="hidden max-w-32 truncate sm:block">{user.name}</span>
@@ -157,10 +134,7 @@ export default function PublicHeader({ variant = 'solid' }: PublicHeaderProps) {
 					) : (
 						<Link
 							to="/login"
-							className={[
-								'flex h-10 items-center rounded-lg px-4 text-sm font-semibold transition-opacity hover:opacity-90',
-								overlay ? 'bg-card text-foreground' : 'bg-primary text-primary-foreground',
-							].join(' ')}
+							className="flex h-10 items-center rounded-lg px-4 text-sm font-semibold transition-opacity hover:opacity-90 bg-white/10 text-white sm:bg-card sm:text-foreground"
 						>
 							{t('public.nav.signIn')}
 						</Link>
@@ -170,10 +144,7 @@ export default function PublicHeader({ variant = 'solid' }: PublicHeaderProps) {
 						type="button"
 						onClick={() => setMobileOpen((open) => !open)}
 						aria-label={t('nav.toggleMenu')}
-						className={[
-							'flex size-11 items-center justify-center rounded-lg lg:hidden',
-							overlay ? 'text-white' : 'text-foreground',
-						].join(' ')}
+						className="flex size-11 items-center justify-center rounded-lg lg:hidden text-white"
 					>
 						{mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
 					</button>

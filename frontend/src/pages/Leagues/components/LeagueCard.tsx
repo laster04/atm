@@ -24,7 +24,7 @@ export default function LeagueCard({ league }: { league: League }) {
 			<div className="relative flex items-start justify-between gap-3">
 				<div className="flex min-w-0 items-center gap-3.5">
 					<LeagueLogo name={league.name} logo={league.logo} />
-					<h2 className="truncate text-xl font-bold leading-tight">{league.name}</h2>
+					<h2 className="text-xl font-bold leading-tight [overflow-wrap:anywhere]">{league.name}</h2>
 				</div>
 				<div className="flex shrink-0 flex-col items-end gap-1.5">
 					<span className="rounded-full bg-accent px-2.5 py-1 text-[11px] font-bold tracking-wide text-accent-foreground">

@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CalendarDays, Search } from 'lucide-react';
+import { CalendarDays } from 'lucide-react';
 import { seasonApi } from '@/services/api';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
-import { SeasonStatus, SportType, type Season } from '@types';
-import { EmptyState, PublicHero } from '@/components/public';
+import { SeasonStatus, type Season } from '@types';
+import { EmptyState, ListHeader, SearchField } from '@/components/public';
 import FilterTabs, { type FilterTab } from '@/components/public/FilterTabs';
 import SeasonCard from './components/SeasonCard';
 
@@ -53,36 +53,22 @@ export default function SeasonsScreen() {
 		});
 	}, [seasons, filter, search]);
 
-	// The hero photograph follows whatever sport the listed seasons are in.
-	const sport = seasons.find((season) => season.league?.sportType)?.league?.sportType as SportType | undefined;
-
 	return (
 		<>
-			<PublicHero
-				kicker={t('public.hero.kicker')}
+			<ListHeader
 				title={t('public.seasons.title')}
 				subtitle={t('public.seasons.subtitle')}
 				crumbs={[{ label: t('public.nav.home'), to: '/' }, { label: t('public.seasons.title') }]}
-				sport={sport}
 			/>
 
-			<div className="mx-auto flex max-w-[1600px] flex-col gap-6 px-4 py-7 sm:px-8">
-				<div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+			<div className="mx-auto flex max-w-[1600px] flex-col gap-3.5 px-3 py-3.5 sm:gap-5 sm:px-8 sm:py-6">
+				<div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3.5">
 					<FilterTabs tabs={tabs} value={filter} onChange={setFilter} />
-					<div className="flex h-10 items-center gap-2.5 rounded-lg border border-border bg-card px-3.5 sm:ml-auto sm:w-64">
-						<Search className="size-4 shrink-0 text-muted-foreground" />
-						<input
-							value={search}
-							onChange={(event) => setSearch(event.target.value)}
-							placeholder={t('public.seasons.searchPlaceholder')}
-							aria-label={t('public.seasons.searchPlaceholder')}
-							className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
-						/>
-					</div>
+					<SearchField label={t('public.seasons.searchPlaceholder')} value={search} onChange={setSearch} className="sm:ml-auto sm:w-80" />
 				</div>
 
 				{loading ? (
-					<div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+					<div className="grid gap-3.5 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
 						{[0, 1, 2].map((key) => (
 							<div key={key} className="h-48 animate-pulse rounded-2xl border border-border bg-card" />
 						))}
@@ -94,7 +80,7 @@ export default function SeasonsScreen() {
 						hint={t('public.seasons.emptyHint')}
 					/>
 				) : (
-					<div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+					<div className="grid gap-3.5 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
 						{visible.map((season) => (
 							<SeasonCard key={season.id} season={season} />
 						))}

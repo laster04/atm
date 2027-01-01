@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useSwitchLanguage } from '@/hooks/useSwitchLanguage';
 import { menuLanguages } from '@/i18n/languages';
 import { localizedPath, translatedPath } from '@/i18n/localized';
-import logoImage from '@/assets/logo.webp';
+import markImage from '@/assets/mark.png';
 import { openCookieSettings } from '@/components/CookieConsent';
 import { COMPANY, phoneHref } from '@/content/company';
 
@@ -56,16 +56,10 @@ export default function PublicFooter() {
 			<div className="mx-auto flex max-w-[1600px] flex-col gap-8 px-4 py-10 sm:px-8">
 				<div className="flex flex-col gap-8 sm:flex-row sm:gap-16">
 					<div className="flex max-w-sm flex-col gap-3">
-						{/* The mark is drawn for light surfaces; on navy it is flattened to white
-					    rather than sat in a white chip. */}
-					<img
-						src={logoImage}
-						alt="ATM"
-						width={60}
-						height={36}
-						className="h-9 w-auto self-start"
-						style={{ filter: 'brightness(0) invert(1)' }}
-					/>
+						<span className="flex items-center gap-2.5">
+							<img src={markImage} alt="" width={200} height={158} loading="lazy" className="h-7 w-auto" />
+							<span className="text-xl font-extrabold tracking-tight">ATM</span>
+						</span>
 						<p className="text-[13px] leading-relaxed text-white/60">{t('public.footer.blurb')}</p>
 					</div>
 					{columns.map((column) => (

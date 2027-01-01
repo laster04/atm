@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Search, Users } from 'lucide-react';
+import { Users } from 'lucide-react';
 import { leagueApi, teamApi } from '@/services/api';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import type { League, PublicTeam } from '@types';
-import { EmptyState, PublicHero } from '@/components/public';
+import { EmptyState, ListHeader, SearchField, SelectField } from '@/components/public';
 import TeamCard from './components/TeamCard';
 
 const PAGE_SIZE = 24;
@@ -29,6 +29,7 @@ export default function TeamsScreen() {
 
 	// Typing is debounced: the directory is a server query, not a local filter.
 	useEffect(() => {
+		let current = true;
 		setLoading(true);
 		const timer = setTimeout(() => {
 			teamApi.getPublic({
@@ -37,13 +38,14 @@ export default function TeamsScreen() {
 				take: PAGE_SIZE,
 			})
 				.then((res) => {
+					if (!current) return;
 					setTeams(res.data.items);
 					setTotal(res.data.total);
 				})
 				.catch((error) => console.error(error))
-				.finally(() => setLoading(false));
+				.finally(() => { if (current) setLoading(false); });
 		}, 250);
-		return () => clearTimeout(timer);
+		return () => { current = false; clearTimeout(timer); };
 	}, [search, leagueId]);
 
 	const loadMore = () => {
@@ -61,45 +63,31 @@ export default function TeamsScreen() {
 
 	return (
 		<>
-			<PublicHero
-				kicker={t('public.hero.kicker')}
+			<ListHeader
 				title={t('public.teams.title')}
 				subtitle={t('public.teams.subtitle')}
 				crumbs={[{ label: t('public.nav.home'), to: '/' }, { label: t('public.teams.title') }]}
 			/>
 
-			<div className="mx-auto flex max-w-[1600px] flex-col gap-6 px-4 py-7 sm:px-8">
-				<div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-					<div className="flex h-10 items-center gap-2.5 rounded-lg border border-border bg-card px-3.5 sm:w-72">
-						<Search className="size-4 shrink-0 text-muted-foreground" />
-						<input
-							value={search}
-							onChange={(event) => setSearch(event.target.value)}
-							placeholder={t('public.teams.searchPlaceholder')}
-							aria-label={t('public.teams.searchPlaceholder')}
-							className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
-						/>
-					</div>
-					<select
+			<div className="mx-auto flex max-w-[1600px] flex-col gap-3.5 px-3 py-3.5 sm:gap-5 sm:px-8 sm:py-6">
+				<div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3.5">
+					<SearchField label={t('public.teams.searchPlaceholder')} value={search} onChange={setSearch} />
+					<SelectField
+						label={t('public.teams.leagueFilter')}
+						all={t('public.teams.allLeagues')}
+						options={leagues.map((league) => ({ value: league.id, label: league.name }))}
 						value={leagueId}
-						onChange={(event) => setLeagueId(event.target.value)}
-						aria-label={t('public.teams.leagueFilter')}
-						className="h-10 rounded-lg border border-border bg-card px-3 text-sm font-medium text-subtle-foreground outline-none sm:w-56"
-					>
-						<option value="">{t('public.teams.allLeagues')}</option>
-						{leagues.map((league) => (
-							<option key={league.id} value={league.id}>{league.name}</option>
-						))}
-					</select>
-					<span className="text-sm text-muted-foreground sm:ml-auto">
+						onChange={setLeagueId}
+					/>
+					<span className="px-1 text-sm text-subtle-foreground sm:ml-auto">
 						{t('public.teams.count', { count: total })}
 					</span>
 				</div>
 
 				{loading ? (
-					<div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+					<div className="grid gap-2.5 sm:grid-cols-2 sm:gap-3.5 xl:grid-cols-3 2xl:grid-cols-4">
 						{[0, 1, 2, 3].map((key) => (
-							<div key={key} className="h-36 animate-pulse rounded-2xl border border-border bg-card" />
+							<div key={key} className="h-[76px] animate-pulse rounded-2xl border border-border bg-card" />
 						))}
 					</div>
 				) : teams.length === 0 ? (
@@ -110,7 +98,7 @@ export default function TeamsScreen() {
 					/>
 				) : (
 					<>
-						<div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+						<div className="grid gap-2.5 sm:grid-cols-2 sm:gap-3.5 xl:grid-cols-3 2xl:grid-cols-4">
 							{teams.map((team) => (
 								<TeamCard key={team.id} team={team} />
 							))}

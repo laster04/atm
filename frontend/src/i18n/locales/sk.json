@@ -299,34 +299,25 @@
     "tabs": {
       "overview": "Prehľad",
       "standings": "Tabuľka",
-      "schedule": "Rozpis",
+      "schedule": "Zápasy",
       "teams": "Tímy",
       "players": "Hráči"
     },
     "overview": {
       "gamePlayed": "Odohraných zápasov",
-      "outOfTotal": "Z celkového počtu {{count}}",
-      "seasonFinished": "Sezóna sa skončila",
-      "leader": "Vedúci tím",
-      "leaderPoints": "{{points}} bodov",
       "scoredTotal": "Strelených gólov",
-      "leagueWide": "Celá liga",
       "avgGoalsPerGame": "Priemer gólov na zápas",
-      "thisSeason": "Táto sezóna",
-      "upcomingGames": "Nadchádzajúce zápasy",
-      "topScorers": "Najlepší strelci",
-      "leagueLeadersDescription": "Lídri ligy v bodoch",
-      "noTopScorers": "Zatiaľ nie sú zaznamenané žiadne štatistiky.",
-      "goalsShort": "G",
-      "assistsShort": "A",
-      "pointsShort": "B",
-      "viewFullSchedule": "Celý rozpis →",
+      "upcomingGames": "Najbližšie zápasy",
       "setsTotal": "Odohrané sety",
       "avgSetsPerGame": "Priemer setov/zápas",
-      "recentResults": "Posledné výsledky"
+      "recentResults": "Posledné výsledky",
+      "playedOf": "{{played}} z {{total}}",
+      "dates": "Termín sezóny",
+      "details": "Podrobne",
+      "allPlayers": "Všetci"
     },
     "playersStats": {
-      "title": "Štatistiky hráčov",
+      "title": "Najlepší hráči",
       "noStats": "Zatiaľ žiadne štatistiky hráčov.",
       "rank": "#",
       "player": "Hráč",
@@ -348,7 +339,7 @@
       "goalsAgainst": "IG",
       "goalDifference": "RG",
       "points": "B",
-      "noData": "V tabuľke zatiaľ nie sú žiadne údaje.",
+      "noData": "Tabuľka zatiaľ nie je.",
       "tableTitle": "Tabuľka po {{count}} zápasoch",
       "liveHint": "Niektoré výsledky sa zatiaľ nezapočítavajú. Šípky ukazujú, kde by tím stál po dohraní a potvrdení všetkých výsledkov.",
       "liveTag": "Naživo",
@@ -371,62 +362,56 @@
         "setsTitle": "Sety vyhrané a prehrané",
         "balls": "Lopty",
         "ballsTitle": "Lopty vyhrané a prehrané"
-      }
+      },
+      "score": "Skóre",
+      "form": "Posledných 5"
     },
     "schedule": {
-      "noGames": "Zatiaľ nie sú naplánované žiadne zápasy.",
+      "noGames": "Zatiaľ žiadne zápasy.",
       "round": "{{round}}. kolo",
-      "recent": "Uplynulé",
-      "today": "Dnes",
-      "upcoming": "Nadchádzajúce",
-      "recentGames": "Posledné zápasy",
-      "recentGamesDescription": "Konečné výsledky z minulosti",
-      "todaysSchedule": "Dnešný program",
-      "todaysGamesDescription": "Zápasy naplánované na dnes",
-      "upcomingGames": "Nadchádzajúce zápasy",
-      "upcomingGamesDescription": "Program na najbližšie dni",
-      "pastGames": "Odohrané zápasy",
       "empty": {
         "upcoming": "Žiadny nadchádzajúci zápas.",
         "today": "Dnes sa nehrá.",
         "recent": "Zatiaľ sa neodohral žiadny zápas."
-      }
+      },
+      "view": {
+        "upcoming": "Program",
+        "recent": "Výsledky"
+      },
+      "team": "Tím",
+      "allTeams": "Všetky tímy",
+      "undated": "Zatiaľ bez termínu"
     },
     "teams": {
       "noTeams": "V tejto sezóne zatiaľ nie sú žiadne tímy.",
-      "manager": "Manažér: {{name}}"
-    }
+      "place": "{{rank}}. miesto",
+      "next": "ďalší zápas {{date}}"
+    },
+    "otherSeasons": "Ďalšie sezóny"
   },
   "teamDetail": {
     "loading": "Načítavam tím…",
     "notFound": "Tím sa nenašiel.",
     "backTo": "Späť na {{name}}",
     "manager": "Manažér: {{name}}",
-    "roster": "Súpiska ({{count}} hráčov)",
     "noPlayers": "Zatiaľ žiadni hráči.",
     "addPlayer": "+ Pridať hráča",
     "playerTable": {
       "number": "#",
       "name": "Meno",
       "position": "Pozícia",
-      "actions": "Akcie"
+      "actions": "Akcie",
+      "numberLong": "Číslo dresu"
     },
     "games": {
-      "title": "Zápasy",
-      "upcoming": "NADCHÁDZAJÚCE",
-      "recentResults": "POSLEDNÉ VÝSLEDKY",
-      "noGames": "Žiadne naplánované zápasy.",
       "win": "V",
       "loss": "P",
       "draw": "R",
-      "home": "vs",
-      "away": "na",
       "none": "Zatiaľ žiadne zápasy.",
-      "result": {
-        "W": "VÝHRA",
-        "D": "REMÍZA",
-        "L": "PREHRA"
-      }
+      "next": "Ďalší zápas",
+      "later": "Ďalší program",
+      "undated": "Bez termínu: {{count}}",
+      "follow": "Sledovať zápas"
     },
     "confirm": {
       "deletePlayer": "Naozaj chcete vymazať tohto hráča?"
@@ -438,17 +423,13 @@
       "number": "Číslo",
       "position": "Pozícia"
     },
-    "noPosition": "Pozícia neuvedená",
     "figures": {
       "rank": "Poradie",
       "points": "Bodov",
       "record": "Skóre"
     },
-    "form": {
-      "title": "Forma – posledných {{count}} zápasov",
-      "none": "Zatiaľ sa neodohral žiadny zápas."
-    },
-    "manageTeam": "Spravovať tím"
+    "manageTeam": "Spravovať tím",
+    "showAll": "Zobraziť všetko ({{count}})"
   },
   "playerDetail": {
     "loading": "Načítavam hráča…",
@@ -1469,36 +1450,8 @@
     "LIBERO": "Libero"
   },
   "landing": {
-    "tagline": "Správa amatérskeho športu jednoducho",
-    "nav": {
-      "tournaments": "Turnaje",
-      "seasons": "Sezóny",
-      "signIn": "Prihlásiť sa",
-      "getStarted": "Začať",
-      "dashboard": "Nástenka"
-    },
     "hero": {
-      "title": "Spravujte ligu.\nOrganizujte turnaj.",
-      "subtitle": "Kompletná platforma pre amatérske športové organizácie. Vytvárajte sezóny, spravujte tímy, plánujte zápasy, sledujte štatistiky a organizujte turnaje – všetko na jednom mieste.",
-      "ctaStarted": "Začať zadarmo",
-      "ctaDashboard": "Prejsť na nástenku",
-      "ctaSignIn": "Prihlásiť sa",
-      "ctaTournaments": "Prezerať turnaje"
-    },
-    "stats": {
-      "teams": "Tímy",
-      "teamsLabel": "jednoducho spravované",
-      "schedules": "Rozpisy",
-      "schedulesLabel": "automaticky generované",
-      "stats": "Štatistiky",
-      "statsLabel": "sledované v reálnom čase"
-    },
-    "tournamentCta": {
-      "title": "Organizujete turnaj?",
-      "description": "Vytvárajte skupiny, generujte rozpisy, spravujte play-off a sledujte strelcov – všetko pre plnohodnotný turnaj.",
-      "explore": "Prezerať turnaje",
-      "register": "Registrovať sa ako manažér turnaja",
-      "createAccount": "Vytvoriť účet"
+      "ctaStarted": "Začať zadarmo"
     },
     "footer": "Amateur Team Manager. Všetky práva vyhradené."
   },
@@ -1998,14 +1951,12 @@
     "teams": {
       "title": "Tímy",
       "subtitle": "Všetky tímy v aplikácii – súpiska, farby a sezóna, ktorú hrajú.",
-      "view": "Zobraziť",
       "searchPlaceholder": "Hľadať tím…",
       "leagueFilter": "Liga",
       "allLeagues": "Všetky ligy",
       "empty": "Žiadny tím nezodpovedá",
       "emptyHint": "Skúste kratší názov alebo zrušte filter ligy.",
       "noLeague": "Zatiaľ bez ligy",
-      "noSeason": "Zatiaľ bez sezóny",
       "count_one": "{{count}} tím",
       "count_few": "{{count}} tímy",
       "count_many": "{{count}} tímu",
@@ -2017,9 +1968,6 @@
       "searchPlaceholder": "Hľadať hráča…",
       "sortPoints": "Podľa bodov",
       "sortName": "Podľa mena",
-      "tableTitle": "Štatistiky hráčov",
-      "player": "Hráč",
-      "team": "Tím",
       "empty": "Žiadny hráč nezodpovedá",
       "emptyHint": "Skúste kratšie meno alebo zrušte filter ligy.",
       "count_one": "{{count}} hráč",
@@ -2030,7 +1978,6 @@
     "games": {
       "title": "Zápasy",
       "subtitle": "Čo sa práve hrá, čo je na programe a ako dopadlo minulé kolo.",
-      "round": "{{round}}. kolo",
       "noTime": "Bude určený",
       "undated": "Termín bude určený",
       "emptyHint": "Skúste inú ligu alebo iné zobrazenie.",
@@ -2063,7 +2010,6 @@
       "seasonFilter": "Sezóna",
       "allSeasons": "Všetky sezóny",
       "scope": "Top 50 podľa bodov",
-      "tableTitle": "Kanadské bodovanie",
       "empty": "Zatiaľ žiadne štatistiky",
       "emptyHint": "Čísla sa objavia po odohraní prvých zápasov.",
       "sportFilter": "Šport"
@@ -2075,63 +2021,8 @@
       "ctaText": "Založte sezónu, pridajte tímy a rozpis, tabuľku aj štatistiky hráčov nechajte na aplikáciu."
     },
     "landing": {
-      "browse": "Prezerať súťaže",
       "todayTitle": "Práve sa hrá",
-      "allGames": "Všetky zápasy →",
-      "exploreTitle": "Kam ďalej",
-      "exploreSubtitle": "Verejné výsledky bez registrácie.",
-      "cards": {
-        "seasons": {
-          "title": "Sezóny a ligy",
-          "text": "Tabuľky, rozpisy a výsledky každého kola – od okresných súťaží po hobby ligu.",
-          "action": "Prezerať sezóny"
-        },
-        "tournaments": {
-          "title": "Turnaje",
-          "text": "Skupiny, pavúk play-off a priebežné výsledky počas jedného víkendu.",
-          "action": "Prezerať turnaje"
-        },
-        "teams": {
-          "title": "Tímy a hráči",
-          "text": "Súpiska, forma a osobné štatistiky – profil, ktorý môžete poslať ďalej.",
-          "action": "Nájsť tím"
-        }
-      },
-      "organisers": {
-        "kicker": "Pre organizátorov",
-        "title": "Rozpis vygenerujete za minútu. Zvyšok dopočíta aplikácia.",
-        "text": "Založte sezónu, pridajte tímy a nechajte si vygenerovať rozpis. Tabuľka, štatistiky hráčov aj história sa počítajú samy z výsledkov, ktoré zadáte pri zápase.",
-        "points": {
-          "schedule": "Automatický rozpis kôl a odviet",
-          "liveTable": "Živá tabuľka počas rozohraných zápasov",
-          "playerStats": "Góly, asistencie a trestné minúty pri každom hráčovi"
-        },
-        "cta": "Založiť sezónu",
-        "secondary": "Ako to funguje",
-        "previewUrl": "atm.cz/sezony/2026-2027",
-        "previewTitle": "Tabuľka po 12 zápasoch",
-        "previewNote": "Ukážka verejnej stránky sezóny."
-      },
       "nextTitle": "Najbližšie zápasy",
-      "registrations": {
-        "kicker": "Prihlášky tímov",
-        "title": "Otvorte prihlášky do ďalšej sezóny alebo turnaja.",
-        "text": "Nastavte uzávierku, kapacitu, pravidlá a štartovné. Zdieľajte jeden verejný odkaz a všetky prihlášky vybavujte na jednom mieste.",
-        "steps": {
-          "setup": "Pripravte formulár prihlášky.",
-          "share": "Zdieľajte verejný odkaz alebo QR kód.",
-          "approve": "Schváľte tímy a zostavte súťaž."
-        },
-        "cta": "Otvoriť prihlášky",
-        "secondary": "Ako to funguje",
-        "previewTitle": "Prihlášky · Jarný pohár",
-        "previewPlaces": "3 z 8 miest",
-        "status": {
-          "new": "Nová",
-          "waiting": "Čakacia listina",
-          "approved": "Schválená"
-        }
-      },
       "pricing": {
         "kicker": "Cenník",
         "title": "Malé turnaje zadarmo, väčšie za jednorazový poplatok",
@@ -2249,6 +2140,50 @@
         "GROUP_STAGE": "SKUPINY",
         "PLAYOFF": "PLAY-OFF",
         "COMPLETED": "UKONČENÝ"
+      }
+    },
+    "match": {
+      "live": "naživo",
+      "finished": "koniec",
+      "postponed": "odložené",
+      "cancelled": "zrušené",
+      "noResult": "bez výsledku",
+      "noDate": "Bez dátumu",
+      "home": "doma",
+      "away": "vonku",
+      "result": {
+        "W": "Výhra",
+        "D": "Remíza",
+        "L": "Prehra"
+      }
+    },
+    "home": {
+      "title": "Nájdite svoj tím",
+      "subtitle": "Rozpisy, výsledky a tabuľky amatérskych súťaží. Bez registrácie.",
+      "search": "Tím, hráč alebo súťaž",
+      "all": "Všetky",
+      "tournaments": "Skupiny, pavúk a výsledky",
+      "organisers": {
+        "title": "Organizujete ligu alebo turnaj?",
+        "text": "Zadáte tímy, ATM zostaví rozpis a z výsledkov vypočíta tabuľku aj štatistiky hráčov.",
+        "league": {
+          "title": "Liga",
+          "points": [
+            "Rozpis vygenerovaný alebo nahraný z Excelu",
+            "Tabuľka, play-off a štatistiky hráčov",
+            "Prihlášky tímov cez jeden odkaz"
+          ],
+          "action": "Ako funguje liga"
+        },
+        "tournament": {
+          "title": "Turnaj",
+          "points": [
+            "Skupiny aj pavúk na pár kliknutí",
+            "Priebežné výsledky na verejnej stránke",
+            "Malé turnaje zadarmo"
+          ],
+          "action": "Ako funguje turnaj"
+        }
       }
     }
   },
