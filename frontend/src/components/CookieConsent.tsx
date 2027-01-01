@@ -8,6 +8,8 @@ declare global {
 		/** Defined in index.html: downloads gtag.js once consent is given. */
 		atmLoadGoogleTag?: () => void;
 		atmGoogleTagLoaded?: boolean;
+		/** gtag.js runs and knows the ad click; announced by "atm:google-tag-ready". */
+		atmGoogleTagReady?: boolean;
 	}
 }
 
@@ -17,9 +19,13 @@ const STORAGE_KEY = 'atm-cookie-consent';
 /** Fired by the footer's "Cookie settings" link to bring the banner back. */
 export const COOKIE_SETTINGS_EVENT = 'atm:cookie-settings';
 
+/** Fired after every answer to the banner. */
+export const COOKIE_CHOICE_EVENT = 'atm:cookie-choice';
+
 type Choice = 'granted' | 'denied';
 
-const stored = (): Choice | null => {
+/** The visitor's answer about ads; null until they give one. */
+export const adConsent = (): Choice | null => {
 	try {
 		const value = localStorage.getItem(STORAGE_KEY);
 		return value === 'granted' || value === 'denied' ? value : null;
@@ -27,9 +33,6 @@ const stored = (): Choice | null => {
 		return null;
 	}
 };
-
-/** True only after the visitor accepted the banner: ad events may be sent. */
-export const hasAdConsent = () => stored() === 'granted';
 
 /** A person's name for the page's title; left out where the Google tag, which reports titles, is running. */
 export const nameForTitle = (name: string | undefined) => window.atmGoogleTagLoaded ? undefined : name;
@@ -46,7 +49,7 @@ export function openCookieSettings() {
 export default function CookieConsent() {
 	const { t } = useTranslation();
 	const { pathname } = useLocation();
-	const [open, setOpen] = useState(() => stored() === null);
+	const [open, setOpen] = useState(() => adConsent() === null);
 
 	useEffect(() => {
 		const reopen = () => setOpen(true);
@@ -57,7 +60,7 @@ export default function CookieConsent() {
 	// The tag skips some pages (index.html); an earlier "accept" counts again on
 	// the next one.
 	useEffect(() => {
-		if (hasAdConsent()) window.atmLoadGoogleTag?.();
+		if (adConsent() === 'granted') window.atmLoadGoogleTag?.();
 	}, [pathname]);
 
 	const choose = (choice: Choice) => {
@@ -66,6 +69,7 @@ export default function CookieConsent() {
 		} catch {
 			// Private mode: the banner simply asks again next visit.
 		}
+		window.dispatchEvent(new Event(COOKIE_CHOICE_EVENT));
 		if (choice === 'granted') {
 			window.atmLoadGoogleTag?.();
 		} else {

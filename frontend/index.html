@@ -15,29 +15,70 @@
         ad_personalization: 'denied',
         analytics_storage: 'denied'
       });
-      window.atmLoadGoogleTag = function () {
-        if (window.atmGoogleTagLoaded) return;
-        // The tag reports the page's address and title. On these pages they
-        // hold a personal key or a player's name, so it is never loaded there,
-        // consent or not; CookieConsent.tsx tries again on the next page.
-        if (/^\/(dochazka|zapis|invite|activate|reset-password|prihlaska\/stav|players)\/./i.test(location.pathname)) return;
-        window.atmGoogleTagLoaded = true;
-        gtag('consent', 'update', {
-          ad_storage: 'granted',
-          ad_user_data: 'granted',
-          ad_personalization: 'granted',
-          analytics_storage: 'granted'
-        });
-        gtag('js', new Date());
-        gtag('config', 'AW-18542927824');
-        var script = document.createElement('script');
-        script.async = true;
-        script.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18542927824';
-        document.head.appendChild(script);
-      };
-      try {
-        if (localStorage.getItem('atm-cookie-consent') === 'granted') window.atmLoadGoogleTag();
-      } catch (e) {}
+      (function () {
+        // The ad click in the first address. A visitor who agrees on a later page
+        // no longer has it in the address, so it waits here, in memory only, and
+        // is handed to the tag after the consent.
+        var clickIds = [];
+        try {
+          var first = new URLSearchParams(location.search);
+          clickIds = ['gclid', 'gbraid', 'wbraid'].filter(function (key) { return first.get(key); })
+            .map(function (key) { return [key, first.get(key)]; });
+        } catch (e) {}
+        // The tag reports the page's address and title. On these pages they hold
+        // a personal key or a player's name.
+        function isPrivate() {
+          return /^\/(dochazka|zapis|invite|activate|reset-password|prihlaska\/stav|players)\/./i.test(location.pathname);
+        }
+        function agreed() {
+          try { return localStorage.getItem('atm-cookie-consent') === 'granted'; } catch (e) { return false; }
+        }
+        var downloaded = false;
+        // Once gtag.js runs: the ad click first, so that what waits for this
+        // event (src/utils/adsConversion.ts) is counted to the right ad.
+        function getReady() {
+          if (!downloaded || window.atmGoogleTagReady || isPrivate() || !agreed()) return;
+          var now = new URL(location.href);
+          var missing = clickIds.filter(function (id) { return !now.searchParams.get(id[0]); });
+          if (missing.length) {
+            // The tag makes its _gcl cookies only from the address itself (not
+            // from page_location), so the address has the click for this moment.
+            var address = location.href;
+            missing.forEach(function (id) { now.searchParams.set(id[0], id[1]); });
+            history.replaceState(history.state, '', now);
+            gtag('config', 'AW-18542927824', { send_page_view: false, user_data: {} });
+            history.replaceState(history.state, '', address);
+          }
+          clickIds = [];
+          window.atmGoogleTagReady = true;
+          window.dispatchEvent(new Event('atm:google-tag-ready'));
+        }
+        // Called after the consent and then on every page (CookieConsent.tsx):
+        // on a private page nothing is loaded, consent or not, and the next page
+        // tries again.
+        window.atmLoadGoogleTag = function () {
+          if (isPrivate()) return;
+          if (window.atmGoogleTagLoaded) return getReady();
+          window.atmGoogleTagLoaded = true;
+          gtag('consent', 'update', {
+            ad_storage: 'granted',
+            ad_user_data: 'granted',
+            ad_personalization: 'granted',
+            analytics_storage: 'granted'
+          });
+          gtag('js', new Date());
+          // The empty user_data keeps the tag from looking for an e-mail address on
+          // the page ("we sent a link to ...") and sending its hash, which the
+          // settings in Google Ads allow (enhanced conversions).
+          gtag('config', 'AW-18542927824', { user_data: {} });
+          var script = document.createElement('script');
+          script.async = true;
+          script.onload = function () { downloaded = true; getReady(); };
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18542927824';
+          document.head.appendChild(script);
+        };
+        if (agreed()) window.atmLoadGoogleTag();
+      })();
     </script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/pwa/favicon-64.png" />
